@@ -1,0 +1,106 @@
+docs/testing-strategy.md
+  s_a6f0db01fa1eb7::t_dc4546e9f8a584 1-40
+mobile/android/settings.gradle.kts
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-26
+docs/adr/0001-provider-state-management.md
+  s_a6f0db01fa1eb7::t_b1b98de85a4ecd 1-23
+mobile/analysis_options.yaml
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-28
+mobile/android/app/build.gradle.kts
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-44
+.cursor/rules/backend.mdc
+  s_a6f0db01fa1eb7::t_55acbdcec1449e 1-12
+CLAUDE.md
+  s_a6f0db01fa1eb7::t_310f33c74afd12 1
+mobile/android/app/src/debug/AndroidManifest.xml
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-7
+docs/adr/0003-thin-fastapi-backend-jwt.md
+  s_a6f0db01fa1eb7::t_5c754aa127f600 1-23
+mobile/android/build.gradle.kts
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-24
+mobile/ios/RunnerTests/RunnerTests.swift
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-12
+AGENTS.md
+  s_a6f0db01fa1eb7::t_64cb9a3bedc8a2 1-38
+.gitignore
+  s_a6f0db01fa1eb7::t_50b47e70493594 1-37
+mobile/.metadata
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-33
+.cursor/rules/flutter.mdc
+  s_a6f0db01fa1eb7::t_342dfc425c351c 1-14
+mobile/android/app/src/main/kotlin/com/puzzlerush/puzzlerush/MainActivity.kt
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-5
+mobile/android/gradle.properties
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-2
+docs/api-analysis.md
+  s_a6f0db01fa1eb7::t_c5efd206f1a056 1-65
+docs/adr/0002-sqlite-puzzle-cache-offline.md
+  s_a6f0db01fa1eb7::t_fbc5f8faddac0b 1-23
+docs/architecture.md
+  s_a6f0db01fa1eb7::t_e145e5ede3b524 1-65
+mobile/android/app/src/main/AndroidManifest.xml
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-45
+backend/.env.example
+  s_a6f0db01fa1eb7::t_0fcc4158fe7cc2 1-4
+mobile/test/widget_test.dart
+  s_a6f0db01fa1eb7::t_2f2e54a13f1a33 5-7
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-4,8-9
+backend/app/main.py
+  s_a6f0db01fa1eb7::t_95f6c2b4c36458 1-16
+mobile/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-101
+mobile/lib/main.dart
+  s_a6f0db01fa1eb7::t_001ece9cc541c0 4,7-8,12-16
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-3,5-6,9-11,17-21
+README.md
+  s_a6f0db01fa1eb7::t_c5fd8d52a2bea5 1-67
+backend/requirements.txt
+  s_a6f0db01fa1eb7::t_8ecfa41d9ab710 1-5
+mobile/ios/Runner/Info.plist
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-70
+mobile/README.md
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-17
+mobile/ios/Runner.xcodeproj/project.pbxproj
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-623
+docs/adr/0005-wireframe-rules-prototype-visuals.md
+  s_a6f0db01fa1eb7::t_7beb37a29e9db6 1-23
+backend/app/config.py
+  s_a6f0db01fa1eb7::t_79446a5967c0fa 1-19
+docs/mvp-plan.md
+  s_a6f0db01fa1eb7::t_d7ca9db462f9f7 1-51
+docs/adr/0004-idempotent-result-sync.md
+  s_a6f0db01fa1eb7::t_9a5761778edd7e 1-19
+docs/requirements.md
+  s_a6f0db01fa1eb7::t_06b4950414112e 1-71
+backend/pytest.ini
+  s_a6f0db01fa1eb7::t_82f151aeff8932 1-3
+mobile/.gitignore
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-45
+backend/tests/test_health.py
+  s_a6f0db01fa1eb7::t_de6a37b57daa4e 1-11
+mobile/pubspec.yaml
+  s_a6f0db01fa1eb7::t_c0c8fc89c4f720 2
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1,3-89
+docker-compose.yml
+  s_a6f0db01fa1eb7::t_584acb6565074b 1-19
+mobile/android/app/src/profile/AndroidManifest.xml
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-7
+mobile/android/gradle/wrapper/gradle-wrapper.properties
+  s_a6f0db01fa1eb7::t_78b831d56dac10 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "57dee50f3cef57cfecc686e3426ad91fcafc62d7",
+  "prompts": {},
+  "sessions": {
+    "s_a6f0db01fa1eb7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7ede8c02-94be-4c46-9a48-0620da506453",
+        "model": "grok-4.6"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
