@@ -1,0 +1,12 @@
+---
+description: FastAPI backend conventions for PuzzleRush
+globs: backend/**
+---
+
+# Backend (backend/)
+
+- Routers handle HTTP only. Validation lives in Pydantic schemas. Persistence lives in SQLAlchemy models. Auth helpers live in `security.py`.
+- Load secrets from the environment via `pydantic-settings`. Never hard-code credentials or JWT secrets.
+- The university Fish API is not part of this service. Do not fetch or cache puzzles here.
+- Result submission must be idempotent on `(user_id, client_run_id)` when that endpoint exists.
+- After changes: run `pytest` from `backend/` against the test database, not production data.

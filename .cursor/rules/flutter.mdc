@@ -1,0 +1,14 @@
+---
+description: Flutter app conventions for PuzzleRush
+globs: mobile/**
+---
+
+# Flutter (mobile/)
+
+- Keep gameplay rules in `lib/domain/` (pure Dart). Screens must not encode scoring, lives, or end conditions.
+- Use `provider` + `ChangeNotifier` for app state. Do not add Bloc, Riverpod, or an event bus.
+- Named routes with Navigator 1.0. Do not add a routing package.
+- Never display or log the puzzle answer before the player submits.
+- Fish API client and backend API client stay separate. Do not mix their models.
+- Prefer constructor injection so tests can pass fakes. Avoid service locators.
+- After changes: `flutter analyze` and `flutter test` from `mobile/`.
