@@ -1,0 +1,49 @@
+docs/api-analysis.md
+  s_a6f0db01fa1eb7::t_0353dcf41aaf8c 96-100
+mobile/test/data/fish/fish_api_client_test.dart
+  s_a6f0db01fa1eb7::t_26d035b4723a95 1-55
+mobile/lib/data/fish/fish_api_error.dart
+  s_a6f0db01fa1eb7::t_796e5ef9852591 1-19
+mobile/test/data/fish/fish_api_smoke_test.dart
+  s_a6f0db01fa1eb7::t_9afabfbdf1e8b6 1-2,12
+  s_a6f0db01fa1eb7::t_f876d56188da37 3-11,13-29
+mobile/test/fixtures/fish/valid_puzzle.json
+  s_a6f0db01fa1eb7::t_879f29be06c4d3 1-5
+mobile/lib/domain/rescue_question_generator.dart
+  s_a6f0db01fa1eb7::t_3ef7f1fc253f11 1-55
+mobile/test/data/fish/fish_api_parser_test.dart
+  s_a6f0db01fa1eb7::t_f2557aa4722916 1-67
+mobile/lib/domain/fish_counts.dart
+  s_a6f0db01fa1eb7::t_f9004423535a91 1-11
+mobile/pubspec.yaml
+  s_a6f0db01fa1eb7::t_19e811a33b3fc7 40
+mobile/lib/domain/rescue_question.dart
+  s_a6f0db01fa1eb7::t_22b50aeeb98504 1-17
+mobile/lib/data/fish/fish_api_parser.dart
+  s_a6f0db01fa1eb7::t_89878bf72ab2a6 27,33
+  s_a6f0db01fa1eb7::t_774febdcde028e 1-26,28-32,34,36-42,45-102
+  s_a6f0db01fa1eb7::t_a8406c103d7248 43-44
+  s_a6f0db01fa1eb7::t_068d7fab41f418 35
+mobile/lib/data/fish/fish_api_client.dart
+  s_a6f0db01fa1eb7::t_71c2627f6117fd 1-45
+mobile/test/domain/rescue_question_generator_test.dart
+  s_a6f0db01fa1eb7::t_957d19517fa70f 1-62
+mobile/lib/data/fish/fish_puzzle.dart
+  s_a6f0db01fa1eb7::t_6b4f3bfd7cd2ae 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7a99ac14083fd558463c000963b499d49682da2b",
+  "prompts": {},
+  "sessions": {
+    "s_a6f0db01fa1eb7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7ede8c02-94be-4c46-9a48-0620da506453",
+        "model": "grok-4.6"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
