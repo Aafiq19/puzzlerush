@@ -1,13 +1,11 @@
 # PuzzleRush
 
-Offline-first Flutter math puzzle game for a university assignment. The main game generates questions locally. The university Fish API is used only for a last-life rescue (`fish` and `chest` counts plus the puzzle image). A thin FastAPI + PostgreSQL service will later handle optional accounts, result upload, and a leaderboard.
-
-This repository currently contains **planning documentation** and a **runnable empty skeleton** (Step 1). Game screens and backend business logic are not implemented yet.
+Offline-first Flutter math puzzle game for a university assignment. The main game generates questions locally. The university Fish API is used only for a last-life rescue (`fish` and `chest` counts plus the puzzle image). A thin FastAPI + PostgreSQL service handles optional accounts, result upload, and a leaderboard.
 
 ## Layout
 
 - `mobile/` — Flutter application
-- `backend/` — FastAPI service (`GET /health` only)
+- `backend/` — FastAPI service (auth, results, leaderboard)
 - `docs/` — architecture, API analysis, MVP steps, ADRs
 - `wireframe.pdf.pdf` / `prototype.pdf.pdf` — university design files
 
@@ -40,11 +38,15 @@ cd backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # optional for /health
+cp .env.example .env
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Check: `curl http://127.0.0.1:8000/health` → `{"status":"ok"}`
+PostgreSQL must be running (`docker compose up -d db`). Check `GET /health` and open Swagger at `http://127.0.0.1:8000/docs`.
+
+- `POST /auth/register`, `POST /auth/login`, `GET /me`
+- `POST /results` (JWT, idempotent on `client_run_id`)
+- `GET /leaderboard?mode=puzzle_rush|survival` (public; Practice is rejected)
 
 ```bash
 cd backend
@@ -60,7 +62,7 @@ Used from Step 8 onward. Safe to start now:
 docker compose up -d db
 ```
 
-Default credentials are **local-dev only** (see `docker-compose.yml` and `.env.example`). Do not use them in a hosted environment. Never commit `.env`.
+The Compose database is published on **55432** so it does not collide with a Homebrew/Postgres.app instance on 5432. Use `127.0.0.1` in `DATABASE_URL` so the client does not hit IPv6 localhost. Default credentials are **local-dev only** (see `docker-compose.yml` and `.env.example`). Do not use them in a hosted environment. Never commit `.env`.
 
 ## Implementation workflow
 

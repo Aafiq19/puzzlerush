@@ -1,0 +1,39 @@
+from collections.abc import Generator
+
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.pool import StaticPool
+
+from app.config import settings
+from app.models import Base
+
+engine = None
+SessionLocal = None
+
+
+def configure_engine(url: str | None = None) -> None:
+    global engine, SessionLocal
+    database_url = url or settings.database_url
+    kwargs: dict = {"pool_pre_ping": True}
+    connect_args: dict = {}
+    if database_url.startswith("sqlite"):
+        connect_args["check_same_thread"] = False
+        kwargs["poolclass"] = StaticPool
+    engine = create_engine(database_url, connect_args=connect_args, **kwargs)
+    SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+
+
+def init_db() -> None:
+    if engine is None:
+        configure_engine()
+    Base.metadata.create_all(bind=engine)
+
+
+def get_db() -> Generator[Session, None, None]:
+    if SessionLocal is None:
+        configure_engine()
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()

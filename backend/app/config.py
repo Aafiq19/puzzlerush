@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "PuzzleRush API"
-    database_url: str = "postgresql+psycopg://puzzlerush:puzzlerush@localhost:5432/puzzlerush"
+    database_url: str = "postgresql+psycopg://puzzlerush:puzzlerush@127.0.0.1:55432/puzzlerush"
     jwt_secret: str = "change-me-in-env"
     jwt_expire_minutes: int = 120
 

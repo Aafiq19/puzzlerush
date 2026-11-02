@@ -1,0 +1,108 @@
+import re
+from enum import StrEnum
+from uuid import UUID
+
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+USERNAME_PATTERN = re.compile(r"^[A-Za-z0-9_]{3,32}$")
+PUZZLE_RUSH_ROUND_LIMIT = 10
+
+
+class GameMode(StrEnum):
+    puzzle_rush = "puzzle_rush"
+    survival = "survival"
+
+
+class RegisterRequest(BaseModel):
+    username: str
+    password: str = Field(min_length=8, max_length=72)
+
+    @field_validator("username")
+    @classmethod
+    def username_format(cls, value: str) -> str:
+        trimmed = value.strip()
+        if not USERNAME_PATTERN.fullmatch(trimmed):
+            raise ValueError("username must be 3-32 letters, digits, or underscores")
+        return trimmed
+
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    username: str
+
+
+class UserOut(BaseModel):
+    id: UUID
+    username: str
+
+    model_config = {"from_attributes": True}
+
+
+class ResultCreate(BaseModel):
+    client_run_id: UUID
+    mode: GameMode
+    score: int = Field(ge=0)
+    correct: int = Field(ge=0)
+    attempted: int = Field(ge=0)
+    best_combo: int = Field(ge=0)
+    rescue_used: bool = False
+
+    @model_validator(mode="after")
+    def plausible(self) -> "ResultCreate":
+        if self.correct > self.attempted:
+            raise ValueError("correct cannot exceed attempted")
+        if self.mode == GameMode.puzzle_rush and self.attempted > PUZZLE_RUSH_ROUND_LIMIT:
+            raise ValueError("Puzzle Rush allows at most 10 attempted rounds")
+        if self.correct == 0:
+            if self.score != 0 or self.best_combo != 0:
+                raise ValueError("score and combo must be 0 when nothing is correct")
+            return self
+        if self.best_combo < 1 or self.best_combo > self.correct:
+            raise ValueError("best_combo is out of range")
+        minimum = 100 * self.correct
+        maximum = _max_score(self.correct)
+        if self.score < minimum or self.score > maximum:
+            raise ValueError("score is not plausible for this correct count")
+        return self
+
+
+class ResultOut(BaseModel):
+    id: UUID
+    client_run_id: UUID
+    mode: GameMode
+    score: int
+    correct: int
+    attempted: int
+    best_combo: int
+    rescue_used: bool
+
+    model_config = {"from_attributes": True}
+
+
+class LeaderboardEntry(BaseModel):
+    rank: int
+    username: str
+    score: int
+    correct: int
+    rescue_used: bool
+
+
+class LeaderboardOut(BaseModel):
+    mode: GameMode
+    entries: list[LeaderboardEntry]
+
+
+def _max_score(correct: int) -> int:
+    if correct <= 0:
+        return 0
+    if correct == 1:
+        return 100
+    if correct == 2:
+        return 225
+    return 225 + 150 * (correct - 2)
