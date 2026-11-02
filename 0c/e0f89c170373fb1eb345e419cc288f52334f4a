@@ -1,0 +1,55 @@
+mobile/lib/app.dart
+  s_a6f0db01fa1eb7::t_55c1c4df376e92 2,7-10,17-20,29-32,37-40,58,65,80-84
+  s_a6f0db01fa1eb7::t_db50a8c5c6e63f 61-64,66-75
+mobile/lib/domain/game_mode.dart
+  s_a6f0db01fa1eb7::t_e347d2e23795c1 50,52
+  s_a6f0db01fa1eb7::t_b7372fe62b080f 80
+  s_a6f0db01fa1eb7::t_b9dca75f177ea2 67
+mobile/lib/ui/screens/instructions_screen.dart
+  s_a6f0db01fa1eb7::t_9d18266411c520 60
+mobile/lib/ui/screens/game_over_screen.dart
+  s_a6f0db01fa1eb7::t_e5deaab17c6efe 3,7,9-11,13-14,16,20-26,35-40,42-44,46-49,87-97,100-108,111-115,124-132
+  s_a6f0db01fa1eb7::t_3b6841d75a8751 53-82,84
+mobile/lib/state/game_controller.dart
+  s_a6f0db01fa1eb7::t_4111931ab17826 1-105
+mobile/test/ui/gameplay_test.dart
+  s_a6f0db01fa1eb7::t_1f596f6305d41a 32,69
+  s_a6f0db01fa1eb7::t_c282aa13c243bf 44
+  s_a6f0db01fa1eb7::t_b35822d8da2476 1,12-24
+  s_a6f0db01fa1eb7::t_9c565c1f4b72ec 49
+  s_a6f0db01fa1eb7::t_cc8c4a8ad9d201 80
+  s_a6f0db01fa1eb7::t_286ef1da3248bc 85-86,88
+  s_a6f0db01fa1eb7::t_1d3b9ac5134910 2-11,25-31,33-43,45-48,50-68,70-79,81-84,87,89-94
+mobile/test/widget_test.dart
+  s_a6f0db01fa1eb7::t_6b5fd0316c7b3c 61-62
+mobile/test/state/game_controller_test.dart
+  s_a6f0db01fa1eb7::t_74463cc40dc7fc 10-18,20-21
+  s_a6f0db01fa1eb7::t_917ecb931278b1 29
+  s_a6f0db01fa1eb7::t_7c0827a3d1abc2 1-9,19,22-28,30-85
+mobile/lib/ui/screens/gameplay_screen.dart
+  s_a6f0db01fa1eb7::t_1714c8815ba511 26,44-46,48-61,64-73,100,103-105,114-115,119-122,182,189,204,210,216-224,231-237,239-245,251,254,257-258,302,344,353,360,369
+  s_a6f0db01fa1eb7::t_4e5bec8fe58704 1-23,25,27-30,33-36,38-43,47,62-63,74-77,79-99,101-102,106-113,123-181,183-188,190-203,205-209,211-215,225-230,238,246-250,252-253,255-256,259-295,301,303-343,345-352,354-359,361-368,370-375
+  s_a6f0db01fa1eb7::t_da5ce6a3f3dac8 78
+  s_a6f0db01fa1eb7::t_94c35e0dc416aa 296-300
+  s_a6f0db01fa1eb7::t_b136eed8e15f0f 116-118
+  s_a6f0db01fa1eb7::t_69a5e40a10e637 24,31-32
+  s_a6f0db01fa1eb7::t_fef37a07bb789d 37
+mobile/pubspec.yaml
+  s_a6f0db01fa1eb7::t_971aa9f92bade4 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0ce0f89c170373fb1eb345e419cc288f52334f4a",
+  "prompts": {},
+  "sessions": {
+    "s_a6f0db01fa1eb7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7ede8c02-94be-4c46-9a48-0620da506453",
+        "model": "grok-4.6"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
