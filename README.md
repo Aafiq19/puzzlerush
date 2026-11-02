@@ -2,20 +2,22 @@
 
 Offline-first Flutter math puzzle game for a university assignment. The main game generates questions locally. The university Fish API is used only for a last-life rescue (`fish` and `chest` counts plus the puzzle image). A thin FastAPI + PostgreSQL service handles optional accounts, result upload, and a leaderboard.
 
+Assignment evidence: [docs/evidence.md](docs/evidence.md).
+
 ## Layout
 
 - `mobile/` — Flutter application
 - `backend/` — FastAPI service (auth, results, leaderboard)
-- `docs/` — architecture, API analysis, MVP steps, ADRs
+- `docs/` — architecture, API analysis, MVP steps, ADRs, evidence
 - `wireframe.pdf.pdf` / `prototype.pdf.pdf` — university design files
 
 ## Prerequisites
 
 - Flutter 3.41+ (Dart 3.11+)
 - Python 3.12 or 3.14
-- Docker (for local PostgreSQL)
+- Docker Desktop (for local PostgreSQL)
 
-## Run the mobile app
+## Clean clone — play offline (no backend)
 
 ```bash
 cd mobile
@@ -23,17 +25,18 @@ flutter pub get
 flutter run
 ```
 
-The app opens on the Home dashboard. Play is offline. Sign in from Profile to upload Survival and Puzzle Rush scores. Android emulator: `flutter run --dart-define=BACKEND_URL=http://10.0.2.2:8000`.
+Play is fully local. Sign-in and the online leaderboard need the API below.
+
+Android emulator talking to a host API:
 
 ```bash
-cd mobile
-flutter analyze
-flutter test
+flutter run --dart-define=BACKEND_URL=http://10.0.2.2:8000
 ```
 
-## Run the API
+## Clean clone — optional API and database
 
 ```bash
+docker compose up -d db
 cd backend
 python3 -m venv .venv
 source .venv/bin/activate
@@ -42,28 +45,27 @@ cp .env.example .env
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-PostgreSQL must be running (`docker compose up -d db`). Check `GET /health` and open Swagger at `http://127.0.0.1:8000/docs`.
+Compose Postgres is on **55432** so it does not collide with Homebrew Postgres on 5432. Default credentials in `docker-compose.yml` / `.env.example` are **local-dev only**. Never commit `.env`.
+
+Check `http://127.0.0.1:8000/health` and Swagger at `http://127.0.0.1:8000/docs`.
 
 - `POST /auth/register`, `POST /auth/login`, `GET /me`
 - `POST /results` (JWT, idempotent on `client_run_id`)
 - `GET /leaderboard?mode=puzzle_rush|survival` (public; Practice is rejected)
 
-```bash
-cd backend
-source .venv/bin/activate
-pytest
-```
-
-## Local PostgreSQL
-
-Used from Step 8 onward. Safe to start now:
+## Tests
 
 ```bash
-docker compose up -d db
+cd mobile && flutter analyze && flutter test
+cd backend && source .venv/bin/activate && pytest
 ```
 
-The Compose database is published on **55432** so it does not collide with a Homebrew/Postgres.app instance on 5432. Use `127.0.0.1` in `DATABASE_URL` so the client does not hit IPv6 localhost. Default credentials are **local-dev only** (see `docker-compose.yml` and `.env.example`). Do not use them in a hosted environment. Never commit `.env`.
+Live Fish API (optional):
+
+```bash
+cd mobile && FISH_API_SMOKE=1 flutter test test/data/fish/fish_api_smoke_test.dart
+```
 
 ## Implementation workflow
 
-See [docs/mvp-plan.md](docs/mvp-plan.md) and [AGENTS.md](AGENTS.md). Work one approved step at a time.
+See [docs/mvp-plan.md](docs/mvp-plan.md) and [AGENTS.md](AGENTS.md).

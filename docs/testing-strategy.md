@@ -40,3 +40,5 @@ Navigation, four answer options, tap → feedback, game-over summary, rescue dia
 ## Honesty
 
 A live Fish API call is only “tested” after a networked smoke test. Client-submitted scores are plausibility-checked, not cheat-proof.
+
+Manual matrix and command results for the assignment write-up: `docs/evidence.md`.

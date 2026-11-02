@@ -68,8 +68,11 @@ class _BoardBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (board.loading) {
-      return const Center(
-        child: CircularProgressIndicator(color: AppColors.rush),
+      return Center(
+        child: Semantics(
+          label: 'Loading leaderboard',
+          child: const CircularProgressIndicator(color: AppColors.rush),
+        ),
       );
     }
     if (board.error != null) {
@@ -83,10 +86,7 @@ class _BoardBody extends StatelessWidget {
     }
     if (board.entries.isEmpty) {
       return const Center(
-        child: Text(
-          'No scores yet.',
-          style: TextStyle(color: AppColors.muted),
-        ),
+        child: Text('No scores yet.', style: TextStyle(color: AppColors.muted)),
       );
     }
     return ListView.separated(

@@ -43,7 +43,7 @@ void main() {
     expect(find.text('Start Game'), findsOneWidget);
   });
 
-  testWidgets('start game opens gameplay placeholder for selected mode', (
+  testWidgets('start game opens gameplay for selected mode', (
     tester,
   ) async {
     await tester.pumpWidget(const PuzzleRushApp());
@@ -76,7 +76,7 @@ void main() {
     expect(find.text('Welcome back,'), findsOneWidget);
   });
 
-  testWidgets('explore opens leaderboard and profile placeholders', (
+  testWidgets('explore opens leaderboard and profile', (
     tester,
   ) async {
     await tester.pumpWidget(

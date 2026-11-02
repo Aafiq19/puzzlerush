@@ -8,7 +8,7 @@ The main game is an offline native math quiz. The university Fish API is used on
 
 Empty Flutter app + FastAPI `/health` + Docker PostgreSQL + gitignore + smoke tests.
 
-## Step 2 — Design system, app shell and navigation (DONE, uncommitted)
+## Step 2 — Design system, app shell and navigation (DONE)
 
 Prototype theme tokens, reusable widgets, named routes. Static Home, Mode Selection, Instructions. Placeholder Gameplay, Game Over, Leaderboard, Profile.
 
@@ -74,7 +74,7 @@ Verify: register, play offline, reconnect, one PostgreSQL row.
 
 Manual matrix (online, offline, API down, malformed API, backend down, empty rescue cache, backgrounded). Defect fixes, accessibility, `docs/evidence.md`. No new features.
 
-Verify: follow the README from a clean clone.
+Verify: follow the README from a clean clone. Evidence file: `docs/evidence.md`.
 
 ## Post-MVP
 

@@ -55,8 +55,11 @@ class _RescueBody extends StatelessWidget {
   Widget build(BuildContext context) {
     switch (controller.status) {
       case RescueViewStatus.loading:
-        return const Center(
-          child: CircularProgressIndicator(color: AppColors.rush),
+        return Center(
+          child: Semantics(
+            label: 'Loading rescue puzzle',
+            child: const CircularProgressIndicator(color: AppColors.rush),
+          ),
         );
       case RescueViewStatus.unavailable:
         return Column(
@@ -101,10 +104,17 @@ class _RescueBody extends StatelessWidget {
                 child: Column(
                   children: [
                     Expanded(
-                      child: Image.memory(
-                        puzzle.imageBytes,
-                        fit: BoxFit.contain,
-                        gaplessPlayback: true,
+                      child: Semantics(
+                        image: true,
+                        label:
+                            'Fish puzzle illustration. The question text states the counts.',
+                        child: ExcludeSemantics(
+                          child: Image.memory(
+                            puzzle.imageBytes,
+                            fit: BoxFit.contain,
+                            gaplessPlayback: true,
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(height: AppSpacing.sm),

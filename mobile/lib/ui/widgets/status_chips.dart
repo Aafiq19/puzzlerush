@@ -14,9 +14,7 @@ class ScoreHud extends StatelessWidget {
     return _HudBlock(
       label: 'Score',
       value: '$score',
-      footnote: delta == null
-          ? null
-          : '${delta! > 0 ? '+' : ''}$delta points',
+      footnote: delta == null ? null : '${delta! > 0 ? '+' : ''}$delta points',
     );
   }
 }
@@ -41,22 +39,27 @@ class LivesHud extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        for (var i = 0; i < max; i++)
-          Padding(
-            padding: const EdgeInsets.only(right: 4),
-            child: Icon(
-              Icons.favorite,
-              size: 18,
-              color: i < current ? AppColors.lifeLost : AppColors.border,
+    return Semantics(
+      label: 'Lives $current of $max',
+      child: ExcludeSemantics(
+        child: Row(
+          children: [
+            for (var i = 0; i < max; i++)
+              Padding(
+                padding: const EdgeInsets.only(right: 4),
+                child: Icon(
+                  Icons.favorite,
+                  size: 18,
+                  color: i < current ? AppColors.lifeLost : AppColors.border,
+                ),
+              ),
+            Text(
+              'Lives $current / $max',
+              style: const TextStyle(color: AppColors.muted, fontSize: 12),
             ),
-          ),
-        Text(
-          'Lives $current / $max',
-          style: const TextStyle(color: AppColors.muted, fontSize: 12),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
@@ -88,25 +91,30 @@ class _HudBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label.toUpperCase(),
-          style: const TextStyle(
-            color: AppColors.muted,
-            fontSize: 11,
-            letterSpacing: 0.8,
-          ),
+    return Semantics(
+      label: footnote == null ? '$label $value' : '$label $value, $footnote',
+      child: ExcludeSemantics(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              label.toUpperCase(),
+              style: const TextStyle(
+                color: AppColors.muted,
+                fontSize: 11,
+                letterSpacing: 0.8,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xxs),
+            Text(
+              value,
+              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+            ),
+            if (footnote != null)
+              Text(footnote!, style: const TextStyle(color: AppColors.muted)),
+          ],
         ),
-        const SizedBox(height: AppSpacing.xxs),
-        Text(
-          value,
-          style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
-        ),
-        if (footnote != null)
-          Text(footnote!, style: const TextStyle(color: AppColors.muted)),
-      ],
+      ),
     );
   }
 }

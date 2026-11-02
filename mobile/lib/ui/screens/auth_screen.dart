@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -53,45 +54,70 @@ class _AuthScreenState extends State<AuthScreen> {
                 title: _register ? 'Create account' : 'Sign in',
                 onBack: () => Navigator.pop(context),
               ),
-              Text(
-                _register
-                    ? 'Register to upload Survival and Puzzle Rush scores.'
-                    : 'Sign in to upload scores and appear on the leaderboard.',
-                style: const TextStyle(color: AppColors.muted, height: 1.4),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              TextField(
-                controller: _username,
-                style: const TextStyle(color: AppColors.onCanvas),
-                decoration: _field('Username'),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              TextField(
-                controller: _password,
-                obscureText: true,
-                style: const TextStyle(color: AppColors.onCanvas),
-                decoration: _field('Password'),
-              ),
-              if (auth.error != null) ...[
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  auth.error!,
-                  style: const TextStyle(color: AppColors.lifeLost),
+              Expanded(
+                child: ListView(
+                  children: [
+                    Text(
+                      _register
+                          ? 'Register to upload Survival and Puzzle Rush scores.'
+                          : 'Sign in to upload scores and appear on the leaderboard.',
+                      style: const TextStyle(
+                        color: AppColors.muted,
+                        height: 1.4,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    TextField(
+                      controller: _username,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      textInputAction: TextInputAction.next,
+                      autofillHints: const [AutofillHints.username],
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                          RegExp(r'[A-Za-z0-9_]'),
+                        ),
+                      ],
+                      style: const TextStyle(color: AppColors.onCanvas),
+                      decoration: _field('Username'),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    TextField(
+                      controller: _password,
+                      obscureText: true,
+                      textInputAction: TextInputAction.done,
+                      autofillHints: const [AutofillHints.password],
+                      onSubmitted: (_) {
+                        if (!auth.busy) {
+                          _submit();
+                        }
+                      },
+                      style: const TextStyle(color: AppColors.onCanvas),
+                      decoration: _field('Password'),
+                    ),
+                    if (auth.error != null) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(
+                        auth.error!,
+                        style: const TextStyle(color: AppColors.lifeLost),
+                      ),
+                    ],
+                    const SizedBox(height: AppSpacing.md),
+                    PrimaryButton(
+                      label: _register ? 'Create account' : 'Sign in',
+                      onPressed: auth.busy ? null : _submit,
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    SecondaryButton(
+                      label: _register
+                          ? 'Already have an account? Sign in'
+                          : 'Need an account? Register',
+                      onPressed: () => setState(() => _register = !_register),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                  ],
                 ),
-              ],
-              const Spacer(),
-              PrimaryButton(
-                label: _register ? 'Create account' : 'Sign in',
-                onPressed: auth.busy ? null : _submit,
               ),
-              const SizedBox(height: AppSpacing.xs),
-              SecondaryButton(
-                label: _register
-                    ? 'Already have an account? Sign in'
-                    : 'Need an account? Register',
-                onPressed: () => setState(() => _register = !_register),
-              ),
-              const SizedBox(height: AppSpacing.sm),
             ],
           ),
         ),

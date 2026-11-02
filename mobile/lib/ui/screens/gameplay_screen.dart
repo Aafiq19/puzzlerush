@@ -139,8 +139,7 @@ class _GameplayScreenState extends State<GameplayScreen> {
                 onBack: () => exitToHome(context),
                 trailing: IconButton(
                   tooltip: 'Pause',
-                  onPressed:
-                      state.phase == GamePhase.paused || offeringRescue
+                  onPressed: state.phase == GamePhase.paused || offeringRescue
                       ? null
                       : controller.pause,
                   icon: const Icon(Icons.pause_rounded),
@@ -312,38 +311,41 @@ class _FeedbackPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final correct = state.lastAnswerCorrect == true;
     final points = state.lastPointsAwarded ?? 0;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppSpacing.radius),
-        border: Border.all(
-          color: correct ? AppColors.rush : AppColors.lifeLost,
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(AppSpacing.radius),
+          border: Border.all(
+            color: correct ? AppColors.rush : AppColors.lifeLost,
+          ),
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            correct ? 'Correct answer!' : 'Incorrect answer',
-            style: TextStyle(
-              fontWeight: FontWeight.w700,
-              fontSize: 18,
-              color: correct ? AppColors.rush : AppColors.lifeLost,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              correct ? 'Correct answer!' : 'Incorrect answer',
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 18,
+                color: correct ? AppColors.rush : AppColors.lifeLost,
+              ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.xxs),
-          if (state.lastSelected != null)
-            Text('You chose ${state.lastSelected}.'),
-          if (!correct && state.puzzle != null)
-            Text('Correct answer ${state.puzzle!.answer}.'),
-          const SizedBox(height: AppSpacing.xxs),
-          Text(
-            correct ? '+$points points' : 'Score unchanged. Combo reset.',
-            style: const TextStyle(color: AppColors.muted),
-          ),
-        ],
+            const SizedBox(height: AppSpacing.xxs),
+            if (state.lastSelected != null)
+              Text('You chose ${state.lastSelected}.'),
+            if (!correct && state.puzzle != null)
+              Text('Correct answer ${state.puzzle!.answer}.'),
+            const SizedBox(height: AppSpacing.xxs),
+            Text(
+              correct ? '+$points points' : 'Score unchanged. Combo reset.',
+              style: const TextStyle(color: AppColors.muted),
+            ),
+          ],
+        ),
       ),
     );
   }
