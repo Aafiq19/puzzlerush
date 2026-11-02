@@ -1,0 +1,88 @@
+mobile/lib/state/rescue_controller.dart
+  s_a6f0db01fa1eb7::t_6404856203f5b2 1-68
+mobile/lib/main.dart
+  s_a6f0db01fa1eb7::t_33234688fc1377 5-7,16-24
+mobile/lib/domain/game_mode.dart
+  s_a6f0db01fa1eb7::t_0f29ba9fff507c 69-70
+  s_a6f0db01fa1eb7::t_872614bdae20cb 53-54
+mobile/lib/ui/screens/instructions_screen.dart
+  s_a6f0db01fa1eb7::t_fefce486575652 67,69-73
+  s_a6f0db01fa1eb7::t_0d71f669bcde4d 68,74-75
+mobile/test/state/game_controller_test.dart
+  s_a6f0db01fa1eb7::t_9ea369cbbdc513 58,66-67,72-84
+  s_a6f0db01fa1eb7::t_547d69ee950bb7 8
+  s_a6f0db01fa1eb7::t_9416916547dd96 85-86
+mobile/test/state/rescue_controller_test.dart
+  s_a6f0db01fa1eb7::t_8d488c3878c893 1-60
+mobile/lib/ui/screens/rescue_screen.dart
+  s_a6f0db01fa1eb7::t_7d0860bfa037f9 1-229
+mobile/test/ui/gameplay_test.dart
+  s_a6f0db01fa1eb7::t_2af72e1d07e101 89-91
+mobile/lib/app.dart
+  s_a6f0db01fa1eb7::t_47f4420188b06e 8,11,14,22
+  s_a6f0db01fa1eb7::t_b967b4b03348d1 64-75
+  s_a6f0db01fa1eb7::t_1076cd70159818 1-2
+  s_a6f0db01fa1eb7::t_9f647468cd9327 106-109
+  s_a6f0db01fa1eb7::t_7c45b43ef24e2b 105,110
+  s_a6f0db01fa1eb7::t_b4d9adf96a315b 85
+  s_a6f0db01fa1eb7::t_30d37e63ddf62e 129-136
+  s_a6f0db01fa1eb7::t_4385e17b4efcff 29,34
+mobile/test/ui/rescue_test.dart
+  s_a6f0db01fa1eb7::t_496003dfbe1a81 1-148
+mobile/lib/state/game_controller.dart
+  s_a6f0db01fa1eb7::t_c409478fbf3546 9
+  s_a6f0db01fa1eb7::t_d53db4f7c18bbb 58-63,70-77
+  s_a6f0db01fa1eb7::t_8ead47c1b21cc8 78-80
+mobile/test/domain/game_engine_test.dart
+  s_a6f0db01fa1eb7::t_1f9cb932d1c2eb 133-183
+  s_a6f0db01fa1eb7::t_81da4b8b6a7e3c 7
+mobile/lib/domain/game_engine.dart
+  s_a6f0db01fa1eb7::t_5efd6ccacafdb9 5
+  s_a6f0db01fa1eb7::t_713196c3f23313 87-126,130-131
+mobile/lib/data/db.dart
+  s_a6f0db01fa1eb7::t_1f08f36b8d1b23 4,28-47
+  s_a6f0db01fa1eb7::t_36da27ebd6fc0b 61
+mobile/lib/domain/rescue_outcome.dart
+  s_a6f0db01fa1eb7::t_2f888400c8ddfc 1
+mobile/test/data/fish/rescue_puzzle_repository_test.dart
+  s_a6f0db01fa1eb7::t_5002039ffc3883 1-77,79-80
+  s_a6f0db01fa1eb7::t_481d9a6f7bb375 78
+mobile/lib/domain/game_event.dart
+  s_a6f0db01fa1eb7::t_0d3b984039687f 44-47
+mobile/lib/domain/game_state.dart
+  s_a6f0db01fa1eb7::t_d0b11a59a6cb36 112
+  s_a6f0db01fa1eb7::t_59c2b5d0abe13a 4-11
+  s_a6f0db01fa1eb7::t_0a8eafbafe97d3 33
+  s_a6f0db01fa1eb7::t_8e364ce475799b 81
+  s_a6f0db01fa1eb7::t_3f3899f4d46b0f 52
+mobile/lib/core/routing/app_routes.dart
+  s_a6f0db01fa1eb7::t_bc0610d4e99df7 6
+mobile/lib/data/fish/rescue_cache_dao.dart
+  s_a6f0db01fa1eb7::t_ded7cbd363917d 1-79
+mobile/lib/data/fish/rescue_puzzle_repository.dart
+  s_a6f0db01fa1eb7::t_bc4511bf18b628 1-44
+mobile/lib/ui/screens/gameplay_screen.dart
+  s_a6f0db01fa1eb7::t_92df25301fe28c 200,203-207
+  s_a6f0db01fa1eb7::t_6adbc1a45d1df9 71-94
+  s_a6f0db01fa1eb7::t_4ce6c5e7ada634 8
+  s_a6f0db01fa1eb7::t_5f2e9fbb900dd5 135-136
+  s_a6f0db01fa1eb7::t_f4e18e2fe8d07f 121
+  s_a6f0db01fa1eb7::t_88ed7482901b3c 345-373
+  s_a6f0db01fa1eb7::t_d46ecc18525de1 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dee3eb24b6069c70e657dbe57835b41bd2a517a2",
+  "prompts": {},
+  "sessions": {
+    "s_a6f0db01fa1eb7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7ede8c02-94be-4c46-9a48-0620da506453",
+        "model": "grok-4.6"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
