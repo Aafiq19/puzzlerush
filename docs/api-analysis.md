@@ -93,4 +93,8 @@ Limitations:
 
 Live read-only requests were made on 2 Nov 2026 (JSON and CSV, including `out=json&base64=yes`). Field meanings were checked against the official `doc.php` page, the lecturer's demo (`solution = parsed.fish`), and by counting objects in several real images.
 
-A client smoke test in the app is still required in Step 6.
+A client smoke test lives at `mobile/test/data/fish/fish_api_smoke_test.dart`. It is skipped unless `FISH_API_SMOKE=1` is set:
+
+```bash
+cd mobile && FISH_API_SMOKE=1 flutter test test/data/fish/fish_api_smoke_test.dart
+```
