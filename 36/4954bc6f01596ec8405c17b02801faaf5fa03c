@@ -1,0 +1,40 @@
+mobile/lib/domain/math_puzzle_generator.dart
+  s_a6f0db01fa1eb7::t_7b43d29e149019 1-107
+mobile/lib/domain/game_state.dart
+  s_a6f0db01fa1eb7::t_444495ccd2079e 1-104
+mobile/test/domain/game_engine_test.dart
+  s_a6f0db01fa1eb7::t_8eaf6b84ad9e10 42
+  s_a6f0db01fa1eb7::t_326096bb5ee072 1-41,43-139
+mobile/lib/domain/scoring.dart
+  s_a6f0db01fa1eb7::t_34c1f506a00165 1-20
+mobile/lib/domain/math_puzzle.dart
+  s_a6f0db01fa1eb7::t_cc172a77c17777 1-13
+mobile/lib/domain/game_event.dart
+  s_a6f0db01fa1eb7::t_35fd2e1b880f83 1-43
+mobile/lib/domain/game_engine.dart
+  s_a6f0db01fa1eb7::t_aaed17491193a3 1-195
+mobile/test/domain/answer_options_test.dart
+  s_a6f0db01fa1eb7::t_14eebdc8a43aeb 1-23
+mobile/test/domain/scoring_test.dart
+  s_a6f0db01fa1eb7::t_50149193994b19 1-18
+mobile/lib/domain/answer_options.dart
+  s_a6f0db01fa1eb7::t_3c80026cdc7a16 1-40
+mobile/test/domain/math_puzzle_generator_test.dart
+  s_a6f0db01fa1eb7::t_f9c35d69a93034 1-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "364954bc6f01596ec8405c17b02801faaf5fa03c",
+  "prompts": {},
+  "sessions": {
+    "s_a6f0db01fa1eb7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7ede8c02-94be-4c46-9a48-0620da506453",
+        "model": "grok-4.6"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
