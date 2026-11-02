@@ -2,13 +2,16 @@
 
 ## Overview
 
-A Flutter client owns gameplay, local SQLite, and optional sync. Puzzle images come from the university Fish API. Our FastAPI service stores users and submitted runs in PostgreSQL.
+A Flutter client owns the main math game, local SQLite, and optional result sync. The university Fish API is used only when a rescue is offered. Our FastAPI service stores users and submitted runs in PostgreSQL.
 
 ```
-Flutter UI → controllers (provider) → GameEngine (pure Dart)
-                                 → PuzzleRepository → Fish API / SQLite cache
-                                 → SyncService → BackendApiClient → FastAPI → PostgreSQL
+Flutter UI → GameController → GameEngine + MathPuzzleGenerator
+           → RescueController → RescuePuzzleRepository → FishApiClient → Fish API
+                             → RescueQuestionGenerator
+           → SyncService → BackendApiClient → FastAPI → PostgreSQL
 ```
+
+The main game never imports Fish API code. The only link is a `RescueOutcome` returned from the rescue route.
 
 ## Mobile layout (`mobile/lib/`)
 
@@ -16,11 +19,11 @@ Flutter UI → controllers (provider) → GameEngine (pure Dart)
 | --- | --- |
 | `main.dart`, `app.dart` | Provider wiring, routes, theme |
 | `core/` | Config, theme tokens, shared errors |
-| `domain/` | `GameMode`, `GameState`, `GameEngine`, scoring, answer options |
-| `data/puzzles/` | Fish client, CSV parser, puzzle DAO, repository |
+| `domain/` | `GameMode`, `GameState`, `GameEngine`, `MathPuzzleGenerator`, `answer_options`, `RescueQuestionGenerator` |
+| `data/fish/` | `FishApiClient`, JSON parse, PNG decode, rescue cache DAO, `RescuePuzzleRepository` |
 | `data/results/` | Local run results and pending-sync rows |
 | `data/backend/` | HTTP client for our API, auth repository, sync |
-| `state/` | ChangeNotifiers (`GameController`, profile, auth, connectivity, leaderboard) |
+| `state/` | ChangeNotifiers (`GameController`, `RescueController`, profile, auth, connectivity, leaderboard) |
 | `ui/screens/`, `ui/widgets/` | Presentation only |
 
 No extra interface layer by default. Pass dependencies through constructors so tests can inject fakes.
@@ -31,22 +34,26 @@ No extra interface layer by default. Pass dependencies through constructors so t
 | --- | --- |
 | `main.py` | App factory and router includes |
 | `config.py` | Environment settings |
-| `db.py` | Engine / session (from Step 7) |
+| `db.py` | Engine / session (from Step 8) |
 | `models.py`, `schemas.py` | Persistence and validation |
 | `security.py` | Password hash and JWT |
 | `routers/` | HTTP endpoints |
 
 ## Data flow
 
-1. Player starts a mode → controller loads a puzzle (network if online, else cache).
-2. Clock is held until the puzzle is ready.
-3. Player taps an option → engine returns a new `GameState` and a `GameEvent`.
-4. UI shows feedback; continue loads the next puzzle or game over.
-5. Signed-in runs are written to `pending_sync` and uploaded when connectivity allows.
+1. Player starts a mode → `GameController` asks `MathPuzzleGenerator` for a question (always local).
+2. Player taps an option → engine returns a new `GameState` and a `GameEvent`.
+3. UI shows feedback. Continue loads the next puzzle or Game Over.
+4. If the last life would be lost and rescue is unused → offer dialog.
+5. If accepted → rescue route fetches (or uses cache), generates a question from `fish`/`chest`, player answers.
+6. `RescueOutcome` (`succeeded | failed | unavailable | declined`) is popped back. Success sets lives to 1 and continues; otherwise Game Over.
+7. Signed-in runs are written to `pending_sync` and uploaded when connectivity allows.
 
 ## Error handling
 
-- Fish API failures: typed client error → retry UI; run preserved.
+- Fish API / decode / invalid counts: typed `FishApiError` → rescue unavailable → Game Over. The main run is not left stuck.
+- Offline with a cached rescue puzzle: rescue can proceed.
+- Offline with no cache: rescue unavailable.
 - Backend 401: keep pending row, prompt sign-in.
 - Backend 422: mark pending row rejected (do not retry forever).
 - Network / 5xx: increment attempts, retry later.
@@ -62,4 +69,4 @@ See `docs/testing-strategy.md`. Domain logic is unit-tested without Flutter. API
 
 ## Design decisions
 
-Recorded in `docs/adr/`: provider, SQLite cache, thin FastAPI + JWT, idempotent sync, wireframe rules + prototype visuals.
+Recorded in `docs/adr/`: provider, SQLite for results and a small rescue cache, thin FastAPI + JWT, idempotent sync, wireframe rules + prototype visuals, math main game + Fish API rescue.

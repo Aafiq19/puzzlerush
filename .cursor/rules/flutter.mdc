@@ -10,5 +10,7 @@ globs: mobile/**
 - Named routes with Navigator 1.0. Do not add a routing package.
 - Never display or log the puzzle answer before the player submits.
 - Fish API client and backend API client stay separate. Do not mix their models.
+- Main-game code (`GameEngine`, `GameController`, `MathPuzzleGenerator`) must not import Fish API types. Rescue talks to the main game only through `RescueOutcome`.
+- Do not add OCR or computer-vision packages. Read `fish` and `chest` from the API JSON.
 - Prefer constructor injection so tests can pass fakes. Avoid service locators.
 - After changes: `flutter analyze` and `flutter test` from `mobile/`.

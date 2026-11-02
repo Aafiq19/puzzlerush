@@ -11,7 +11,7 @@ Confirmed assignment needs, design inventory, and open questions. Distinguish **
   - Event-driven programming
   - Interoperability with external services
   - Virtual identity / authentication
-- Gameplay rules live in the app, not in the university puzzle API.
+- Main-game rules live in the app. The university Fish API is used only for the rescue challenge.
 
 ## Product decisions (agreed)
 
@@ -19,6 +19,9 @@ Confirmed assignment needs, design inventory, and open questions. Distinguish **
 - Prototype (`prototype.pdf.pdf`) is the source of truth for **visual style**, loading/retry/pause states, and reusable components.
 - State management: `provider` + `ChangeNotifier`.
 - MVP includes a **thin backend**: register/login (JWT), submit run results, global leaderboard. Guest play stays fully local.
+- Main game: our own mathematical puzzle generator. Fully playable offline.
+- Rescue: Fish API `fish` and `chest` values generate a math question. No OCR or computer vision.
+- Rescue trigger: only when a wrong answer or Survival timeout would remove the **last life**; at most **once per run**; never in Practice.
 
 ## Game rules (wireframe)
 
@@ -35,21 +38,29 @@ Scoring (wireframe):
 - Wrong answer: −1 life, combo reset, score unchanged.
 - Answer is never shown before submit.
 
+Rescue (decided):
+
+- Offered only on last-life loss. Not offered when Puzzle Rush’s 90-second clock expires.
+- Clock held during offer and rescue.
+- Success: lives = 1, score unchanged, combo stays reset, next round.
+- Fail, decline, or unavailable: short explanation, then Game Over.
+
 ## Screen inventory
 
 | Screen | Source | MVP? | Implementation step |
 | --- | --- | --- | --- |
-| Home Dashboard | Wireframe /4 | Yes | 2 (static), 6 (real stats) |
+| Home Dashboard | Wireframe /4 | Yes | 2 (static), 5 (real stats) |
 | Mode Selection | Wireframe /5 | Yes | 2 |
-| Pre-Game Instructions | Wireframe /6 | Yes | 2 |
-| Main Gameplay | Wireframe /7 | Yes | 5 |
-| Correct / incorrect feedback | Wireframe /8–9 | Yes | 5 |
-| Pause | Wireframe /10 | Yes | 5 |
-| Game Over | Wireframe /11 | Yes | 5 (session stats), 6 (persisted high score) |
-| Puzzle loading / retry | Prototype | Yes | 5 |
-| Offline empty cache | Derived | Yes | 6 |
+| Pre-Game Instructions | Wireframe /6 | Yes | 2 (static), 4 (math copy) |
+| Main Gameplay | Wireframe /7 | Yes | 4 (question card, not API image) |
+| Correct / incorrect feedback | Wireframe /8–9 | Yes | 4 |
+| Pause | Wireframe /10 | Yes | 4 |
+| Game Over | Wireframe /11 | Yes | 4 (session stats), 5 (persisted high score) |
+| Rescue offer dialog | Prototype DIALOG/RETRY | Yes | 7 |
+| Rescue challenge | Derived (full-screen route) | Yes | 7 |
+| Rescue unavailable | Derived | Yes | 7 |
 | Leaderboard | Linked in wireframe; designed in prototype | Yes | 9 |
-| Profile (local + account status) | Linked / prototype You tab | Yes | 6, 9 |
+| Profile (local + account status) | Linked / prototype You tab | Yes | 5, 9 |
 | Sign in / Register | Not drawn | Yes (minimal, prototype components) | 9 |
 | Achievements | Linked | Post-MVP | — |
 | Settings | Linked | Post-MVP | — |
@@ -60,12 +71,14 @@ Wireframe pages labelled 1–3 are **missing** from `wireframe.pdf.pdf`.
 
 ## Explicitly not in MVP
 
-Achievements, settings (sound/haptics/motion), Sprint mode, speed bonus, weekly leaderboards, tab bar, server-side profile editing, refresh tokens, Alembic, production hosting, strong anti-cheat.
+OCR, object detection, computer vision, a custom counting model. More than one rescue per run, a rescue timer, rescue bonus points. Achievements, settings (sound/haptics/motion), Sprint mode, speed bonus, weekly leaderboards, tab bar, server-side profile editing, refresh tokens, Alembic, production hosting, strong anti-cheat.
 
 ## Open questions / assumptions
 
 - Survival: 20 seconds per puzzle; timeout costs a life (**assumed** from prototype).
 - Practice: no lives, no timer, play until exit (**assumed**).
-- Clock is **held** during loading, retry, pause, and answer feedback (**assumed**).
+- Clock is **held** during pause, answer feedback, rescue offer, and rescue (**assumed**).
+- Rescue: single attempt, no timer, no points, combo stays reset (**assumed**).
+- Rescue question **states the counts** in the text (**recommendation**; confirm with lecturer).
 - "Level 6 · Puzzle Explorer" is undefined → post-MVP.
-- Target platform for development: Android emulator first (**assumed**).
+- Target platform for development: Android emulator first; iOS simulator also used (**confirmed locally**).

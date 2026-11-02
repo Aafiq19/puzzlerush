@@ -1,65 +1,96 @@
 # University Fish API analysis
 
-Source of truth for puzzle content. This is **not** an accounts, scores, or leaderboard API.
+The Fish API is used only for the **rescue challenge**. It is not an accounts, scores, or leaderboard service, and it is not the source of main-game puzzles.
+
+Counts come from the JSON fields. Do not use OCR or computer vision to count objects.
 
 ## Endpoint
 
 - Method: `GET`
-- URL: `https://marcconrad.com/uob/fish/api.php?out=csv&base64=yes`
+- URL (preferred): `https://marcconrad.com/uob/fish/api.php?out=json&base64=yes`
 - Auth: none
 - Body: none
 
-Query parameters (from the assignment URL):
+Query parameters (both optional; documented at `https://marcconrad.com/uob/fish/doc.php`):
 
-| Parameter | Purpose |
+| Parameter | Default | Purpose |
+| --- | --- | --- |
+| `out=json` or `out=csv` | `json` | Response format |
+| `base64=yes` or `base64=no` | `no` | Embed the PNG as base64, or return an image URL |
+
+The client uses JSON with an embedded image so there is no second request to another host.
+
+## JSON response (confirmed)
+
+```json
+{ "question": "<base64 PNG>", "fish": 6, "chest": 4 }
+```
+
+| Field | Meaning |
 | --- | --- |
-| `out=csv` | Return a CSV text line |
-| `base64=yes` | Embed the puzzle image as base64 instead of a remote URL |
+| `question` | Base64-encoded PNG of the puzzle (660×360, transparent background) when `base64=yes`; otherwise a URL to the PNG |
+| `fish` | Number of fish in the image. Official answer in the lecturer's demo (`solution = parsed.fish`) |
+| `chest` | Number of treasure chests in the image |
 
-Other `out` values (for example JSON) are **unconfirmed**. The app must not depend on them.
+The API does not provide a puzzle ID, a text description, or any other numbers.
 
-## Sample response (captured, not a live request)
+## CSV response
 
-One CSV line with three fields:
+```text
+<base64 PNG or URL>,<fish>,<chest>
+```
 
-1. Base64-encoded PNG (sample decoded to 660×360, ~81 KB).
-2. Extra field: `0` — **meaning unknown**. Store as raw `extra`; do not show it.
-3. Answer: `7` (integer). The sample image shows 7 treasure chests, so the task is counting objects.
+The middle numeric field is the fish count. The last numeric field is the chest count.
 
-The capture file also contained `Source URL:` / `Title:` lines from the download tool. Those are **not** part of the API.
+## Observed ranges
 
-## Client handling
+- Fish: 0–9 (the lecturer's demo input is limited to 0–9).
+- Chests: 0–11.
 
-1. Trim the body. Split from the **right** so the last two comma-separated tokens are extra + answer (the base64 payload must not be split on internal commas if any appear).
-2. Base64-decode field 1. Reject if it is not a PNG (`89 50 4E 47` signature).
-3. Parse field 3 as an integer. Compare the player's choice with integer equality.
-4. Display with `Image.memory`. No second image request.
-5. Generate three distinct non-negative distractors near the answer and shuffle four options. Clamp at 0.
-6. Never render the answer before submit.
+A safety bound of 0–20 is applied in the client.
+
+## Image handling
+
+1. Base64-decode `question`.
+2. Reject the response unless the bytes start with the PNG signature (`89 50 4E 47`).
+3. Display with `Image.memory`. No second image request when `base64=yes`.
+
+## Rescue questions
+
+`fish` is the official answer to the original university “count the fish” puzzle. It is **not** automatically the answer to every rescue question.
+
+The app generates a new mathematical question from the validated `fish` and `chest` values (equal share when valid, otherwise total or difference). The rescue answer is computed from that template and checked separately.
+
+Never show the rescue answer before the player submits.
 
 ## Errors
 
-Treat as `PuzzleFetchError`:
+Treat as `FishApiError`:
 
 - HTTP status other than 200
 - Timeout (10 seconds)
-- Empty / wrong field count
-- Invalid base64, non-PNG, non-integer answer
+- Empty body or invalid JSON
+- Missing or non-integer `fish` / `chest`
+- Counts outside 0–20
+- Invalid base64, non-PNG data
 - No network
 
-UI: retry dialog; clock and lives held. If the cache is empty and the device is offline, the game cannot start.
+Quirk (confirmed 2 Nov 2026): the response header may say `Content-Type: text/html` even when the body is JSON. Parse the body; do not trust the header.
+
+UI: the rescue is **unavailable**; the main game is not blocked. Clock and lives stay held until the player acknowledges and the run ends or continues according to rescue rules.
 
 ## Caching
 
-Safe to store locally: image bytes, integer answer, extra string, fetch time, usage counters, content hash of the image (no puzzle id is provided).
+Safe to store locally: image bytes, `fish`, `chest`, fetch time. There is no authentication or personal data. No puzzle ID exists, so duplicates can be detected with a hash of the image. Each cached rescue puzzle is used once.
 
 Limitations:
 
-- No stable puzzle id → duplicates detected by image hash.
-- Rate limits and uptime unknown.
-- Offline play depends entirely on a prefetched cache.
-- Answer range unknown; distractor generation must clamp at 0.
+- Rate limits and uptime unknown. The service “may be discontinued without notice”.
+- Offline rescue works only if a cached puzzle is already on the device.
+- The main math game does not need this cache.
 
 ## Verification status
 
-A captured sample was decoded locally during planning. A live request is **not** claimed until Step 4’s smoke test on a networked machine.
+Live read-only requests were made on 2 Nov 2026 (JSON and CSV, including `out=json&base64=yes`). Field meanings were checked against the official `doc.php` page, the lecturer's demo (`solution = parsed.fish`), and by counting objects in several real images.
+
+A client smoke test in the app is still required in Step 6.

@@ -1,23 +1,24 @@
-# ADR 0002 — SQLite for local puzzles and results
+# ADR 0002 — SQLite for local results and a small rescue cache
 
 ## Context
 
-Offline play needs cached puzzle images and answers. Local statistics need persisted runs.
+Local statistics need persisted runs. The rescue challenge may need a previously fetched Fish API puzzle when the player is offline. The main math game does not need a puzzle-image cache.
 
 ## Decision
 
-Store puzzles (image BLOB, answer, extra, content hash) and game results in SQLite via `sqflite`. Target cache ~20 puzzles (cap 50).
+Store game results, local profile, and up to **3** unused rescue puzzles (image BLOB, `fish`, `chest`) in SQLite via `sqflite`. Each rescue row is deleted after use.
 
 ## Alternatives
 
 - SharedPreferences — cannot hold binary images well.
-- Files on disk + a metadata DB — better at large scale, two stores to keep in sync.
+- Files on disk + a metadata DB — two stores to keep in sync.
 - Hive/Isar — extra dependency without a teaching benefit.
+- Caching ~20 Fish puzzles for the whole game — no longer needed; the main game is generated locally.
 
 ## Reasons
 
-SQLite matches the assignment stack, keeps cache and results in one transactional store, and is easy to inspect.
+SQLite matches the assignment stack, keeps results and a tiny rescue cache in one transactional store, and is easy to inspect.
 
 ## Consequences
 
-BLOBs of ~80 KB each are fine at this size. Schema changes need a version bump. Cached answers exist on-device; we do not claim anti-cheat.
+A few ~80 KB BLOBs are fine. Schema changes need a version bump. Cached `fish`/`chest` exist on-device; we do not claim anti-cheat. Offline rescue works only if a cached puzzle is already present.

@@ -1,6 +1,6 @@
 # PuzzleRush
 
-Offline-first Flutter puzzle game for a university assignment. Puzzles come from the university Fish API. Gameplay rules live in the app. A thin FastAPI + PostgreSQL service will later handle optional accounts, result upload, and a leaderboard.
+Offline-first Flutter math puzzle game for a university assignment. The main game generates questions locally. The university Fish API is used only for a last-life rescue (`fish` and `chest` counts plus the puzzle image). A thin FastAPI + PostgreSQL service will later handle optional accounts, result upload, and a leaderboard.
 
 This repository currently contains **planning documentation** and a **runnable empty skeleton** (Step 1). Game screens and backend business logic are not implemented yet.
 
@@ -25,7 +25,7 @@ flutter pub get
 flutter run
 ```
 
-The app should show a centred **PuzzleRush** label.
+The app opens on the Home dashboard (dark prototype theme). Play leads to mode selection, then instructions, then a gameplay placeholder.
 
 ```bash
 cd mobile
@@ -54,7 +54,7 @@ pytest
 
 ## Local PostgreSQL
 
-Used from Step 7 onward. Safe to start now:
+Used from Step 8 onward. Safe to start now:
 
 ```bash
 docker compose up -d db

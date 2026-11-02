@@ -11,15 +11,17 @@ Report the actual command output. Do not claim tests passed if they were not run
 
 ## Dart unit tests
 
+- Math puzzle generator: seeded, integer answers ≥ 0, exact division, four options with one correct.
 - Game engine: scoring, combo, lives, per-mode end conditions, ticks (`fake_async`).
-- Answer-option generator.
-- CSV parser (including the captured Fish API sample and malformed inputs).
-- Puzzle repository: cache vs network, using fakes + `sqflite_common_ffi`.
+- Rescue eligibility: last life, once per run, Practice never, total-time expiry never.
+- Rescue question generator: equal share only when `fish % chest == 0` and `chest >= 2`; total always valid; zeros handled; answer matches the template.
+- Fish JSON parser (fixtures and malformed inputs).
+- Rescue cache: network first, then cache; used once.
 - Sync service: success, duplicate, rejected, network failure, 401.
 
 ## Widget tests
 
-Navigation, four answer options, tap → feedback, loading/retry, game-over summary.
+Navigation, four answer options, tap → feedback, game-over summary, rescue dialog, rescue screen, unavailable fallback.
 
 ## Backend
 
@@ -28,11 +30,11 @@ Navigation, four answer options, tap → feedback, loading/retry, game-over summ
 - Auth: register, login, `/me`, duplicate username, bad token.
 - Results: validation, idempotent `client_run_id`, leaderboard order.
 
-## Manual (from Step 5 onward)
+## Manual (from Step 4 onward)
 
-- Play each mode on an emulator.
-- Airplane mode with cache / without cache.
-- API down mid-run → retry holds the run.
+- Play each mode on an emulator, including airplane mode.
+- Last-life rescue online (success and fail).
+- Last-life rescue offline with empty cache → unavailable → Game Over.
 - Sign in, play offline, reconnect → one PostgreSQL row.
 
 ## Honesty
