@@ -5,19 +5,6 @@ import '../../core/theme/app_spacing.dart';
 import '../widgets/app_header.dart';
 import '../widgets/stat_card.dart';
 
-class GameOverPlaceholderScreen extends StatelessWidget {
-  const GameOverPlaceholderScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const _PlaceholderScaffold(
-      title: 'Game over',
-      heading: 'Run complete',
-      body: 'A full summary will appear once gameplay is implemented.',
-    );
-  }
-}
-
 class LeaderboardPlaceholderScreen extends StatelessWidget {
   const LeaderboardPlaceholderScreen({super.key});
 

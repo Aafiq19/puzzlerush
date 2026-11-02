@@ -58,9 +58,8 @@ void main() {
     await tester.tap(find.text('Start Game'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Practice  ·  Placeholder'), findsOneWidget);
-    expect(find.text('Puzzle image\nComing in a later step'), findsOneWidget);
-    expect(find.text('6'), findsOneWidget);
+    expect(find.text('Choose the correct answer'), findsOneWidget);
+    expect(find.textContaining('Practice  ·  Round 1'), findsOneWidget);
   });
 
   testWidgets('back from mode select returns home', (tester) async {

@@ -57,7 +57,7 @@ class InstructionsScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     _RuleCard(
-                      title: 'Inspect the image',
+                      title: 'Read the question',
                       body: mode.inspectHint,
                     ),
                     const SizedBox(height: AppSpacing.xs),

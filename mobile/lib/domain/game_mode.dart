@@ -47,9 +47,9 @@ class GameModeConfig {
     id: GameModeId.puzzleRush,
     name: 'Puzzle Rush',
     shortDescription:
-        'Race the clock. Solve up to 10 visual puzzles in 90 seconds.',
+        'Race the clock. Solve up to 10 math puzzles in 90 seconds.',
     inspectHint:
-        'Look closely at the visual puzzle, then choose one of four answers.',
+        'Read the question, then choose one of four answers.',
     livesHint: 'A wrong answer costs one life and resets your combo.',
     clockHint:
         'Finish 10 rounds before time runs out. The game also ends at zero lives.',
@@ -64,7 +64,7 @@ class GameModeConfig {
     shortDescription:
         'Keep solving with limited lives. The game ends when lives run out.',
     inspectHint:
-        'Look closely at the visual puzzle, then choose one of four answers.',
+        'Read the question, then choose one of four answers.',
     livesHint: 'A wrong answer or a timeout costs one life and resets your combo.',
     clockHint: 'Each puzzle has 20 seconds. Zero lives ends the run.',
     startingLives: 3,
@@ -77,7 +77,7 @@ class GameModeConfig {
     name: 'Practice',
     shortDescription: 'Solve at your own pace. No competitive time pressure.',
     inspectHint:
-        'Look closely at the visual puzzle, then choose one of four answers.',
+        'Read the question, then choose one of four answers.',
     livesHint: 'Practice has no lives. A wrong answer just resets your combo.',
     clockHint: 'There is no countdown. Exit whenever you are done.',
   );

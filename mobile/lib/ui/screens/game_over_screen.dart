@@ -1,0 +1,133 @@
+import 'package:flutter/material.dart';
+
+import '../../core/routing/app_routes.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../domain/game_mode.dart';
+import '../../domain/game_state.dart';
+import '../widgets/app_header.dart';
+import '../widgets/primary_button.dart';
+import '../widgets/secondary_button.dart';
+import '../widgets/stat_card.dart';
+
+class GameOverScreen extends StatelessWidget {
+  const GameOverScreen({super.key, this.run});
+
+  final GameState? run;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = run;
+    final attempted = state?.attemptedCount ?? 0;
+    final correct = state?.correctCount ?? 0;
+    final accuracy = attempted == 0 ? 0 : ((correct / attempted) * 100).round();
+    final mode = state?.mode ?? GameModeConfig.puzzleRush;
+    final heading = _heading(state?.gameOverReason);
+
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppHeader(
+                title: 'Game over',
+                onBack: () => Navigator.popUntil(
+                  context,
+                  (route) =>
+                      route.settings.name == AppRoutes.home || route.isFirst,
+                ),
+              ),
+              Text(
+                heading,
+                style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: AppSpacing.xxs),
+              Text(
+                state?.mode.name ?? 'PuzzleRush',
+                style: const TextStyle(color: AppColors.muted),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Expanded(
+                child: ListView(
+                  children: [
+                    Row(
+                      children: [
+                        StatCard(
+                          value: '${state?.score ?? 0}',
+                          label: 'Final score',
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                        StatCard(
+                          value: '${state?.bestCombo ?? 0}',
+                          label: 'Best combo',
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Row(
+                      children: [
+                        StatCard(value: '$correct', label: 'Correct'),
+                        const SizedBox(width: AppSpacing.xs),
+                        StatCard(value: '$attempted', label: 'Attempted'),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Row(
+                      children: [
+                        StatCard(value: '$accuracy%', label: 'Accuracy'),
+                        const SizedBox(width: AppSpacing.xs),
+                        const StatCard(value: '—', label: 'Highest score'),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              PrimaryButton(
+                label: 'Play Again',
+                onPressed: () {
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    AppRoutes.gameplay,
+                    (route) =>
+                        route.settings.name == AppRoutes.home || route.isFirst,
+                    arguments: mode,
+                  );
+                },
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              SecondaryButton(
+                label: 'Return Home',
+                onPressed: () {
+                  Navigator.popUntil(
+                    context,
+                    (route) =>
+                        route.settings.name == AppRoutes.home || route.isFirst,
+                  );
+                },
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              SecondaryButton(
+                label: 'View Leaderboard',
+                onPressed: () {
+                  Navigator.pushNamed(context, AppRoutes.leaderboard);
+                },
+              ),
+              const SizedBox(height: AppSpacing.sm),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  String _heading(GameOverReason? reason) {
+    return switch (reason) {
+      GameOverReason.roundsCompleted => 'Puzzle Rush complete',
+      GameOverReason.livesDepleted => 'Out of lives',
+      GameOverReason.timeExpired => 'Time is up',
+      null => 'Run complete',
+    };
+  }
+}
