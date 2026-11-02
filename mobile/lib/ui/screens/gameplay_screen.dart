@@ -6,6 +6,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../domain/game_state.dart';
 import '../../domain/rescue_outcome.dart';
+import '../../data/backend/sync_service.dart';
 import '../../state/game_controller.dart';
 import '../../state/profile_controller.dart';
 import '../widgets/answer_card.dart';
@@ -56,7 +57,13 @@ class _GameplayScreenState extends State<GameplayScreen> {
         if (!mounted) {
           return;
         }
-        await context.read<ProfileController>().recordRun(snapshot);
+        final result = await context.read<ProfileController>().recordRun(
+          snapshot,
+        );
+        if (!mounted) {
+          return;
+        }
+        await context.read<SyncService?>()?.onGameOver(result);
         if (!mounted) {
           return;
         }

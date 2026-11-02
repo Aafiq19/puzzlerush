@@ -34,9 +34,11 @@ class ProfileController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> recordRun(GameState state) async {
-    await _repository.insertResult(GameResult.fromState(state));
+  Future<GameResult> recordRun(GameState state) async {
+    final result = GameResult.fromState(state);
+    await _repository.insertResult(result);
     await load();
+    return result;
   }
 
   Future<void> setDisplayName(String name) async {

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../state/auth_controller.dart';
 import '../../state/profile_controller.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/stat_card.dart';
@@ -14,6 +15,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stats = context.watch<ProfileController>().stats;
+    final auth = context.watch<AuthController>();
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -31,9 +33,11 @@ class HomeScreen extends StatelessWidget {
                 style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: AppSpacing.xxs),
-              const Text(
-                'Local player',
-                style: TextStyle(color: AppColors.muted),
+              Text(
+                auth.isSignedIn
+                    ? 'Signed in as ${auth.session!.username}'
+                    : 'Local player',
+                style: const TextStyle(color: AppColors.muted),
               ),
               const SizedBox(height: AppSpacing.md),
               Row(

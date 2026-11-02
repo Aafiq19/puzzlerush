@@ -1,7 +1,7 @@
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
-const appSchemaVersion = 2;
+const appSchemaVersion = 3;
 
 Future<void> createAppSchema(Database db, int version) async {
   await db.execute('''
@@ -12,7 +12,8 @@ Future<void> createAppSchema(Database db, int version) async {
       correct INTEGER NOT NULL,
       attempted INTEGER NOT NULL,
       best_combo INTEGER NOT NULL,
-      ended_at TEXT NOT NULL
+      ended_at TEXT NOT NULL,
+      rescue_used INTEGER NOT NULL DEFAULT 0
     )
   ''');
   await db.execute('''
@@ -26,12 +27,35 @@ Future<void> createAppSchema(Database db, int version) async {
     'value': 'Guest',
   });
   await createRescueCacheTable(db);
+  await createPendingSyncTable(db);
 }
 
 Future<void> upgradeAppSchema(Database db, int oldVersion, int newVersion) async {
   if (oldVersion < 2) {
     await createRescueCacheTable(db);
   }
+  if (oldVersion < 3) {
+    await db.execute(
+      'ALTER TABLE game_results ADD COLUMN rescue_used INTEGER NOT NULL DEFAULT 0',
+    );
+    await createPendingSyncTable(db);
+  }
+}
+
+Future<void> createPendingSyncTable(Database db) async {
+  await db.execute('''
+    CREATE TABLE pending_sync (
+      client_run_id TEXT PRIMARY KEY,
+      mode TEXT NOT NULL,
+      score INTEGER NOT NULL,
+      correct INTEGER NOT NULL,
+      attempted INTEGER NOT NULL,
+      best_combo INTEGER NOT NULL,
+      rescue_used INTEGER NOT NULL,
+      status TEXT NOT NULL,
+      attempts INTEGER NOT NULL DEFAULT 0
+    )
+  ''');
 }
 
 Future<void> createRescueCacheTable(Database db) async {

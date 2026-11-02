@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:puzzlerush/app.dart';
 import 'package:puzzlerush/core/routing/app_routes.dart';
+import 'package:puzzlerush/data/backend/backend_api_client.dart';
 import 'package:puzzlerush/domain/game_mode.dart';
 
 void main() {
@@ -76,11 +79,19 @@ void main() {
   testWidgets('explore opens leaderboard and profile placeholders', (
     tester,
   ) async {
-    await tester.pumpWidget(const PuzzleRushApp());
+    await tester.pumpWidget(
+      PuzzleRushApp(
+        backendClient: BackendApiClient(
+          httpClient: MockClient(
+            (_) async => http.Response('{"mode":"survival","entries":[]}', 200),
+          ),
+        ),
+      ),
+    );
 
     await tester.tap(find.text('Leaderboard'));
     await tester.pumpAndSettle();
-    expect(find.text('Online rankings connect in a later step.'), findsOneWidget);
+    expect(find.text('Ranks'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();

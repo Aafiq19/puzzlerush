@@ -7,4 +7,5 @@ abstract final class AppRoutes {
   static const gameOver = '/game-over';
   static const leaderboard = '/leaderboard';
   static const profile = '/profile';
+  static const signIn = '/sign-in';
 }

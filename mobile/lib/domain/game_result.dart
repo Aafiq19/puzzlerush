@@ -1,3 +1,4 @@
+import 'client_run_id.dart';
 import 'game_mode.dart';
 import 'game_state.dart';
 
@@ -10,6 +11,7 @@ class GameResult {
     required this.attempted,
     required this.bestCombo,
     required this.endedAt,
+    this.rescueUsed = false,
   });
 
   final String id;
@@ -19,16 +21,18 @@ class GameResult {
   final int attempted;
   final int bestCombo;
   final DateTime endedAt;
+  final bool rescueUsed;
 
   factory GameResult.fromState(GameState state, {String? id, DateTime? endedAt}) {
     return GameResult(
-      id: id ?? '${DateTime.now().microsecondsSinceEpoch}',
+      id: id ?? newClientRunId(),
       mode: state.mode.id,
       score: state.score,
       correct: state.correctCount,
       attempted: state.attemptedCount,
       bestCombo: state.bestCombo,
       endedAt: endedAt ?? DateTime.now().toUtc(),
+      rescueUsed: state.rescueUsed,
     );
   }
 }

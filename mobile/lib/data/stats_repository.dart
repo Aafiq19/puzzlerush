@@ -56,6 +56,22 @@ class MemoryStatsRepository implements StatsRepository {
 
 String modeToColumn(GameModeId id) => id.name;
 
+String modeToApi(GameModeId id) {
+  return switch (id) {
+    GameModeId.puzzleRush => 'puzzle_rush',
+    GameModeId.survival => 'survival',
+    GameModeId.practice => 'practice',
+  };
+}
+
+GameModeId modeFromApi(String value) {
+  return switch (value) {
+    'puzzle_rush' => GameModeId.puzzleRush,
+    'survival' => GameModeId.survival,
+    _ => GameModeId.practice,
+  };
+}
+
 GameModeId modeFromColumn(String value) {
   return GameModeId.values.firstWhere(
     (id) => id.name == value,

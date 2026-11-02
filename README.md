@@ -23,7 +23,7 @@ flutter pub get
 flutter run
 ```
 
-The app opens on the Home dashboard (dark prototype theme). Play leads to mode selection, then instructions, then a gameplay placeholder.
+The app opens on the Home dashboard. Play is offline. Sign in from Profile to upload Survival and Puzzle Rush scores. Android emulator: `flutter run --dart-define=BACKEND_URL=http://10.0.2.2:8000`.
 
 ```bash
 cd mobile

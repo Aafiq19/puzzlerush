@@ -42,6 +42,7 @@ class SqliteStatsRepository implements StatsRepository {
       'attempted': result.attempted,
       'best_combo': result.bestCombo,
       'ended_at': result.endedAt.toIso8601String(),
+      'rescue_used': result.rescueUsed ? 1 : 0,
     });
   }
 

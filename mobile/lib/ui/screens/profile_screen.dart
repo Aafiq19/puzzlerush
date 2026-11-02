@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../state/auth_controller.dart';
 import '../../state/profile_controller.dart';
 import '../widgets/app_header.dart';
 import '../widgets/primary_button.dart';
+import '../widgets/secondary_button.dart';
 import '../widgets/stat_card.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -35,6 +38,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final stats = context.watch<ProfileController>().stats;
+    final auth = context.watch<AuthController>();
+    final accountLabel = auth.isSignedIn ? auth.session!.username : 'Guest';
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -50,10 +55,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 stats.displayName,
                 style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700),
               ),
-              const Text(
-                'Local player',
-                style: TextStyle(color: AppColors.muted),
+              Text(
+                auth.isSignedIn
+                    ? 'Signed in as ${auth.session!.username}'
+                    : 'Local player',
+                style: const TextStyle(color: AppColors.muted),
               ),
+              if (auth.reauthRequired) ...[
+                const SizedBox(height: AppSpacing.xs),
+                const Text(
+                  'Sign in again to upload results.',
+                  style: TextStyle(color: AppColors.lifeLost),
+                ),
+              ],
               const SizedBox(height: AppSpacing.md),
               Row(
                 children: [
@@ -67,7 +81,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   StatCard(value: '${stats.gamesPlayed}', label: 'Games played'),
                   const SizedBox(width: AppSpacing.xs),
-                  const StatCard(value: '—', label: 'Account'),
+                  StatCard(value: accountLabel, label: 'Account'),
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
@@ -104,6 +118,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   }
                 },
               ),
+              const SizedBox(height: AppSpacing.sm),
+              if (auth.isSignedIn)
+                SecondaryButton(
+                  label: 'Sign out',
+                  compact: true,
+                  onPressed: auth.signOut,
+                )
+              else
+                PrimaryButton(
+                  label: 'Sign in / Register',
+                  compact: true,
+                  onPressed: () {
+                    Navigator.pushNamed(context, AppRoutes.signIn);
+                  },
+                ),
             ],
           ),
         ),
