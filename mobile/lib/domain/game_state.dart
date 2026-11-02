@@ -1,7 +1,14 @@
 import 'game_mode.dart';
 import 'math_puzzle.dart';
 
-enum GamePhase { idle, awaitingAnswer, showingFeedback, paused, gameOver }
+enum GamePhase {
+  idle,
+  awaitingAnswer,
+  showingFeedback,
+  offeringRescue,
+  paused,
+  gameOver,
+}
 
 enum GameOverReason { livesDepleted, roundsCompleted, timeExpired }
 
@@ -23,6 +30,7 @@ class GameState {
     this.lastPointsAwarded,
     this.gameOverReason,
     this.phaseBeforePause,
+    this.rescueUsed = false,
   });
 
   final GameModeConfig mode;
@@ -41,6 +49,7 @@ class GameState {
   final int? lastPointsAwarded;
   final GameOverReason? gameOverReason;
   final GamePhase? phaseBeforePause;
+  final bool rescueUsed;
 
   bool get hasLives => lives != null;
 
@@ -69,6 +78,7 @@ class GameState {
     bool clearGameOverReason = false,
     GamePhase? phaseBeforePause,
     bool clearPhaseBeforePause = false,
+    bool? rescueUsed,
   }) {
     return GameState(
       mode: mode ?? this.mode,
@@ -99,6 +109,7 @@ class GameState {
       phaseBeforePause: clearPhaseBeforePause
           ? null
           : (phaseBeforePause ?? this.phaseBeforePause),
+      rescueUsed: rescueUsed ?? this.rescueUsed,
     );
   }
 }

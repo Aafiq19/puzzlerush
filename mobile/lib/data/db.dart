@@ -1,7 +1,7 @@
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
-const appSchemaVersion = 1;
+const appSchemaVersion = 2;
 
 Future<void> createAppSchema(Database db, int version) async {
   await db.execute('''
@@ -25,6 +25,26 @@ Future<void> createAppSchema(Database db, int version) async {
     'key': 'display_name',
     'value': 'Guest',
   });
+  await createRescueCacheTable(db);
+}
+
+Future<void> upgradeAppSchema(Database db, int oldVersion, int newVersion) async {
+  if (oldVersion < 2) {
+    await createRescueCacheTable(db);
+  }
+}
+
+Future<void> createRescueCacheTable(Database db) async {
+  await db.execute('''
+    CREATE TABLE rescue_cache (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      image BLOB NOT NULL,
+      fish INTEGER NOT NULL,
+      chest INTEGER NOT NULL,
+      image_hash TEXT NOT NULL UNIQUE,
+      fetched_at TEXT NOT NULL
+    )
+  ''');
 }
 
 Future<Database> openAppDatabase({
@@ -38,6 +58,7 @@ Future<Database> openAppDatabase({
     options: OpenDatabaseOptions(
       version: appSchemaVersion,
       onCreate: createAppSchema,
+      onUpgrade: upgradeAppSchema,
     ),
   );
 }

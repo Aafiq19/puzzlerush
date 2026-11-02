@@ -4,6 +4,7 @@ import 'package:puzzlerush/domain/game_event.dart';
 import 'package:puzzlerush/domain/game_mode.dart';
 import 'package:puzzlerush/domain/game_state.dart';
 import 'package:puzzlerush/domain/math_puzzle.dart';
+import 'package:puzzlerush/domain/rescue_outcome.dart';
 
 MathPuzzle _puzzle([int answer = 8]) {
   return MathPuzzle(
@@ -127,6 +128,57 @@ void main() {
     expect(result.state.lives, isNull);
     engine.tick();
     expect(engine.state.phase, GamePhase.awaitingAnswer);
+  });
+
+  test('last-life miss can offer rescue once; Practice and time expiry never do', () {
+    engine.start(mode: GameModeConfig.survival, puzzle: _puzzle());
+    engine.answer(6);
+    engine.continueNext(_puzzle());
+    engine.answer(6);
+    engine.continueNext(_puzzle());
+    engine.answer(6);
+    expect(engine.canOfferRescue, isTrue);
+    expect(engine.offerRescue().event, isA<RescueOffered>());
+    expect(engine.state.phase, GamePhase.offeringRescue);
+    expect(engine.state.remainingSeconds, 20);
+    engine.tick();
+    expect(engine.state.remainingSeconds, 20);
+
+    engine.resolveRescue(RescueOutcome.succeeded);
+    expect(engine.state.lives, 1);
+    expect(engine.state.rescueUsed, isTrue);
+    final continued = engine.continueNext(_puzzle());
+    expect(continued.state.phase, GamePhase.awaitingAnswer);
+    expect(continued.state.lives, 1);
+
+    engine.answer(6);
+    expect(engine.canOfferRescue, isFalse);
+    final ended = engine.continueNext(_puzzle());
+    expect(ended.event, isA<LivesDepleted>());
+
+    engine.start(mode: GameModeConfig.practice, puzzle: _puzzle());
+    engine.answer(6);
+    expect(engine.canOfferRescue, isFalse);
+
+    engine.start(mode: GameModeConfig.puzzleRush, puzzle: _puzzle());
+    for (var i = 0; i < 90; i++) {
+      engine.tick();
+    }
+    expect(engine.state.phase, GamePhase.gameOver);
+    expect(engine.canOfferRescue, isFalse);
+  });
+
+  test('declining rescue ends the run', () {
+    engine.start(mode: GameModeConfig.puzzleRush, puzzle: _puzzle());
+    engine.answer(6);
+    engine.continueNext(_puzzle());
+    engine.answer(6);
+    engine.continueNext(_puzzle());
+    engine.answer(6);
+    engine.offerRescue();
+    final result = engine.resolveRescue(RescueOutcome.declined);
+    expect(result.state.phase, GamePhase.gameOver);
+    expect(result.state.gameOverReason, GameOverReason.livesDepleted);
   });
 
   test('pause then resume returns to awaiting an answer', () {

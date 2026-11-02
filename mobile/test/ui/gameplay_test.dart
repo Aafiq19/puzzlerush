@@ -86,6 +86,9 @@ void main() {
       controller.continueAfterFeedback();
     }
     await tester.pumpAndSettle();
+    expect(find.text('Rescue challenge'), findsOneWidget);
+    await tester.tap(find.text('End run'));
+    await tester.pumpAndSettle();
 
     expect(find.text('Out of lives'), findsOneWidget);
     expect(find.text('Play Again'), findsOneWidget);

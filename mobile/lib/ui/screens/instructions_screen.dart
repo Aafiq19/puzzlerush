@@ -64,6 +64,15 @@ class InstructionsScreen extends StatelessWidget {
                     _RuleCard(title: 'Keep your lives', body: mode.livesHint),
                     const SizedBox(height: AppSpacing.xs),
                     _RuleCard(title: 'Beat the clock', body: mode.clockHint),
+                    const SizedBox(height: AppSpacing.xs),
+                    if (mode.startingLives != null) ...[
+                      const _RuleCard(
+                        title: 'Last-life rescue',
+                        body:
+                            'If you lose your last life, you can attempt one Fish API rescue. A correct answer restores 1 life. Decline, fail, or an unavailable puzzle ends the run. Rescue is never offered when the total clock expires.',
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                    ],
                     const SizedBox(height: AppSpacing.sm),
                     const _RuleCard(
                       title: 'How scoring works',

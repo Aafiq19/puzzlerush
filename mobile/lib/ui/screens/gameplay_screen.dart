@@ -5,6 +5,7 @@ import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../domain/game_state.dart';
+import '../../domain/rescue_outcome.dart';
 import '../../state/game_controller.dart';
 import '../../state/profile_controller.dart';
 import '../widgets/answer_card.dart';
@@ -25,6 +26,7 @@ class _GameplayScreenState extends State<GameplayScreen> {
   late final GameController _controller;
   var _openedGameOver = false;
   var _pauseDialogOpen = false;
+  var _rescueOfferOpen = false;
 
   @override
   void initState() {
@@ -66,6 +68,30 @@ class _GameplayScreenState extends State<GameplayScreen> {
       });
       return;
     }
+    if (phase == GamePhase.offeringRescue && !_rescueOfferOpen) {
+      _rescueOfferOpen = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!mounted) {
+          return;
+        }
+        final takeRescue = await showRescueOfferDialog(context);
+        if (!mounted) {
+          _controller.resolveRescue(RescueOutcome.declined);
+          return;
+        }
+        if (takeRescue == true) {
+          final outcome = await Navigator.pushNamed<RescueOutcome>(
+            context,
+            AppRoutes.rescue,
+          );
+          _controller.resolveRescue(outcome ?? RescueOutcome.declined);
+        } else {
+          _controller.resolveRescue(RescueOutcome.declined);
+        }
+        _rescueOfferOpen = false;
+      });
+      return;
+    }
     if (phase == GamePhase.paused && !_pauseDialogOpen) {
       _pauseDialogOpen = true;
       WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -92,6 +118,7 @@ class _GameplayScreenState extends State<GameplayScreen> {
     final puzzle = state.puzzle;
     final awaiting = state.phase == GamePhase.awaitingAnswer;
     final feedback = state.phase == GamePhase.showingFeedback;
+    final offeringRescue = state.phase == GamePhase.offeringRescue;
 
     return Scaffold(
       body: SafeArea(
@@ -105,7 +132,8 @@ class _GameplayScreenState extends State<GameplayScreen> {
                 onBack: () => exitToHome(context),
                 trailing: IconButton(
                   tooltip: 'Pause',
-                  onPressed: state.phase == GamePhase.paused
+                  onPressed:
+                      state.phase == GamePhase.paused || offeringRescue
                       ? null
                       : controller.pause,
                   icon: const Icon(Icons.pause_rounded),
@@ -169,13 +197,14 @@ class _GameplayScreenState extends State<GameplayScreen> {
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
-              if (feedback) ...[
+              if (feedback || offeringRescue) ...[
                 _FeedbackPanel(state: state),
                 const SizedBox(height: AppSpacing.sm),
-                PrimaryButton(
-                  label: 'Continue',
-                  onPressed: controller.continueAfterFeedback,
-                ),
+                if (feedback)
+                  PrimaryButton(
+                    label: 'Continue',
+                    onPressed: controller.continueAfterFeedback,
+                  ),
               ] else ...[
                 const Text(
                   'Choose the correct answer',
@@ -311,6 +340,35 @@ class _FeedbackPanel extends StatelessWidget {
       ),
     );
   }
+}
+
+Future<bool?> showRescueOfferDialog(BuildContext context) {
+  return showDialog<bool>(
+    context: context,
+    barrierDismissible: false,
+    builder: (dialogContext) {
+      return AlertDialog(
+        backgroundColor: AppColors.surface,
+        title: const Text('Rescue challenge'),
+        content: const Text(
+          'You lost your last life. Solve one Fish puzzle to continue with 1 life, or end the run.',
+        ),
+        actions: [
+          PrimaryButton(
+            label: 'Take rescue',
+            compact: true,
+            onPressed: () => Navigator.pop(dialogContext, true),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          SecondaryButton(
+            label: 'End run',
+            compact: true,
+            onPressed: () => Navigator.pop(dialogContext, false),
+          ),
+        ],
+      );
+    },
+  );
 }
 
 Future<void> showPauseDialog(BuildContext context, GameController controller) {

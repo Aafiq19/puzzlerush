@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:puzzlerush/domain/game_mode.dart';
 import 'package:puzzlerush/domain/game_state.dart';
 import 'package:puzzlerush/domain/math_puzzle_generator.dart';
+import 'package:puzzlerush/domain/rescue_outcome.dart';
 import 'package:puzzlerush/state/game_controller.dart';
 
 class _IdleTimer implements Timer {
@@ -54,7 +55,7 @@ void main() {
     expect(controller.state.puzzle!.prompt, isNot(first));
   });
 
-  test('three Survival misses end the run on continue', () {
+  test('three Survival misses offer rescue; decline ends the run', () {
     controller.start(GameModeConfig.survival);
     for (var i = 0; i < 3; i++) {
       final wrong = controller.state.puzzle!.options
@@ -62,8 +63,25 @@ void main() {
       controller.selectAnswer(wrong);
       controller.continueAfterFeedback();
     }
+    expect(controller.state.phase, GamePhase.offeringRescue);
+    controller.resolveRescue(RescueOutcome.declined);
     expect(controller.state.phase, GamePhase.gameOver);
     expect(controller.state.gameOverReason, GameOverReason.livesDepleted);
+  });
+
+  test('a successful rescue restores one life and continues the run', () {
+    controller.start(GameModeConfig.survival);
+    for (var i = 0; i < 3; i++) {
+      final wrong = controller.state.puzzle!.options
+          .firstWhere((n) => n != controller.state.puzzle!.answer);
+      controller.selectAnswer(wrong);
+      controller.continueAfterFeedback();
+    }
+    controller.resolveRescue(RescueOutcome.succeeded);
+    expect(controller.state.phase, GamePhase.awaitingAnswer);
+    expect(controller.state.lives, 1);
+    expect(controller.state.rescueUsed, isTrue);
+    expect(controller.state.round, 4);
   });
 
   test('handleTick reduces Puzzle Rush time', () {

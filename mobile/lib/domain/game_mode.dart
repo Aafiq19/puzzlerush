@@ -50,7 +50,8 @@ class GameModeConfig {
         'Race the clock. Solve up to 10 math puzzles in 90 seconds.',
     inspectHint:
         'Read the question, then choose one of four answers.',
-    livesHint: 'A wrong answer costs one life and resets your combo.',
+    livesHint:
+        'A wrong answer costs one life and resets your combo. Lose your last life and you can try one rescue challenge.',
     clockHint:
         'Finish 10 rounds before time runs out. The game also ends at zero lives.',
     startingLives: 3,
@@ -65,7 +66,8 @@ class GameModeConfig {
         'Keep solving with limited lives. The game ends when lives run out.',
     inspectHint:
         'Read the question, then choose one of four answers.',
-    livesHint: 'A wrong answer or a timeout costs one life and resets your combo.',
+    livesHint:
+        'A wrong answer or a timeout costs one life and resets your combo. Lose your last life and you can try one rescue challenge.',
     clockHint: 'Each puzzle has 20 seconds. Zero lives ends the run.',
     startingLives: 3,
     timeLimitSeconds: 20,

@@ -2,6 +2,7 @@ import 'game_event.dart';
 import 'game_mode.dart';
 import 'game_state.dart';
 import 'math_puzzle.dart';
+import 'rescue_outcome.dart';
 import 'scoring.dart';
 
 class EngineResult {
@@ -83,10 +84,51 @@ class GameEngine {
     return EngineResult(state: _state);
   }
 
+  bool get canOfferRescue {
+    if (_state.rescueUsed) {
+      return false;
+    }
+    if (_state.mode.startingLives == null) {
+      return false;
+    }
+    if (_state.phase != GamePhase.showingFeedback) {
+      return false;
+    }
+    final lives = _state.lives;
+    return lives != null && lives <= 0;
+  }
+
+  EngineResult offerRescue() {
+    if (!canOfferRescue) {
+      return EngineResult(state: _state);
+    }
+    _state = _state.copyWith(phase: GamePhase.offeringRescue);
+    return EngineResult(state: _state, event: const RescueOffered());
+  }
+
+  EngineResult resolveRescue(RescueOutcome outcome) {
+    _assertPhase(GamePhase.offeringRescue);
+    if (outcome == RescueOutcome.succeeded) {
+      _state = _state.copyWith(
+        phase: GamePhase.showingFeedback,
+        lives: 1,
+        rescueUsed: true,
+      );
+      return EngineResult(state: _state);
+    }
+    _state = _state.copyWith(
+      phase: GamePhase.gameOver,
+      rescueUsed: true,
+      gameOverReason: GameOverReason.livesDepleted,
+    );
+    return EngineResult(state: _state, event: const LivesDepleted());
+  }
+
   EngineResult pause() {
     if (_state.phase == GamePhase.paused ||
         _state.phase == GamePhase.gameOver ||
-        _state.phase == GamePhase.idle) {
+        _state.phase == GamePhase.idle ||
+        _state.phase == GamePhase.offeringRescue) {
       return EngineResult(state: _state);
     }
     _state = _state.copyWith(

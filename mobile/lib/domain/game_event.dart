@@ -41,3 +41,7 @@ final class GamePaused extends GameEvent {
 final class GameResumed extends GameEvent {
   const GameResumed();
 }
+
+final class RescueOffered extends GameEvent {
+  const RescueOffered();
+}

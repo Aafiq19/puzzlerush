@@ -6,6 +6,7 @@ import '../domain/game_engine.dart';
 import '../domain/game_mode.dart';
 import '../domain/game_state.dart';
 import '../domain/math_puzzle_generator.dart';
+import '../domain/rescue_outcome.dart';
 
 typedef TickerFactory = Timer Function(Duration period, void Function() onTick);
 
@@ -54,8 +55,26 @@ class GameController extends ChangeNotifier {
     if (state.phase != GamePhase.showingFeedback) {
       return;
     }
+    if (_engine.canOfferRescue) {
+      _engine.offerRescue();
+      _syncTicker();
+      notifyListeners();
+      return;
+    }
     final nextRound = state.round + 1;
     _engine.continueNext(_generator.next(round: nextRound));
+    _syncTicker();
+    notifyListeners();
+  }
+
+  void resolveRescue(RescueOutcome outcome) {
+    if (state.phase != GamePhase.offeringRescue) {
+      return;
+    }
+    _engine.resolveRescue(outcome);
+    if (state.phase == GamePhase.showingFeedback) {
+      _engine.continueNext(_generator.next(round: state.round + 1));
+    }
     _syncTicker();
     notifyListeners();
   }
