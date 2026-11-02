@@ -88,10 +88,7 @@ void main() {
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
     expect(find.text('You'), findsOneWidget);
-    expect(
-      find.text('Saved statistics and account status arrive in later steps.'),
-      findsOneWidget,
-    );
+    expect(find.text('Save name'), findsOneWidget);
   });
 
   testWidgets('named game-over route is registered', (tester) async {

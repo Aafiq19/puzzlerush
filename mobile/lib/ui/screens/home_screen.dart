@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../state/profile_controller.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/stat_card.dart';
 
@@ -11,6 +13,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final stats = context.watch<ProfileController>().stats;
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -23,9 +26,9 @@ class HomeScreen extends StatelessWidget {
                 style: TextStyle(color: AppColors.muted),
               ),
               const SizedBox(height: AppSpacing.xxs),
-              const Text(
-                'Guest',
-                style: TextStyle(fontSize: 32, fontWeight: FontWeight.w700),
+              Text(
+                stats.displayName,
+                style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: AppSpacing.xxs),
               const Text(
@@ -33,11 +36,14 @@ class HomeScreen extends StatelessWidget {
                 style: TextStyle(color: AppColors.muted),
               ),
               const SizedBox(height: AppSpacing.md),
-              const Row(
+              Row(
                 children: [
-                  StatCard(value: '0', label: 'Best score'),
-                  SizedBox(width: AppSpacing.xs),
-                  StatCard(value: '0', label: 'Games played'),
+                  StatCard(value: '${stats.bestScore}', label: 'Best score'),
+                  const SizedBox(width: AppSpacing.xs),
+                  StatCard(
+                    value: '${stats.gamesPlayed}',
+                    label: 'Games played',
+                  ),
                 ],
               ),
               const SizedBox(height: AppSpacing.md),

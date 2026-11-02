@@ -6,6 +6,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../domain/game_state.dart';
 import '../../state/game_controller.dart';
+import '../../state/profile_controller.dart';
 import '../widgets/answer_card.dart';
 import '../widgets/app_header.dart';
 import '../widgets/primary_button.dart';
@@ -49,7 +50,11 @@ class _GameplayScreenState extends State<GameplayScreen> {
     if (phase == GamePhase.gameOver && !_openedGameOver) {
       _openedGameOver = true;
       final snapshot = controller.state;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!mounted) {
+          return;
+        }
+        await context.read<ProfileController>().recordRun(snapshot);
         if (!mounted) {
           return;
         }

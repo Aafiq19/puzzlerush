@@ -6,29 +6,62 @@ import 'core/theme/app_theme.dart';
 import 'domain/game_mode.dart';
 import 'domain/game_state.dart';
 import 'state/game_controller.dart';
+import 'state/profile_controller.dart';
 import 'ui/screens/game_over_screen.dart';
 import 'ui/screens/gameplay_screen.dart';
 import 'ui/screens/home_screen.dart';
 import 'ui/screens/instructions_screen.dart';
 import 'ui/screens/mode_select_screen.dart';
 import 'ui/screens/placeholder_screens.dart';
+import 'ui/screens/profile_screen.dart';
 
-class PuzzleRushApp extends StatelessWidget {
-  const PuzzleRushApp({super.key, this.gameController});
+class PuzzleRushApp extends StatefulWidget {
+  const PuzzleRushApp({
+    super.key,
+    this.gameController,
+    this.profileController,
+  });
 
-  /// Optional override so widget tests can inject a seeded controller.
   final GameController? gameController;
+  final ProfileController? profileController;
+
+  @override
+  State<PuzzleRushApp> createState() => _PuzzleRushAppState();
+}
+
+class _PuzzleRushAppState extends State<PuzzleRushApp> {
+  late final ProfileController _profile;
+  late final bool _ownsProfile;
+
+  @override
+  void initState() {
+    super.initState();
+    _ownsProfile = widget.profileController == null;
+    _profile = widget.profileController ?? ProfileController.memory();
+    _profile.load();
+  }
+
+  @override
+  void dispose() {
+    if (_ownsProfile) {
+      _profile.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'PuzzleRush',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark(),
-      initialRoute: AppRoutes.home,
-      onGenerateRoute: (settings) => generateRoute(
-        settings,
-        gameController: gameController,
+    return ChangeNotifierProvider<ProfileController>.value(
+      value: _profile,
+      child: MaterialApp(
+        title: 'PuzzleRush',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.dark(),
+        initialRoute: AppRoutes.home,
+        onGenerateRoute: (settings) => generateRoute(
+          settings,
+          gameController: widget.gameController,
+        ),
       ),
     );
   }
@@ -91,7 +124,7 @@ Route<dynamic> generateRoute(
     case AppRoutes.profile:
       return MaterialPageRoute<void>(
         settings: settings,
-        builder: (_) => const ProfilePlaceholderScreen(),
+        builder: (_) => const ProfileScreen(),
       );
     default:
       return MaterialPageRoute<void>(

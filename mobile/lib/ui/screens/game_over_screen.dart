@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../domain/game_mode.dart';
 import '../../domain/game_state.dart';
+import '../../state/profile_controller.dart';
 import '../widgets/app_header.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/secondary_button.dart';
@@ -23,6 +25,7 @@ class GameOverScreen extends StatelessWidget {
     final accuracy = attempted == 0 ? 0 : ((correct / attempted) * 100).round();
     final mode = state?.mode ?? GameModeConfig.puzzleRush;
     final heading = _heading(state?.gameOverReason);
+    final highest = context.watch<ProfileController>().stats.bestScore;
 
     return Scaffold(
       body: SafeArea(
@@ -78,7 +81,7 @@ class GameOverScreen extends StatelessWidget {
                       children: [
                         StatCard(value: '$accuracy%', label: 'Accuracy'),
                         const SizedBox(width: AppSpacing.xs),
-                        const StatCard(value: '—', label: 'Highest score'),
+                        StatCard(value: '$highest', label: 'Highest score'),
                       ],
                     ),
                   ],
