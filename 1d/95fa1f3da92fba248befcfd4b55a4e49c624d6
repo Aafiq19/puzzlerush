@@ -1,0 +1,53 @@
+mobile/test/ui/home_stats_test.dart
+  s_a6f0db01fa1eb7::t_d746a9c79231b2 1-39
+mobile/lib/ui/screens/game_over_screen.dart
+  s_a6f0db01fa1eb7::t_c0553a47ce9c92 2,9
+  s_a6f0db01fa1eb7::t_cb870830d512b8 84
+  s_a6f0db01fa1eb7::t_7363dab7712a91 28
+mobile/lib/app.dart
+  s_a6f0db01fa1eb7::t_210a4a16edda94 9,16,18-23,26-50,54-64,127
+mobile/pubspec.yaml
+  s_a6f0db01fa1eb7::t_54ac4086f7213e 38-39,44
+mobile/lib/state/profile_controller.dart
+  s_a6f0db01fa1eb7::t_3364f2a2250eae 1-46
+mobile/lib/main.dart
+  s_a6f0db01fa1eb7::t_44eac1185aebf0 4-6,8-13
+mobile/test/data/sqlite_stats_repository_test.dart
+  s_a6f0db01fa1eb7::t_422bee340d01e5 1-53
+mobile/lib/ui/screens/home_screen.dart
+  s_a6f0db01fa1eb7::t_170700bae27028 2,7,16,29-31,39,41-46
+mobile/lib/data/stats_repository.dart
+  s_a6f0db01fa1eb7::t_352ea8e303823f 1-64
+mobile/lib/domain/game_result.dart
+  s_a6f0db01fa1eb7::t_a80dc00dc95dd1 1-48
+mobile/test/widget_test.dart
+  s_a6f0db01fa1eb7::t_862bee8006757f 91
+mobile/lib/ui/screens/gameplay_screen.dart
+  s_a6f0db01fa1eb7::t_9a50db50a97386 9
+  s_a6f0db01fa1eb7::t_ffc52599e4b4c0 53-57
+mobile/lib/data/sqlite_stats_repository.dart
+  s_a6f0db01fa1eb7::t_d48682f8d9455c 53,61,69,71-83
+  s_a6f0db01fa1eb7::t_2fad189540b0e9 1-52,54-60,62-68,70,84
+mobile/lib/data/db.dart
+  s_a6f0db01fa1eb7::t_d7875028fdffff 1-37,42-43
+  s_a6f0db01fa1eb7::t_1997c3375c5cfb 38-41
+mobile/lib/ui/screens/profile_screen.dart
+  s_a6f0db01fa1eb7::t_01f6160aee2cb3 55
+  s_a6f0db01fa1eb7::t_50e951ec5fb0d8 1-54,56-113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1d95fa1f3da92fba248befcfd4b55a4e49c624d6",
+  "prompts": {},
+  "sessions": {
+    "s_a6f0db01fa1eb7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7ede8c02-94be-4c46-9a48-0620da506453",
+        "model": "grok-4.6"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
