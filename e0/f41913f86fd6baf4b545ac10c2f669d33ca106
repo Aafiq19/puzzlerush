@@ -1,0 +1,102 @@
+mobile/lib/data/backend/backend_api_error.dart
+  s_a6f0db01fa1eb7::t_806f73e9f9371f 1-19
+mobile/lib/ui/screens/home_screen.dart
+  s_a6f0db01fa1eb7::t_ed409495be7d43 36-40
+  s_a6f0db01fa1eb7::t_6ffeda59a67ace 7
+  s_a6f0db01fa1eb7::t_1e47bb4775266d 18
+mobile/lib/ui/screens/leaderboard_screen.dart
+  s_a6f0db01fa1eb7::t_00480cc1a2953c 1-93,96-131
+  s_a6f0db01fa1eb7::t_75a8649ab91977 94-95
+mobile/test/data/backend/sync_service_test.dart
+  s_a6f0db01fa1eb7::t_21cfea65385d8b 1-146,152-172
+  s_a6f0db01fa1eb7::t_9a002129c25932 147-151
+mobile/ios/Runner/Info.plist
+  s_a6f0db01fa1eb7::t_3a4eb98504093a 62-66
+mobile/lib/domain/game_result.dart
+  s_a6f0db01fa1eb7::t_44fa3a6ae4cd6e 14
+  s_a6f0db01fa1eb7::t_450ecfc1fe3c94 24,28,35
+  s_a6f0db01fa1eb7::t_60c2039043b406 1
+mobile/lib/data/backend/sync_service.dart
+  s_a6f0db01fa1eb7::t_dfa831b261212d 1-68
+mobile/lib/core/routing/app_routes.dart
+  s_a6f0db01fa1eb7::t_6f9a6dfc1cdd24 10
+mobile/lib/state/profile_controller.dart
+  s_a6f0db01fa1eb7::t_35241aec0f54ff 37-39,41
+mobile/lib/app.dart
+  s_a6f0db01fa1eb7::t_b7839f82e60eae 8-11,16,18,21,26,37-39,45-47,56-58,66-73,81-83,89-106,117,181-191
+mobile/lib/data/db.dart
+  s_a6f0db01fa1eb7::t_4369a1fd7ecb95 45-58
+  s_a6f0db01fa1eb7::t_799cbb9ae69a82 15-16
+  s_a6f0db01fa1eb7::t_651640a8396be3 37-42
+  s_a6f0db01fa1eb7::t_b123d445b72db1 4
+  s_a6f0db01fa1eb7::t_16a78929441ec3 30
+  s_a6f0db01fa1eb7::t_67de91f681dfa9 43-44
+mobile/lib/data/backend/auth_session.dart
+  s_a6f0db01fa1eb7::t_b7e79d1df37180 1-6
+mobile/lib/data/backend/pending_sync_repository.dart
+  s_a6f0db01fa1eb7::t_28c4289922c1ad 1-74
+mobile/test/ui/auth_leaderboard_test.dart
+  s_a6f0db01fa1eb7::t_5023cd08ebcc79 64
+  s_a6f0db01fa1eb7::t_66c1c6b8da11f0 1
+  s_a6f0db01fa1eb7::t_29fcc42fc42de9 2-9,11-63,65-69
+  s_a6f0db01fa1eb7::t_d1c7a63a13a1c5 10
+mobile/lib/data/sqlite_stats_repository.dart
+  s_a6f0db01fa1eb7::t_b102dc4c688691 45
+mobile/lib/data/backend/backend_api_client.dart
+  s_a6f0db01fa1eb7::t_689555bda15e4d 1-155
+mobile/lib/ui/screens/profile_screen.dart
+  s_a6f0db01fa1eb7::t_e9f12d3cd12653 121-135
+  s_a6f0db01fa1eb7::t_d3a283a78b1f91 4,7,11
+  s_a6f0db01fa1eb7::t_5753aac76a7ad5 41-42
+  s_a6f0db01fa1eb7::t_56ef02454b8473 58-62,64-70
+  s_a6f0db01fa1eb7::t_1377dfa1d8b610 84
+mobile/lib/ui/screens/auth_screen.dart
+  s_a6f0db01fa1eb7::t_abe459200a8a37 1-113
+mobile/lib/ui/screens/gameplay_screen.dart
+  s_a6f0db01fa1eb7::t_dc0192cd96d287 60-66
+  s_a6f0db01fa1eb7::t_87e11f0ee66c1d 9
+mobile/lib/domain/client_run_id.dart
+  s_a6f0db01fa1eb7::t_035fbe73387b94 1-15
+mobile/lib/domain/leaderboard_entry.dart
+  s_a6f0db01fa1eb7::t_0367808d7c2c3c 1-15
+mobile/lib/state/leaderboard_controller.dart
+  s_a6f0db01fa1eb7::t_dbd99b6db647f0 1-39
+mobile/lib/data/backend/token_store.dart
+  s_a6f0db01fa1eb7::t_ea75e241de6bed 1-42
+mobile/lib/core/config.dart
+  s_a6f0db01fa1eb7::t_1df38173a3cde1 1-6
+mobile/lib/data/backend/auth_repository.dart
+  s_a6f0db01fa1eb7::t_04861fd5205c5e 1-46
+README.md
+  s_a6f0db01fa1eb7::t_eaf7f52984282f 26
+mobile/lib/state/auth_controller.dart
+  s_a6f0db01fa1eb7::t_46602b7c554fbf 1-67
+mobile/android/app/src/main/AndroidManifest.xml
+  s_a6f0db01fa1eb7::t_6c5a01037ea187 2,6-7
+mobile/lib/data/stats_repository.dart
+  s_a6f0db01fa1eb7::t_f92de2539b6a23 59-74
+mobile/pubspec.yaml
+  s_a6f0db01fa1eb7::t_c4098604fa40d4 41-42
+mobile/lib/main.dart
+  s_a6f0db01fa1eb7::t_5e25452282803a 1-3,7-11,17,23-39,45-47
+mobile/test/widget_test.dart
+  s_a6f0db01fa1eb7::t_f5d74d2698f8e1 3-4,7
+  s_a6f0db01fa1eb7::t_3ea1b680ee2a9e 82-90
+  s_a6f0db01fa1eb7::t_63fe572aa8cba2 94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e0f41913f86fd6baf4b545ac10c2f669d33ca106",
+  "prompts": {},
+  "sessions": {
+    "s_a6f0db01fa1eb7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7ede8c02-94be-4c46-9a48-0620da506453",
+        "model": "grok-4.6"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
