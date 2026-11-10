@@ -37,17 +37,20 @@ void main() {
     expect(result.state.comboStreak, 6);
   });
 
-  test('wrong answer costs a life, resets combo, and leaves score unchanged', () {
-    engine.start(mode: GameModeConfig.puzzleRush, puzzle: _puzzle());
-    engine.answer(8);
-    engine.continueNext(_puzzle());
-    expect(engine.state.score, 100);
-    final result = engine.answer(6);
-    expect(result.event, isA<AnswerIncorrect>());
-    expect(result.state.score, 100);
-    expect(result.state.comboStreak, 0);
-    expect(result.state.lives, 2);
-  });
+  test(
+    'wrong answer costs a life, resets combo, and leaves score unchanged',
+    () {
+      engine.start(mode: GameModeConfig.puzzleRush, puzzle: _puzzle());
+      engine.answer(8);
+      engine.continueNext(_puzzle());
+      expect(engine.state.score, 100);
+      final result = engine.answer(6);
+      expect(result.event, isA<AnswerIncorrect>());
+      expect(result.state.score, 100);
+      expect(result.state.comboStreak, 0);
+      expect(result.state.lives, 2);
+    },
+  );
 
   test('Puzzle Rush ends after 10 finished rounds', () {
     engine.start(mode: GameModeConfig.puzzleRush, puzzle: _puzzle());
@@ -130,43 +133,46 @@ void main() {
     expect(engine.state.phase, GamePhase.awaitingAnswer);
   });
 
-  test('last-life miss can offer rescue once; Practice and time expiry never do', () {
-    engine.start(mode: GameModeConfig.survival, puzzle: _puzzle());
-    engine.answer(6);
-    engine.continueNext(_puzzle());
-    engine.answer(6);
-    engine.continueNext(_puzzle());
-    engine.answer(6);
-    expect(engine.canOfferRescue, isTrue);
-    expect(engine.offerRescue().event, isA<RescueOffered>());
-    expect(engine.state.phase, GamePhase.offeringRescue);
-    expect(engine.state.remainingSeconds, 20);
-    engine.tick();
-    expect(engine.state.remainingSeconds, 20);
-
-    engine.resolveRescue(RescueOutcome.succeeded);
-    expect(engine.state.lives, 1);
-    expect(engine.state.rescueUsed, isTrue);
-    final continued = engine.continueNext(_puzzle());
-    expect(continued.state.phase, GamePhase.awaitingAnswer);
-    expect(continued.state.lives, 1);
-
-    engine.answer(6);
-    expect(engine.canOfferRescue, isFalse);
-    final ended = engine.continueNext(_puzzle());
-    expect(ended.event, isA<LivesDepleted>());
-
-    engine.start(mode: GameModeConfig.practice, puzzle: _puzzle());
-    engine.answer(6);
-    expect(engine.canOfferRescue, isFalse);
-
-    engine.start(mode: GameModeConfig.puzzleRush, puzzle: _puzzle());
-    for (var i = 0; i < 90; i++) {
+  test(
+    'last-life miss can offer rescue once; Practice and time expiry never do',
+    () {
+      engine.start(mode: GameModeConfig.survival, puzzle: _puzzle());
+      engine.answer(6);
+      engine.continueNext(_puzzle());
+      engine.answer(6);
+      engine.continueNext(_puzzle());
+      engine.answer(6);
+      expect(engine.canOfferRescue, isTrue);
+      expect(engine.offerRescue().event, isA<RescueOffered>());
+      expect(engine.state.phase, GamePhase.offeringRescue);
+      expect(engine.state.remainingSeconds, 20);
       engine.tick();
-    }
-    expect(engine.state.phase, GamePhase.gameOver);
-    expect(engine.canOfferRescue, isFalse);
-  });
+      expect(engine.state.remainingSeconds, 20);
+
+      engine.resolveRescue(RescueOutcome.succeeded);
+      expect(engine.state.lives, 1);
+      expect(engine.state.rescueUsed, isTrue);
+      final continued = engine.continueNext(_puzzle());
+      expect(continued.state.phase, GamePhase.awaitingAnswer);
+      expect(continued.state.lives, 1);
+
+      engine.answer(6);
+      expect(engine.canOfferRescue, isFalse);
+      final ended = engine.continueNext(_puzzle());
+      expect(ended.event, isA<LivesDepleted>());
+
+      engine.start(mode: GameModeConfig.practice, puzzle: _puzzle());
+      engine.answer(6);
+      expect(engine.canOfferRescue, isFalse);
+
+      engine.start(mode: GameModeConfig.puzzleRush, puzzle: _puzzle());
+      for (var i = 0; i < 90; i++) {
+        engine.tick();
+      }
+      expect(engine.state.phase, GamePhase.gameOver);
+      expect(engine.canOfferRescue, isFalse);
+    },
+  );
 
   test('declining rescue ends the run', () {
     engine.start(mode: GameModeConfig.puzzleRush, puzzle: _puzzle());

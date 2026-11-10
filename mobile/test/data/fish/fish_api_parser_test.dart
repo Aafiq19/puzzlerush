@@ -21,43 +21,96 @@ void main() {
   test('rejects malformed bodies', () {
     expect(
       () => parseFishApiBody(''),
-      throwsA(isA<FishApiError>().having((e) => e.code, 'code', FishApiErrorCode.invalidJson)),
+      throwsA(
+        isA<FishApiError>().having(
+          (e) => e.code,
+          'code',
+          FishApiErrorCode.invalidJson,
+        ),
+      ),
     );
     expect(
       () => parseFishApiBody('not-json'),
-      throwsA(isA<FishApiError>().having((e) => e.code, 'code', FishApiErrorCode.invalidJson)),
+      throwsA(
+        isA<FishApiError>().having(
+          (e) => e.code,
+          'code',
+          FishApiErrorCode.invalidJson,
+        ),
+      ),
     );
     expect(
       () => parseFishApiBody('[]'),
-      throwsA(isA<FishApiError>().having((e) => e.code, 'code', FishApiErrorCode.invalidJson)),
+      throwsA(
+        isA<FishApiError>().having(
+          (e) => e.code,
+          'code',
+          FishApiErrorCode.invalidJson,
+        ),
+      ),
     );
     expect(
       () => parseFishApiBody('{"fish":1,"chest":2}'),
-      throwsA(isA<FishApiError>().having((e) => e.code, 'code', FishApiErrorCode.missingFields)),
+      throwsA(
+        isA<FishApiError>().having(
+          (e) => e.code,
+          'code',
+          FishApiErrorCode.missingFields,
+        ),
+      ),
     );
     expect(
-      () => parseFishApiBody(
-        '{"question":"${_png()}","fish":"nope","chest":1}',
+      () =>
+          parseFishApiBody('{"question":"${_png()}","fish":"nope","chest":1}'),
+      throwsA(
+        isA<FishApiError>().having(
+          (e) => e.code,
+          'code',
+          FishApiErrorCode.invalidCounts,
+        ),
       ),
-      throwsA(isA<FishApiError>().having((e) => e.code, 'code', FishApiErrorCode.invalidCounts)),
     );
     expect(
       () => parseFishApiBody('{"question":"${_png()}","fish":21,"chest":1}'),
-      throwsA(isA<FishApiError>().having((e) => e.code, 'code', FishApiErrorCode.invalidCounts)),
+      throwsA(
+        isA<FishApiError>().having(
+          (e) => e.code,
+          'code',
+          FishApiErrorCode.invalidCounts,
+        ),
+      ),
     );
     expect(
       () => parseFishApiBody('{"question":"${_png()}","fish":-1,"chest":1}'),
-      throwsA(isA<FishApiError>().having((e) => e.code, 'code', FishApiErrorCode.invalidCounts)),
+      throwsA(
+        isA<FishApiError>().having(
+          (e) => e.code,
+          'code',
+          FishApiErrorCode.invalidCounts,
+        ),
+      ),
     );
     expect(
       () => parseFishApiBody('{"question":"@@@","fish":1,"chest":1}'),
-      throwsA(isA<FishApiError>().having((e) => e.code, 'code', FishApiErrorCode.invalidImage)),
+      throwsA(
+        isA<FishApiError>().having(
+          (e) => e.code,
+          'code',
+          FishApiErrorCode.invalidImage,
+        ),
+      ),
     );
     expect(
       () => parseFishApiBody(
         '{"question":"${base64.encode([1, 2, 3, 4])}","fish":1,"chest":1}',
       ),
-      throwsA(isA<FishApiError>().having((e) => e.code, 'code', FishApiErrorCode.invalidImage)),
+      throwsA(
+        isA<FishApiError>().having(
+          (e) => e.code,
+          'code',
+          FishApiErrorCode.invalidImage,
+        ),
+      ),
     );
   });
 }

@@ -18,6 +18,8 @@ Report the actual command output. Do not claim tests passed if they were not run
 - Fish JSON parser (fixtures and malformed inputs).
 - Rescue cache: network first, then cache; used once.
 - Sync service: success, duplicate, rejected, network failure, 401.
+- Auth: username/password validators, `/me` success, `/me` 401, `/me` network keeps the token.
+- Rescue controller: image-ready starts the six-second deadline; timeout and background settle once.
 
 ## Widget tests
 
@@ -27,7 +29,9 @@ Navigation, four answer options, tap → feedback, game-over summary, rescue dia
 
 `pytest` with FastAPI `TestClient` against a dedicated test database:
 
-- Auth: register, login, `/me`, duplicate username, bad token.
+- Auth: register, login, `/me`, duplicate username, bad token, expired JWT, short login password.
+- Config: production rejects placeholder JWT secrets.
+- Health: `database` field when the test DB is up.
 - Results: validation, idempotent `client_run_id`, leaderboard order.
 
 ## Manual (from Step 4 onward)

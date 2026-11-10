@@ -3,12 +3,14 @@ import 'package:provider/provider.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../domain/game_mode.dart';
 import '../../domain/game_state.dart';
 import '../../state/profile_controller.dart';
 import '../widgets/app_header.dart';
 import '../widgets/primary_button.dart';
+import '../widgets/rush_card.dart';
 import '../widgets/secondary_button.dart';
 import '../widgets/stat_card.dart';
 
@@ -26,6 +28,8 @@ class GameOverScreen extends StatelessWidget {
     final mode = state?.mode ?? GameModeConfig.puzzleRush;
     final heading = _heading(state?.gameOverReason);
     final highest = context.watch<ProfileController>().stats.bestScore;
+    final isPersonalBest =
+        state != null && state.score > 0 && state.score >= highest;
 
     return Scaffold(
       body: SafeArea(
@@ -42,15 +46,43 @@ class GameOverScreen extends StatelessWidget {
                       route.settings.name == AppRoutes.home || route.isFirst,
                 ),
               ),
-              Text(
-                heading,
-                style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0.96, end: 1),
+                duration: AppMotion.of(context, AppMotion.enter),
+                curve: AppMotion.curve,
+                builder: (context, value, child) {
+                  return Transform.scale(scale: value, child: child);
+                },
+                child: Text(
+                  heading,
+                  style: const TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
               const SizedBox(height: AppSpacing.xxs),
               Text(
                 state?.mode.name ?? 'PuzzleRush',
                 style: const TextStyle(color: AppColors.muted),
               ),
+              if (isPersonalBest) ...[
+                const SizedBox(height: AppSpacing.xs),
+                const RushCard(
+                  tone: RushCardTone.reward,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm,
+                    vertical: AppSpacing.xs,
+                  ),
+                  child: Text(
+                    'Personal best!',
+                    style: TextStyle(
+                      color: AppColors.ink,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: AppSpacing.sm),
               Expanded(
                 child: ListView(
@@ -60,6 +92,9 @@ class GameOverScreen extends StatelessWidget {
                         StatCard(
                           value: '${state?.score ?? 0}',
                           label: 'Final score',
+                          tone: isPersonalBest
+                              ? RushCardTone.reward
+                              : RushCardTone.surface,
                         ),
                         const SizedBox(width: AppSpacing.xs),
                         StatCard(

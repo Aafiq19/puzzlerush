@@ -48,7 +48,10 @@ class AnswerCard extends StatelessWidget {
           child: InkWell(
             onTap: onPressed,
             borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-            child: Container(
+            child: AnimatedContainer(
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 180),
               constraints: const BoxConstraints(minHeight: 56),
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.sm,

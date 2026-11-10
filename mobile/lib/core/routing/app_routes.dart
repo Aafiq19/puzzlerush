@@ -8,4 +8,6 @@ abstract final class AppRoutes {
   static const leaderboard = '/leaderboard';
   static const profile = '/profile';
   static const signIn = '/sign-in';
+  static const register = '/register';
+  static const settings = '/settings';
 }

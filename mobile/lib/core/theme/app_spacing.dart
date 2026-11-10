@@ -9,6 +9,7 @@ abstract final class AppSpacing {
 
   static const radius = 16.0;
   static const radiusSm = 12.0;
+  static const radiusLg = 24.0;
 
   static const buttonHeight = 56.0;
   static const buttonHeightCompact = 46.0;

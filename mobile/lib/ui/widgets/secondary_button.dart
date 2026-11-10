@@ -27,11 +27,11 @@ class SecondaryButton extends StatelessWidget {
         onPressed: onPressed,
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.surface,
-          foregroundColor: AppColors.onCanvas,
-          textStyle: const TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 16,
-          ),
+          foregroundColor: AppColors.ink,
+          disabledBackgroundColor: AppColors.disabledFill,
+          disabledForegroundColor: AppColors.disabledInk,
+          side: const BorderSide(color: AppColors.border),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
           ),

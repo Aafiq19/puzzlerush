@@ -38,7 +38,7 @@ Future<void> main() async {
   });
   unawaited(sync.flush());
   final profile = ProfileController(SqliteStatsRepository(db));
-  await profile.load();
+  await profile.setActiveOwner(auth.ownerKey);
   runApp(
     PuzzleRushApp(
       profileController: profile,

@@ -41,3 +41,28 @@ def test_bad_login_and_bad_token_return_401(client: TestClient) -> None:
 
     invalid = client.get("/me", headers={"Authorization": "Bearer not-a-jwt"})
     assert invalid.status_code == 401
+
+
+def test_login_rejects_short_password(client: TestClient) -> None:
+    response = client.post(
+        "/auth/login",
+        json={"username": "real_user", "password": "short"},
+    )
+    assert response.status_code == 422
+
+
+def test_expired_token_is_rejected(client: TestClient) -> None:
+    from datetime import UTC, datetime, timedelta
+    from uuid import uuid4
+
+    import jwt
+
+    from app.config import settings
+
+    token = jwt.encode(
+        {"sub": str(uuid4()), "exp": datetime.now(UTC) - timedelta(minutes=1)},
+        settings.jwt_secret,
+        algorithm="HS256",
+    )
+    me = client.get("/me", headers={"Authorization": f"Bearer {token}"})
+    assert me.status_code == 401

@@ -6,6 +6,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../domain/game_mode.dart';
 import '../widgets/app_header.dart';
 import '../widgets/primary_button.dart';
+import '../widgets/rush_card.dart';
 import '../widgets/stat_card.dart';
 
 class InstructionsScreen extends StatelessWidget {
@@ -109,19 +110,17 @@ class _RuleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppSpacing.radius),
-      ),
+    return RushCard(
+      tone: RushCardTone.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: AppSpacing.xxs),
-          Text(body, style: const TextStyle(color: AppColors.muted, height: 1.4)),
+          Text(
+            body,
+            style: const TextStyle(color: AppColors.muted, height: 1.4),
+          ),
         ],
       ),
     );

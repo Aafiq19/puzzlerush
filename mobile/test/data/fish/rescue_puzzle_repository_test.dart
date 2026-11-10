@@ -12,7 +12,8 @@ import 'package:puzzlerush/data/fish/rescue_cache_dao.dart';
 import 'package:puzzlerush/data/fish/rescue_puzzle_repository.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-String fixtureBody() => File('test/fixtures/fish/valid_puzzle.json').readAsStringSync();
+String fixtureBody() =>
+    File('test/fixtures/fish/valid_puzzle.json').readAsStringSync();
 
 FishPuzzle fixturePuzzle({int extra = 0}) {
   final json = jsonDecode(fixtureBody()) as Map<String, dynamic>;

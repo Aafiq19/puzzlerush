@@ -1,6 +1,6 @@
 from collections.abc import Generator
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
@@ -37,3 +37,19 @@ def get_db() -> Generator[Session, None, None]:
         yield db
     finally:
         db.close()
+
+
+def probe_database() -> str:
+    """Return 'ok' or 'unavailable' for readiness checks. Does not raise."""
+    try:
+        if SessionLocal is None:
+            configure_engine()
+        assert SessionLocal is not None
+        db = SessionLocal()
+        try:
+            db.execute(text("SELECT 1"))
+        finally:
+            db.close()
+    except Exception:
+        return "unavailable"
+    return "ok"

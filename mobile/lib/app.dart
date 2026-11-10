@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'core/rush_audio.dart';
 import 'core/routing/app_routes.dart';
+import 'core/theme/app_motion.dart';
 import 'core/theme/app_theme.dart';
 import 'data/backend/auth_repository.dart';
 import 'data/backend/backend_api_client.dart';
@@ -12,21 +14,25 @@ import 'data/backend/token_store.dart';
 import 'data/fish/rescue_puzzle_repository.dart';
 import 'domain/game_mode.dart';
 import 'domain/game_state.dart';
+import 'domain/owner_keys.dart';
 import 'domain/rescue_outcome.dart';
 import 'state/auth_controller.dart';
 import 'state/game_controller.dart';
+import 'state/hub_tab_controller.dart';
 import 'state/leaderboard_controller.dart';
 import 'state/profile_controller.dart';
 import 'state/rescue_controller.dart';
-import 'ui/screens/auth_screen.dart';
+import 'state/run_completion.dart';
 import 'ui/screens/game_over_screen.dart';
 import 'ui/screens/gameplay_screen.dart';
-import 'ui/screens/home_screen.dart';
+import 'ui/screens/hub_shell.dart';
 import 'ui/screens/instructions_screen.dart';
 import 'ui/screens/leaderboard_screen.dart';
-import 'ui/screens/mode_select_screen.dart';
+import 'ui/screens/login_screen.dart';
 import 'ui/screens/profile_screen.dart';
+import 'ui/screens/register_screen.dart';
 import 'ui/screens/rescue_screen.dart';
+import 'ui/screens/settings_screen.dart';
 
 class PuzzleRushApp extends StatefulWidget {
   const PuzzleRushApp({
@@ -37,6 +43,9 @@ class PuzzleRushApp extends StatefulWidget {
     this.authController,
     this.syncService,
     this.backendClient,
+    this.onRunFinished,
+    this.rescueTickerFactory,
+    this.audio,
   });
 
   final GameController? gameController;
@@ -45,6 +54,9 @@ class PuzzleRushApp extends StatefulWidget {
   final AuthController? authController;
   final SyncService? syncService;
   final BackendApiClient? backendClient;
+  final RunCompletionHandler? onRunFinished;
+  final TickerFactory? rescueTickerFactory;
+  final RushAudio? audio;
 
   @override
   State<PuzzleRushApp> createState() => _PuzzleRushAppState();
@@ -56,6 +68,9 @@ class _PuzzleRushAppState extends State<PuzzleRushApp> {
   late final AuthController _auth;
   late final bool _ownsAuth;
   late final BackendApiClient _backend;
+  late final HubTabController _hub;
+  late final RushAudio _audio;
+  AudioplayersBackend? _players;
 
   @override
   void initState() {
@@ -70,18 +85,50 @@ class _PuzzleRushAppState extends State<PuzzleRushApp> {
         AuthController(
           AuthRepository(api: _backend, store: MemoryTokenStore()),
         );
+    _auth.addListener(_onAuthChanged);
+    _onAuthChanged();
     _auth.load();
+    _hub = HubTabController();
+    if (widget.audio == null) {
+      _players = AudioplayersBackend();
+      _audio = RushAudio(_players!);
+    } else {
+      _audio = widget.audio!;
+    }
+    _profile.addListener(_syncAudioPrefs);
+    _syncAudioPrefs();
+  }
+
+  void _syncAudioPrefs() {
+    _audio.setMusicEnabled(_profile.stats.musicEnabled);
+    _audio.setSfxEnabled(_profile.stats.sfxEnabled);
+  }
+
+  void _onAuthChanged() {
+    unawaited(_profile.setActiveOwner(_auth.ownerKey));
   }
 
   @override
   void dispose() {
+    _auth.removeListener(_onAuthChanged);
+    _profile.removeListener(_syncAudioPrefs);
+    unawaited(_players?.dispose());
     if (_ownsProfile) {
       _profile.dispose();
     }
     if (_ownsAuth) {
       _auth.dispose();
     }
+    _hub.dispose();
     super.dispose();
+  }
+
+  Future<void> _defaultRunCompletion(
+    GameState snapshot, {
+    String ownerKey = OwnerKeys.guest,
+  }) async {
+    final result = await _profile.recordRun(snapshot, ownerKey: ownerKey);
+    await widget.syncService?.onGameOver(result);
   }
 
   @override
@@ -90,20 +137,37 @@ class _PuzzleRushAppState extends State<PuzzleRushApp> {
       providers: [
         ChangeNotifierProvider<ProfileController>.value(value: _profile),
         ChangeNotifierProvider<AuthController>.value(value: _auth),
+        ChangeNotifierProvider<HubTabController>.value(value: _hub),
         Provider<RescuePuzzleSource?>.value(value: widget.rescueSource),
         Provider<SyncService?>.value(value: widget.syncService),
         Provider<BackendApiClient>.value(value: _backend),
+        Provider<RunCompletionHandler>.value(
+          value: widget.onRunFinished ?? _defaultRunCompletion,
+        ),
+        Provider<RushAudio>.value(value: _audio),
       ],
       child: MaterialApp(
         title: 'PuzzleRush',
         debugShowCheckedModeBanner: false,
-        theme: AppTheme.dark(),
+        theme: AppTheme.light(),
+        builder: (context, child) {
+          final reduce = context.watch<ProfileController>().stats.reduceMotion;
+          return MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              disableAnimations:
+                  MediaQuery.disableAnimationsOf(context) || reduce,
+            ),
+            child: child ?? const SizedBox.shrink(),
+          );
+        },
         initialRoute: AppRoutes.home,
         onGenerateRoute: (settings) => generateRoute(
           settings,
           gameController: widget.gameController,
           rescueSource: widget.rescueSource,
           backendClient: _backend,
+          rescueTickerFactory: widget.rescueTickerFactory,
+          runOwnerKey: _auth.ownerKey,
         ),
       ),
     );
@@ -115,22 +179,18 @@ Route<dynamic> generateRoute(
   GameController? gameController,
   RescuePuzzleSource? rescueSource,
   BackendApiClient? backendClient,
+  TickerFactory? rescueTickerFactory,
+  String runOwnerKey = OwnerKeys.guest,
 }) {
   switch (settings.name) {
     case AppRoutes.home:
-      return MaterialPageRoute<void>(
-        settings: settings,
-        builder: (_) => const HomeScreen(),
-      );
+      return _fade<void>(settings, const HubShell());
     case AppRoutes.modes:
-      return MaterialPageRoute<void>(
-        settings: settings,
-        builder: (_) => const ModeSelectScreen(),
-      );
+      return _fade<void>(settings, const HubShell());
     case AppRoutes.instructions:
-      return MaterialPageRoute<void>(
-        settings: settings,
-        builder: (_) => InstructionsScreen(mode: _modeArg(settings)),
+      return _fade<void>(
+        settings,
+        InstructionsScreen(mode: _modeArg(settings)),
       );
     case AppRoutes.gameplay:
       final mode = _modeArg(settings);
@@ -140,45 +200,51 @@ Route<dynamic> generateRoute(
           unawaited(prefetch);
         }
       }
-      return MaterialPageRoute<void>(
-        settings: settings,
-        builder: (_) {
-          if (gameController != null) {
-            if (gameController.state.phase == GamePhase.idle) {
-              gameController.start(mode);
+      return _fade<void>(
+        settings,
+        Builder(
+          builder: (_) {
+            if (gameController != null) {
+              if (gameController.state.phase == GamePhase.idle) {
+                gameController.start(mode, ownerKey: runOwnerKey);
+              }
+              return ChangeNotifierProvider<GameController>.value(
+                value: gameController,
+                child: const GameplayScreen(),
+              );
             }
-            return ChangeNotifierProvider<GameController>.value(
-              value: gameController,
+            return ChangeNotifierProvider(
+              create: (_) =>
+                  GameController()..start(mode, ownerKey: runOwnerKey),
               child: const GameplayScreen(),
             );
-          }
-          return ChangeNotifierProvider(
-            create: (_) => GameController()..start(mode),
-            child: const GameplayScreen(),
-          );
-        },
+          },
+        ),
       );
     case AppRoutes.rescue:
-      return MaterialPageRoute<RescueOutcome>(
-        settings: settings,
-        builder: (_) => ChangeNotifierProvider(
-          create: (_) => RescueController(source: rescueSource)..load(),
+      return _fade<RescueOutcome>(
+        settings,
+        ChangeNotifierProvider(
+          create: (_) => RescueController(
+            source: rescueSource,
+            tickerFactory: rescueTickerFactory,
+          )..load(),
           child: const RescueScreen(),
         ),
       );
     case AppRoutes.gameOver:
-      return MaterialPageRoute<void>(
-        settings: settings,
-        builder: (_) => GameOverScreen(
+      return _fade<void>(
+        settings,
+        GameOverScreen(
           run: settings.arguments is GameState
               ? settings.arguments as GameState
               : null,
         ),
       );
     case AppRoutes.leaderboard:
-      return MaterialPageRoute<void>(
-        settings: settings,
-        builder: (_) => ChangeNotifierProvider(
+      return _fade<void>(
+        settings,
+        ChangeNotifierProvider(
           create: (_) =>
               LeaderboardController(backendClient ?? BackendApiClient())
                 ..load(),
@@ -186,21 +252,39 @@ Route<dynamic> generateRoute(
         ),
       );
     case AppRoutes.signIn:
-      return MaterialPageRoute<void>(
-        settings: settings,
-        builder: (_) => const AuthScreen(),
-      );
+      return _fade<void>(settings, const LoginScreen());
+    case AppRoutes.register:
+      return _fade<void>(settings, const RegisterScreen());
+    case AppRoutes.settings:
+      return _fade<void>(settings, const SettingsScreen());
     case AppRoutes.profile:
-      return MaterialPageRoute<void>(
-        settings: settings,
-        builder: (_) => const ProfileScreen(),
-      );
+      return _fade<void>(settings, const ProfileScreen());
     default:
-      return MaterialPageRoute<void>(
-        settings: settings,
-        builder: (_) => const HomeScreen(),
-      );
+      return _fade<void>(settings, const HubShell());
   }
+}
+
+Route<T> _fade<T>(RouteSettings settings, Widget child) {
+  return PageRouteBuilder<T>(
+    settings: settings,
+    pageBuilder: (context, animation, secondary) => child,
+    transitionDuration: AppMotion.page,
+    transitionsBuilder: (context, animation, secondary, page) {
+      if (MediaQuery.disableAnimationsOf(context)) {
+        return page;
+      }
+      return FadeTransition(
+        opacity: animation,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.03),
+            end: Offset.zero,
+          ).chain(CurveTween(curve: AppMotion.curve)).animate(animation),
+          child: page,
+        ),
+      );
+    },
+  );
 }
 
 GameModeConfig _modeArg(RouteSettings settings) {

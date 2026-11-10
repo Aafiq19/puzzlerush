@@ -16,7 +16,10 @@ class AuthRepository {
   Future<AuthSession?> readSession() async {
     final token = await _store.read(_tokenKey);
     final username = await _store.read(_usernameKey);
-    if (token == null || token.isEmpty || username == null || username.isEmpty) {
+    if (token == null ||
+        token.isEmpty ||
+        username == null ||
+        username.isEmpty) {
       return null;
     }
     return AuthSession(token: token, username: username);
@@ -32,6 +35,12 @@ class AuthRepository {
     final session = await _api.login(username, password);
     await _persist(session);
     return session;
+  }
+
+  Future<AuthSession> verifySession(AuthSession current) async {
+    final verified = await _api.me(token: current.token);
+    await _persist(verified);
+    return verified;
   }
 
   Future<void> clear() async {

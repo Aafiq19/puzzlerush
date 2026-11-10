@@ -28,7 +28,7 @@ class RegisterRequest(BaseModel):
 
 class LoginRequest(BaseModel):
     username: str
-    password: str
+    password: str = Field(min_length=8, max_length=72)
 
 
 class TokenResponse(BaseModel):

@@ -44,20 +44,12 @@ class RescueCacheDao {
 
   Future<FishPuzzle?> takeOldest() async {
     return _db.transaction((txn) async {
-      final rows = await txn.query(
-        'rescue_cache',
-        orderBy: 'id ASC',
-        limit: 1,
-      );
+      final rows = await txn.query('rescue_cache', orderBy: 'id ASC', limit: 1);
       if (rows.isEmpty) {
         return null;
       }
       final row = rows.first;
-      await txn.delete(
-        'rescue_cache',
-        where: 'id = ?',
-        whereArgs: [row['id']],
-      );
+      await txn.delete('rescue_cache', where: 'id = ?', whereArgs: [row['id']]);
       final image = row['image'];
       return FishPuzzle(
         imageBytes: image is Uint8List

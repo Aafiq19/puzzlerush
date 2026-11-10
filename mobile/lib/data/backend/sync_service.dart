@@ -1,5 +1,6 @@
 import '../../domain/game_mode.dart';
 import '../../domain/game_result.dart';
+import '../../domain/owner_keys.dart';
 import 'auth_repository.dart';
 import 'backend_api_client.dart';
 import 'backend_api_error.dart';
@@ -22,11 +23,10 @@ class SyncService {
   var _flushing = false;
 
   Future<void> onGameOver(GameResult result) async {
-    final session = await _auth.readSession();
-    if (session == null) {
+    if (result.mode == GameModeId.practice) {
       return;
     }
-    if (result.mode == GameModeId.practice) {
+    if (result.ownerKey == OwnerKeys.guest) {
       return;
     }
     await _pending.enqueue(result);
@@ -43,7 +43,11 @@ class SyncService {
       if (session == null) {
         return;
       }
-      for (final result in await _pending.pending()) {
+      final ownerKey = OwnerKeys.fromUsername(session.username);
+      for (final result in await _pending.pending(ownerKey: ownerKey)) {
+        if (result.ownerKey != ownerKey || result.ownerKey == OwnerKeys.guest) {
+          continue;
+        }
         try {
           await _api.submitResult(result, token: session.token);
           await _pending.markSynced(result.id);

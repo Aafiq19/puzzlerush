@@ -48,8 +48,7 @@ class GameModeConfig {
     name: 'Puzzle Rush',
     shortDescription:
         'Race the clock. Solve up to 10 math puzzles in 90 seconds.',
-    inspectHint:
-        'Read the question, then choose one of four answers.',
+    inspectHint: 'Read the question, then choose one of four answers.',
     livesHint:
         'A wrong answer costs one life and resets your combo. Lose your last life and you can try one rescue challenge.',
     clockHint:
@@ -64,8 +63,7 @@ class GameModeConfig {
     name: 'Survival',
     shortDescription:
         'Keep solving with limited lives. The game ends when lives run out.',
-    inspectHint:
-        'Read the question, then choose one of four answers.',
+    inspectHint: 'Read the question, then choose one of four answers.',
     livesHint:
         'A wrong answer or a timeout costs one life and resets your combo. Lose your last life and you can try one rescue challenge.',
     clockHint: 'Each puzzle has 20 seconds. Zero lives ends the run.',
@@ -78,8 +76,7 @@ class GameModeConfig {
     id: GameModeId.practice,
     name: 'Practice',
     shortDescription: 'Solve at your own pace. No competitive time pressure.',
-    inspectHint:
-        'Read the question, then choose one of four answers.',
+    inspectHint: 'Read the question, then choose one of four answers.',
     livesHint: 'Practice has no lives. A wrong answer just resets your combo.',
     clockHint: 'There is no countdown. Exit whenever you are done.',
   );

@@ -1,6 +1,7 @@
 import 'client_run_id.dart';
 import 'game_mode.dart';
 import 'game_state.dart';
+import 'owner_keys.dart';
 
 class GameResult {
   const GameResult({
@@ -12,6 +13,7 @@ class GameResult {
     required this.bestCombo,
     required this.endedAt,
     this.rescueUsed = false,
+    this.ownerKey = OwnerKeys.guest,
   });
 
   final String id;
@@ -22,8 +24,14 @@ class GameResult {
   final int bestCombo;
   final DateTime endedAt;
   final bool rescueUsed;
+  final String ownerKey;
 
-  factory GameResult.fromState(GameState state, {String? id, DateTime? endedAt}) {
+  factory GameResult.fromState(
+    GameState state, {
+    String? id,
+    DateTime? endedAt,
+    String ownerKey = OwnerKeys.guest,
+  }) {
     return GameResult(
       id: id ?? newClientRunId(),
       mode: state.mode.id,
@@ -33,6 +41,7 @@ class GameResult {
       bestCombo: state.bestCombo,
       endedAt: endedAt ?? DateTime.now().toUtc(),
       rescueUsed: state.rescueUsed,
+      ownerKey: ownerKey,
     );
   }
 }
@@ -43,10 +52,18 @@ class LocalStats {
     this.bestScore = 0,
     this.gamesPlayed = 0,
     this.bestCombo = 0,
+    this.hapticsEnabled = true,
+    this.reduceMotion = false,
+    this.musicEnabled = true,
+    this.sfxEnabled = true,
   });
 
   final String displayName;
   final int bestScore;
   final int gamesPlayed;
   final int bestCombo;
+  final bool hapticsEnabled;
+  final bool reduceMotion;
+  final bool musicEnabled;
+  final bool sfxEnabled;
 }

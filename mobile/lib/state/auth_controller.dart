@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../data/backend/auth_repository.dart';
 import '../data/backend/auth_session.dart';
 import '../data/backend/backend_api_error.dart';
+import '../domain/owner_keys.dart';
 
 class AuthController extends ChangeNotifier {
   AuthController(this._auth);
@@ -15,8 +18,36 @@ class AuthController extends ChangeNotifier {
 
   bool get isSignedIn => session != null;
 
+  /// Authenticated username, never the local display-name nickname.
+  String? get username => session?.username;
+
+  String get accountLabel => username ?? 'Guest';
+
+  String get ownerKey => OwnerKeys.fromUsername(username);
+
   Future<void> load() async {
     session = await _auth.readSession();
+    notifyListeners();
+    unawaited(verifyRestoredSession());
+  }
+
+  /// Confirms a disk session with GET /me. Network failures keep the token.
+  Future<void> verifyRestoredSession() async {
+    final current = session;
+    if (current == null) {
+      return;
+    }
+    try {
+      session = await _auth.verifySession(current);
+      reauthRequired = false;
+    } on BackendApiError catch (e) {
+      if (e.code == BackendApiErrorCode.unauthorized) {
+        await _auth.clear();
+        session = null;
+        reauthRequired = true;
+        error = 'Sign in again to upload results.';
+      }
+    }
     notifyListeners();
   }
 
