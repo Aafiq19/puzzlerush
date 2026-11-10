@@ -1,0 +1,623 @@
+mobile/lib/core/rush_haptics.dart
+  s_a6f0db01fa1eb7::t_8727ace3615ad1 1-12
+mobile/test/ui/rescue_test.dart
+  s_a6f0db01fa1eb7::t_70f1ef084dd58f 150-152,155
+  s_a6f0db01fa1eb7::t_0e74ddff9ae32f 153
+  s_a6f0db01fa1eb7::t_9aed0c9ed96df1 17-18,20
+  s_a6f0db01fa1eb7::t_ff680ee16f580a 98-100
+  s_a6f0db01fa1eb7::t_ba173ccc80f514 72
+  s_a6f0db01fa1eb7::t_0b1c549fb61038 53-55,71,73-75,86-88,101-103,121,143,154,156
+mobile/lib/ui/screens/instructions_screen.dart
+  s_a6f0db01fa1eb7::t_0738bb6b1f35fe 9
+  s_a6f0db01fa1eb7::t_e4fa412ad9a217 113-114
+  s_a6f0db01fa1eb7::t_255323e27ca867 120-123
+docs/requirements.md
+  s_a6f0db01fa1eb7::t_186df4fe0c3e13 74
+mobile/test/ui/hub_progress_settings_test.dart
+  s_a6f0db01fa1eb7::t_89f6074796a2e5 52-53
+  s_a6f0db01fa1eb7::t_327283ae12f996 1-49,51,54-96
+  s_a6f0db01fa1eb7::t_954a1637f14a9b 50
+  s_a6f0db01fa1eb7::t_35055dca7420e8 97-100
+mobile/lib/ui/screens/register_screen.dart
+  s_a6f0db01fa1eb7::t_15350208ac817e 254
+  s_a6f0db01fa1eb7::t_f86a4d04d80cfe 36
+  s_a6f0db01fa1eb7::t_b653032634da69 55-59
+  s_a6f0db01fa1eb7::t_fa63b739530c1d 1-10,12-14,16,18,20-34,37-48,52-54,60-64,73,76,82-87,120,132-133,255,257,259,261,263-266,268-269
+  s_a6f0db01fa1eb7::t_c7a698a91f28b2 108-109
+  s_a6f0db01fa1eb7::t_10c87db8a175cc 232-235
+  s_a6f0db01fa1eb7::t_17694231e8c3d9 15
+  s_a6f0db01fa1eb7::t_b88bc7f55c22fd 35
+  s_a6f0db01fa1eb7::t_6ca9c5266e6c1c 253
+  s_a6f0db01fa1eb7::t_b6202b6efaf80d 49-51,65-72
+  s_a6f0db01fa1eb7::t_f948fc858258f5 104-105,107,110
+  s_a6f0db01fa1eb7::t_ba03ea9063c166 106
+  s_a6f0db01fa1eb7::t_6ca3ecb2d50e4d 11,17,19,74-75,77-81,88-103,111-119,121-131,134-231,236-252,256,258,260,262,267
+  s_a6f0db01fa1eb7::t_45fe14375fe0ac 270-274
+docs/mvp-plan.md
+  s_a6f0db01fa1eb7::t_40289f03ffd5a0 81
+mobile/lib/core/routing/app_routes.dart
+  s_a6f0db01fa1eb7::t_6c50f0aab52e37 11-12
+mobile/test/ui/auth_chrome_p4_test.dart
+  s_a6f0db01fa1eb7::t_3a1e796dca9992 115
+  s_a6f0db01fa1eb7::t_31720de1a5dea7 226
+  s_a6f0db01fa1eb7::t_a03a18100b8a33 63-65
+  s_a6f0db01fa1eb7::t_14d55ca08bae28 1-62,66-114,116-225,227-257
+mobile/test/core/theme_tokens_test.dart
+  s_a6f0db01fa1eb7::t_ee2d10ffe00b19 60
+  s_a6f0db01fa1eb7::t_ecefc54048e84a 1-59,61-90
+  s_a6f0db01fa1eb7::t_3cf7244964115c 91-102
+mobile/test/core/rush_audio_test.dart
+  s_a6f0db01fa1eb7::t_f767587ea38bd9 99-116,119-146
+  s_a6f0db01fa1eb7::t_4c27bc2c1b485f 117-118
+  s_a6f0db01fa1eb7::t_0f826c76eb556b 147-159
+  s_a6f0db01fa1eb7::t_13a5e07cd81365 1-4
+  s_a6f0db01fa1eb7::t_d7c753a9c08c73 179-195
+  s_a6f0db01fa1eb7::t_3fd225794d89ef 5-31,33-67,69-98,160-178,196-239
+  s_a6f0db01fa1eb7::t_a70a268d1ca358 32
+  s_a6f0db01fa1eb7::t_270c57b1052541 68
+mobile/test/ui/progress_layout_test.dart
+  s_a6f0db01fa1eb7::t_3bcfe1752e6e78 1-51
+  s_a6f0db01fa1eb7::t_1f9ed9362c88ed 52-53
+mobile/lib/ui/screens/leaderboard_screen.dart
+  s_a6f0db01fa1eb7::t_44e38997551329 5,8-9,13,15,77,85,95-96,99-252,254-256,258-321,342,355,361,364-378
+  s_a6f0db01fa1eb7::t_50bf5a54454c00 322-332,334,338
+  s_a6f0db01fa1eb7::t_7a3ac8fde1e51d 93-94
+  s_a6f0db01fa1eb7::t_ff763db6c4da0d 14
+  s_a6f0db01fa1eb7::t_c189d214b0849d 362-363
+  s_a6f0db01fa1eb7::t_1853854235ffbd 81
+  s_a6f0db01fa1eb7::t_53938eb6670be2 12
+  s_a6f0db01fa1eb7::t_cd3e7029a97a0f 86-89
+  s_a6f0db01fa1eb7::t_f713ea6886c145 343-352,356-360
+  s_a6f0db01fa1eb7::t_ef1dcab5980cdd 379-381,385
+mobile/test/data/schema_v4_test.dart
+  s_a6f0db01fa1eb7::t_ac5b075a8ceefb 1-116
+  s_a6f0db01fa1eb7::t_ccd70cbbca6872 117-119
+mobile/lib/ui/widgets/math_prompt_text.dart
+  s_a6f0db01fa1eb7::t_1471bd9c0bb096 1-14,26,39,44-55
+  s_a6f0db01fa1eb7::t_0716e9be395d8f 15-25,27-38,40-43
+  s_a6f0db01fa1eb7::t_ba46faeef68065 56-58
+mobile/lib/ui/widgets/answer_card.dart
+  s_a6f0db01fa1eb7::t_f92d68184f7119 51-54
+backend/app/db.py
+  s_a6f0db01fa1eb7::t_8af8c3fffcacac 3
+  s_a6f0db01fa1eb7::t_ccbbfa825176aa 40-55
+mobile/lib/domain/performance_summary.dart
+  s_a6f0db01fa1eb7::t_03ded50f1ecb7b 1-98
+backend/.dockerignore
+  s_a6f0db01fa1eb7::t_95fe12408461e9 1-9
+mobile/lib/ui/widgets/secondary_button.dart
+  s_a6f0db01fa1eb7::t_f1bf4cb0dbb648 30-33
+  s_a6f0db01fa1eb7::t_a356bf7d88f115 34
+mobile/lib/state/profile_controller.dart
+  s_a6f0db01fa1eb7::t_2463735b41411a 6
+  s_a6f0db01fa1eb7::t_b5979a2eb99e12 91-100
+  s_a6f0db01fa1eb7::t_6d0075d3f7cbf2 23-32,37-39,58-59,63,65
+  s_a6f0db01fa1eb7::t_433d0c5799a498 81-90
+  s_a6f0db01fa1eb7::t_bae8fc24efd817 34,41-49,52,55-57,64,70-71
+  s_a6f0db01fa1eb7::t_22d31324d5eb83 7
+  s_a6f0db01fa1eb7::t_0a2b3b52cadbb3 60-61
+docs/adr/0007-rescue-wall-clock-countdown.md
+  s_a6f0db01fa1eb7::t_d2aa030a5a3b92 1-19
+mobile/lib/data/backend/sync_service.dart
+  s_a6f0db01fa1eb7::t_3b0b03519227c6 26,29
+  s_a6f0db01fa1eb7::t_691f2e0de7a9c4 3
+  s_a6f0db01fa1eb7::t_bf25204768f92c 46-47
+  s_a6f0db01fa1eb7::t_6b5487025f5eb5 48-50
+mobile/test/ui/rush_card_test.dart
+  s_a6f0db01fa1eb7::t_6657affc281bb7 75
+  s_a6f0db01fa1eb7::t_65d789535dbd37 88
+  s_a6f0db01fa1eb7::t_e18ddcf7b80553 1-74,76-87,89-94,96-146
+  s_a6f0db01fa1eb7::t_0751030309b7f7 95
+  s_a6f0db01fa1eb7::t_5d1a0600cb16db 147-158
+mobile/test/state/game_controller_test.dart
+  s_a6f0db01fa1eb7::t_a8c50ffe6c0ebd 82
+  s_a6f0db01fa1eb7::t_5e93a2b420f881 54,76,91,120-179
+  s_a6f0db01fa1eb7::t_96f1c2ab0dd4e5 8
+  s_a6f0db01fa1eb7::t_8fd99bf1ea29b2 39-46
+  s_a6f0db01fa1eb7::t_a9a863a0a1d1ee 49-53,55-58,75,77,92-93
+mobile/lib/core/theme/app_spacing.dart
+  s_a6f0db01fa1eb7::t_d202a282231945 12
+backend/tests/test_auth.py
+  s_a6f0db01fa1eb7::t_dc34268b8006c9 44-68
+mobile/test/domain/math_puzzle_generator_test.dart
+  s_a6f0db01fa1eb7::t_1bcd2b650202c7 18-19
+  s_a6f0db01fa1eb7::t_e8ef5e69ca5f27 7-17,20-22,24-25,32-34
+mobile/lib/data/backend/pending_sync_repository.dart
+  s_a6f0db01fa1eb7::t_b0538a28bbea7a 73
+  s_a6f0db01fa1eb7::t_442aa110157296 25,29,32-33
+mobile/lib/ui/widgets/auth_form_shake.dart
+  s_a6f0db01fa1eb7::t_04a43c618fc5e2 1-6,13-14,16-38,41-68
+  s_a6f0db01fa1eb7::t_634fdc4922f70d 39-40
+  s_a6f0db01fa1eb7::t_02ca9e8b3641c5 7-12,15
+  s_a6f0db01fa1eb7::t_fff4b3fa6305ce 69
+mobile/lib/state/auth_controller.dart
+  s_a6f0db01fa1eb7::t_8cc62719615f0b 1-2,31-50
+  s_a6f0db01fa1eb7::t_47c8a0ba739d22 8
+  s_a6f0db01fa1eb7::t_df228ac7e39f56 21-25
+  s_a6f0db01fa1eb7::t_e2d66ca2db308d 26-27
+  s_a6f0db01fa1eb7::t_224743f3e6cb7b 51
+mobile/test/data/sqlite_stats_repository_test.dart
+  s_a6f0db01fa1eb7::t_398fea84ce6fae 21-22
+  s_a6f0db01fa1eb7::t_08cebbdff93bd4 6
+  s_a6f0db01fa1eb7::t_c97c4f15fa0506 64-69
+  s_a6f0db01fa1eb7::t_554936e943e547 57-63
+  s_a6f0db01fa1eb7::t_9d081f7858b5ab 71-103
+  s_a6f0db01fa1eb7::t_107d534a703690 50-56
+  s_a6f0db01fa1eb7::t_8c906207ef19d7 70
+mobile/lib/core/theme/app_theme.dart
+  s_a6f0db01fa1eb7::t_8b2c011552daaf 121
+  s_a6f0db01fa1eb7::t_57cc66eb26a707 5,10,12,23-27,29-31,35-36,40,52-64,71,84-87,102,106,110,114,118,124-125
+  s_a6f0db01fa1eb7::t_9893a61bbd7439 17-20,65-70,72-83,88-101,103-105,107-109,111-113,115-117,119-120
+mobile/lib/data/db.dart
+  s_a6f0db01fa1eb7::t_af871bb9884647 32,45-54
+  s_a6f0db01fa1eb7::t_cbd7e2bc17df02 4,16-17
+  s_a6f0db01fa1eb7::t_3813876e2a4a00 68-69
+  s_a6f0db01fa1eb7::t_29c07b2e4d2bd3 26,31,33-35,92-93
+mobile/lib/core/auth_validation.dart
+  s_a6f0db01fa1eb7::t_ebf8a9a24901d1 1-22
+docker-compose.yml
+  s_a6f0db01fa1eb7::t_6b3a2be62abf2c 18-33
+backend/.env.example
+  s_a6f0db01fa1eb7::t_2b437af90c0e8b 3-4
+  s_a6f0db01fa1eb7::t_45210bb56c741c 1-2
+mobile/lib/core/config.dart
+  s_a6f0db01fa1eb7::t_7dbe34d439314c 7-8
+mobile/lib/state/hub_tab_controller.dart
+  s_a6f0db01fa1eb7::t_b93ead68e2a6f0 1-3,9-18
+  s_a6f0db01fa1eb7::t_47e113b9019d20 4-8
+backend/tests/test_config.py
+  s_a6f0db01fa1eb7::t_85da770ba31be9 1-31
+mobile/lib/ui/widgets/auth_form_field.dart
+  s_a6f0db01fa1eb7::t_7b748756f2aa45 37
+  s_a6f0db01fa1eb7::t_47e9aafe45c1da 4-6,19,31,39,44-45,48-65
+  s_a6f0db01fa1eb7::t_b4a4688b6b89ee 1-3,7-18,20-30,32-36,38,40-43,46-47,66-80
+mobile/assets/audio/sfx/interface-sounds-license.txt
+  s_a6f0db01fa1eb7::t_17977e3c8bf4be 1-22
+mobile/assets/audio/sfx/music-jingles-license.txt
+  s_a6f0db01fa1eb7::t_17977e3c8bf4be 1-21
+mobile/lib/ui/widgets/stat_card.dart
+  s_a6f0db01fa1eb7::t_f3d4c8424f7103 8-12,14,18,32-56,59-64
+  s_a6f0db01fa1eb7::t_1554f247970c91 28
+  s_a6f0db01fa1eb7::t_570bc18ab3b764 5
+  s_a6f0db01fa1eb7::t_dec3498a492b7a 82-95,98-99
+  s_a6f0db01fa1eb7::t_b116a830cfef1e 27
+  s_a6f0db01fa1eb7::t_3302153ce15480 13,19
+mobile/lib/core/rush_audio.dart
+  s_a6f0db01fa1eb7::t_33271dd6a919d6 15-19
+  s_a6f0db01fa1eb7::t_b69583fd2d6312 1-3,5-14,20-68,70-71,75-111,114-116,134-145,147-151,164-165,167-189,191-202
+  s_a6f0db01fa1eb7::t_ae44615c14875e 69,72-74
+  s_a6f0db01fa1eb7::t_67322baa01152b 112-113,117-133
+  s_a6f0db01fa1eb7::t_483b49a5415403 146,152-163,166
+  s_a6f0db01fa1eb7::t_c978f52641f426 190
+  s_a6f0db01fa1eb7::t_614b00c2caae19 4
+mobile/lib/ui/screens/progress_screen.dart
+  s_a6f0db01fa1eb7::t_0aaf8159757233 5
+  s_a6f0db01fa1eb7::t_a9a7ac9118a712 15
+  s_a6f0db01fa1eb7::t_0f57a4e25996c9 1-4,6-13,16-17,19-21,31,34,66-67,70-84,88-89,121,135,190,205-218,245-246
+  s_a6f0db01fa1eb7::t_8a15e8fcd2fb70 14,18,22-30,32-33,35-65,68-69,85-87,94-120,122-123,136-137,187-188,192-202,204
+  s_a6f0db01fa1eb7::t_912b77d7f37507 148,157,167,219-244
+  s_a6f0db01fa1eb7::t_3d4449479d4583 124-134,138-147,149-156,158-166,168-186,189,191
+  s_a6f0db01fa1eb7::t_38d79cd3c25f21 203
+  s_a6f0db01fa1eb7::t_4f42b667309178 90-93
+  s_a6f0db01fa1eb7::t_6dd0513e53798f 247-252
+docs/evidence.md
+  s_a6f0db01fa1eb7::t_3ad3825626bfff 3
+  s_a6f0db01fa1eb7::t_6b3a68accc29f7 5,9-11,15-16,25,29-40,45,47-62
+  s_a6f0db01fa1eb7::t_1001cb8be99e56 21
+  s_a6f0db01fa1eb7::t_b6352e3ba66320 41-44,46
+  s_a6f0db01fa1eb7::t_20e2672cf2c767 20
+mobile/lib/data/stats_repository.dart
+  s_a6f0db01fa1eb7::t_9c203a252ca353 77,108-122
+  s_a6f0db01fa1eb7::t_d053d51e28956c 16-19
+  s_a6f0db01fa1eb7::t_d6a00291701d97 8-15
+  s_a6f0db01fa1eb7::t_d6d079e8438c74 20-23
+  s_a6f0db01fa1eb7::t_b73525c1312849 35-36
+  s_a6f0db01fa1eb7::t_efd74d3f0098e3 78-79,82-83,90-107
+  s_a6f0db01fa1eb7::t_283aab2d8d400d 54-56,58-60,63,67-68,71-73,76,80-81,84-89
+  s_a6f0db01fa1eb7::t_c8a8b543de1d22 37-38
+mobile/lib/state/run_completion.dart
+  s_a6f0db01fa1eb7::t_2a14dd05c88b4c 5-6
+  s_a6f0db01fa1eb7::t_71e9ca8b3453c1 1-4
+mobile/lib/ui/screens/login_screen.dart
+  s_a6f0db01fa1eb7::t_6590ebb2ed67da 14
+  s_a6f0db01fa1eb7::t_e3c3a612272570 32
+  s_a6f0db01fa1eb7::t_b689dfef3200cf 11,16,18,74-89,97-105,107-117,120-177,182-204,208,210,212,214
+  s_a6f0db01fa1eb7::t_b9975ce7bfa115 33
+  s_a6f0db01fa1eb7::t_b2c4a0e0a57e70 94-95
+  s_a6f0db01fa1eb7::t_9e36fa6ed2a93d 206
+  s_a6f0db01fa1eb7::t_61566921120750 205
+  s_a6f0db01fa1eb7::t_a0e2620cd674b2 92
+  s_a6f0db01fa1eb7::t_6bb6ccc5cf7a20 1-10,12-13,15,17,19-31,34-43,45-47,62,68-73,106,118-119,207,209,211,213,215-218,220-221
+  s_a6f0db01fa1eb7::t_2dc460e2dcea5a 178-181
+  s_a6f0db01fa1eb7::t_f8c82170dd482e 44,53-61,63-67,219
+  s_a6f0db01fa1eb7::t_c642bc71151a2b 48-52
+  s_a6f0db01fa1eb7::t_deff5fe92ce010 90-91,93,96
+  s_a6f0db01fa1eb7::t_588847b0882e57 222-230
+mobile/lib/core/theme/app_colors.dart
+  s_a6f0db01fa1eb7::t_b40fea88cb1b7e 3,7-13,15,17-18,20-21,23,25,29,33-43
+  s_a6f0db01fa1eb7::t_2f5007062fe775 5-6,27-28,30-32
+  s_a6f0db01fa1eb7::t_69398477a71aad 14,16,19,22,24,26
+mobile/test/core/auth_validation_test.dart
+  s_a6f0db01fa1eb7::t_06d7ceb03dd91b 1-15
+mobile/lib/data/sqlite_stats_repository.dart
+  s_a6f0db01fa1eb7::t_820d8dfbf5f719 162
+  s_a6f0db01fa1eb7::t_beeead617dbaa3 117-130
+  s_a6f0db01fa1eb7::t_1481f61607718e 46,51,53-54,60,62-63,69,71-72,78-84,89-92,95-96
+  s_a6f0db01fa1eb7::t_5d99af4d8f1220 76-77,85-88,93-94,97-116,131-161,163-164
+  s_a6f0db01fa1eb7::t_8b73818723da88 165
+mobile/lib/domain/game_result.dart
+  s_a6f0db01fa1eb7::t_d487596322ac5d 57-58,67-68
+  s_a6f0db01fa1eb7::t_b9011782463a79 4,16,27,29-34,44
+  s_a6f0db01fa1eb7::t_4a8e408a65fb27 55-56,65-66
+mobile/test/ui/leaderboard_podium_test.dart
+  s_a6f0db01fa1eb7::t_d6b982b599c6e7 1-27,30-71,73,75-79
+  s_a6f0db01fa1eb7::t_9482939e65e6a7 28
+  s_a6f0db01fa1eb7::t_0bf46be6c5c4e2 29,74
+  s_a6f0db01fa1eb7::t_4b2d5177830981 72
+mobile/lib/main.dart
+  s_a6f0db01fa1eb7::t_a812246c90b8b9 41
+mobile/test/ui/victory_test.dart
+  s_a6f0db01fa1eb7::t_fe2407632d7b94 1-173
+  s_a6f0db01fa1eb7::t_3fe8fd5abb1496 174-182
+mobile/test/ui/profile_name_field_test.dart
+  s_a6f0db01fa1eb7::t_ebc59759cfc720 1-35,38-45,48-69
+  s_a6f0db01fa1eb7::t_0f3761bc0025b1 36-37
+  s_a6f0db01fa1eb7::t_426ce154ab6b2a 46-47
+mobile/lib/ui/widgets/app_header.dart
+  s_a6f0db01fa1eb7::t_1b4c232c49e89b 23
+  s_a6f0db01fa1eb7::t_3cedb25a3ca18f 6,31
+mobile/lib/ui/screens/hub_shell.dart
+  s_a6f0db01fa1eb7::t_d36e26aa937beb 1-58
+  s_a6f0db01fa1eb7::t_3f02fb4a8d7976 59-61
+mobile/lib/ui/widgets/rush_mascot.dart
+  s_a6f0db01fa1eb7::t_a42196c885e012 3-6,31-47,50,56-57,70-145
+  s_a6f0db01fa1eb7::t_f904a262afbba1 1-2,7-23,26-30,48-49,51-55,58-69
+  s_a6f0db01fa1eb7::t_80b47721a81e49 24-25
+mobile/lib/ui/widgets/empty_state.dart
+  s_a6f0db01fa1eb7::t_702cf802d30151 56-70
+  s_a6f0db01fa1eb7::t_e505757a707ad9 5
+  s_a6f0db01fa1eb7::t_65e903d16b9a47 1-4,6-55,71-74
+mobile/lib/ui/screens/settings_screen.dart
+  s_a6f0db01fa1eb7::t_f6a0a70213cf54 1-4,6-10,12-32,38,120-121,137,170-171,173-177,198-202
+  s_a6f0db01fa1eb7::t_f6295573692a92 5
+  s_a6f0db01fa1eb7::t_4e0e4472d36ee5 11,33-37,39-72,119,122-136,138-165,167-169,172,178-197
+  s_a6f0db01fa1eb7::t_b5eb85982f421a 73-118
+  s_a6f0db01fa1eb7::t_a6c0c598490d6a 166
+backend/app/main.py
+  s_a6f0db01fa1eb7::t_374a2673519f20 25-29,37-42
+  s_a6f0db01fa1eb7::t_815fa746434b16 1,4,7,11
+  s_a6f0db01fa1eb7::t_62022c06332a7d 12
+backend/app/config.py
+  s_a6f0db01fa1eb7::t_756b0c8a4b5544 1,4-15,31-48
+  s_a6f0db01fa1eb7::t_725838cb0ae25c 24
+mobile/pubspec.yaml
+  s_a6f0db01fa1eb7::t_f4b003b0614df3 44
+  s_a6f0db01fa1eb7::t_ec640ae1992cd6 69-72
+  s_a6f0db01fa1eb7::t_05807dd1c14506 43
+mobile/assets/audio/README.md
+  s_a6f0db01fa1eb7::t_c7cd2ad20bb7ec 33-34,36-38
+  s_a6f0db01fa1eb7::t_3e699f296f2a79 9-10
+  s_a6f0db01fa1eb7::t_7596cc232f06d1 20-25
+  s_a6f0db01fa1eb7::t_f5907a2ebb0855 1-2,4-8,11-19,26-32,35
+  s_a6f0db01fa1eb7::t_407029e1beb404 3
+mobile/lib/ui/screens/auth_screen.dart
+  s_a6f0db01fa1eb7::t_3010686a9bcd1e 3-4,6,13
+mobile/lib/ui/widgets/status_chips.dart
+  s_a6f0db01fa1eb7::t_0a9e330bd0575c 129-140
+  s_a6f0db01fa1eb7::t_290b9dbd824183 50-67
+  s_a6f0db01fa1eb7::t_af1eee133deca7 89-99
+mobile/lib/core/theme/rush_tokens.dart
+  s_a6f0db01fa1eb7::t_8c299ac4db37f7 15-21,33-39,51-57,81-87,99-105,115-133
+  s_a6f0db01fa1eb7::t_56caa0d9fcf058 42,60-61
+  s_a6f0db01fa1eb7::t_cc7d472bff4e4e 1-14,22-32,40-41,43-50,58-59,62-80,88-98,106-114,134-135
+  s_a6f0db01fa1eb7::t_dfb39686e30ba0 136
+mobile/test/state/profile_owner_test.dart
+  s_a6f0db01fa1eb7::t_5282d91c633dbd 1,3-4,6-25,41-72,75-76,79-80,84,87-88
+  s_a6f0db01fa1eb7::t_8093d44df8a967 2,5,26-40,73-74,77-78,81-83,85-86
+  s_a6f0db01fa1eb7::t_8a604873bc079a 89-94
+mobile/test/ui/audio_settings_p5_test.dart
+  s_a6f0db01fa1eb7::t_3bbf18ec0bf711 61
+  s_a6f0db01fa1eb7::t_e5eb8ca1159c06 1-8,10-60,62-111,129-148,150-208,212-226,240-293
+  s_a6f0db01fa1eb7::t_279396cae5af4a 149
+  s_a6f0db01fa1eb7::t_869aec72da4a64 9
+  s_a6f0db01fa1eb7::t_be234eb8193fcb 112-127,209-211,231-238
+  s_a6f0db01fa1eb7::t_78ed16c4fd884d 128,227-230,239
+mobile/test/state/rescue_controller_test.dart
+  s_a6f0db01fa1eb7::t_eade340e980037 1,30-40,43-45,56-60,62,67-69,73-75,80,85-127
+  s_a6f0db01fa1eb7::t_d275df0ee94781 128-131
+mobile/lib/state/game_controller.dart
+  s_a6f0db01fa1eb7::t_bcef1dfde98d79 9
+  s_a6f0db01fa1eb7::t_28b7da8e711c69 31-33,38-39,47
+  s_a6f0db01fa1eb7::t_409a0427b285ff 102
+  s_a6f0db01fa1eb7::t_847b88e75addfc 89
+  s_a6f0db01fa1eb7::t_0e431b7fd0d88b 112-113,115-117
+  s_a6f0db01fa1eb7::t_7060d193179ea3 118
+mobile/test/data/backend/sync_service_test.dart
+  s_a6f0db01fa1eb7::t_2625b7c1b675c1 68,71,78,85,88,100-103,111,121,129,131,136-137,143,153,155,158-159,167-168,176,179,182,190,197,203-204,207,209,214-218,220-224,226-230,233-236,238-241,243-246,249,251-255,258
+  s_a6f0db01fa1eb7::t_14a6745db809b8 12,20,30
+  s_a6f0db01fa1eb7::t_4c9d3ab5eea36d 64-67,69-70,72-77,79-84,86-87,89-99,104-110,112-120,122-128,130,132-135,138-142,144-152,154,156-157,160-166,169-175,177-178,180-181,183-188,191-192,194-196,198,257
+mobile/lib/ui/widgets/rush_card.dart
+  s_a6f0db01fa1eb7::t_31fd962737898b 72,77
+  s_a6f0db01fa1eb7::t_591e8eb7e98173 41
+  s_a6f0db01fa1eb7::t_9820c89a63047f 4
+  s_a6f0db01fa1eb7::t_fccba2a2e1715a 1-3,5-40,42-71,73-76,78-108
+  s_a6f0db01fa1eb7::t_0514ee0ff10dc2 109-110
+mobile/lib/state/rescue_controller.dart
+  s_a6f0db01fa1eb7::t_e45110406ea4d7 1-2,10-12,14,20-21,23-25,29-30,36-86,92,98-100,103,105-107,109-119,121-123,127-133,135,139,142-148,150-151,153-157,159-196
+mobile/lib/ui/widgets/victory_celebration.dart
+  s_a6f0db01fa1eb7::t_36ebf72c1f47cb 1-223
+  s_a6f0db01fa1eb7::t_e6a8c0793c6b4b 224-232
+mobile/lib/ui/widgets/primary_button.dart
+  s_a6f0db01fa1eb7::t_40b9c0f7385441 37
+  s_a6f0db01fa1eb7::t_dda0bd19efd2c7 14,21
+  s_a6f0db01fa1eb7::t_5ae30214e31c27 56-57,59-60
+  s_a6f0db01fa1eb7::t_79055ddf470745 49-51
+  s_a6f0db01fa1eb7::t_8c2dd27afc7847 71-77
+  s_a6f0db01fa1eb7::t_a424f430be21e4 55,58
+  s_a6f0db01fa1eb7::t_c6bb6af6bb38f1 4,7,13,20,24-28,32,35-36,38-48,52-54,61-70,78-88
+  s_a6f0db01fa1eb7::t_3d8bc05d755632 22-23
+mobile/test/ui/account_switch_test.dart
+  s_a6f0db01fa1eb7::t_b2572eab4ed9ea 1-12,14-53,57-75,77-90,92-94,99-113,117-145,147-153,164-175,178,257-258
+  s_a6f0db01fa1eb7::t_44eb1b784d5247 114-116
+  s_a6f0db01fa1eb7::t_50ad2bec90e298 13
+  s_a6f0db01fa1eb7::t_41d9127c9a21ff 76
+  s_a6f0db01fa1eb7::t_d859511c5e149a 91,95-98
+  s_a6f0db01fa1eb7::t_74b01a3a8e57af 54-56
+  s_a6f0db01fa1eb7::t_d84d259b150cd8 146,154-163,176-177,179-256
+  s_a6f0db01fa1eb7::t_15995855d84ed2 259-263
+mobile/lib/ui/screens/game_over_screen.dart
+  s_a6f0db01fa1eb7::t_b0665fe4d3093c 49-62
+  s_a6f0db01fa1eb7::t_18f00a903544d3 69-70,83-85
+  s_a6f0db01fa1eb7::t_895f7bfa64418c 95-97
+  s_a6f0db01fa1eb7::t_ba63dfb3cdf4db 13
+  s_a6f0db01fa1eb7::t_1580ff7b5a9222 31-32
+  s_a6f0db01fa1eb7::t_b7c83d4e841b02 6
+  s_a6f0db01fa1eb7::t_7f64230fd127b4 71-82
+mobile/test/ui/visual_consistency_p34_test.dart
+  s_a6f0db01fa1eb7::t_1c028837e20a97 151
+  s_a6f0db01fa1eb7::t_285dde773f5556 154
+  s_a6f0db01fa1eb7::t_c8c13491e03ca0 50-62
+  s_a6f0db01fa1eb7::t_b117921eb21dfc 159-160
+  s_a6f0db01fa1eb7::t_33c6a8621e4af0 166-167
+  s_a6f0db01fa1eb7::t_98fe459d276091 278-285
+  s_a6f0db01fa1eb7::t_2cd158438ee5e2 141
+  s_a6f0db01fa1eb7::t_223c814b037fa0 3-18,22-49,63-73,75-108,112-114,135,137-140,142-150,152-153,155-158,161-165,168-176,178-277,286-289
+  s_a6f0db01fa1eb7::t_399c58e371a195 1-2
+  s_a6f0db01fa1eb7::t_3e4801517278fa 19-21
+  s_a6f0db01fa1eb7::t_34de315aa25e60 115-117
+  s_a6f0db01fa1eb7::t_5c36143b2687a2 136
+  s_a6f0db01fa1eb7::t_1d70f697f52935 118,120,122-134
+  s_a6f0db01fa1eb7::t_3938be9a55c377 109-111
+  s_a6f0db01fa1eb7::t_56f594919cf552 177
+  s_a6f0db01fa1eb7::t_bb4270ff0c007c 119,121
+  s_a6f0db01fa1eb7::t_9e3ae1d7fc1c60 74
+mobile/lib/ui/widgets/rush_nav_card.dart
+  s_a6f0db01fa1eb7::t_d96360e5cf1002 1-22,34-46,48-80
+  s_a6f0db01fa1eb7::t_7dbfde3a2cf210 23-33,47
+mobile/lib/ui/widgets/wrapping_name.dart
+  s_a6f0db01fa1eb7::t_0679485dbd2364 12,19,28
+  s_a6f0db01fa1eb7::t_aeef894d949ab8 1-11,13-18,20-27,29-39
+mobile/test/ui/home_profile_p33_test.dart
+  s_a6f0db01fa1eb7::t_03eedf0e45c8b2 1-83,85-91,93-175
+  s_a6f0db01fa1eb7::t_6b4d2799c9feb5 84,92
+  s_a6f0db01fa1eb7::t_74fe7f6d3869f7 176
+mobile/lib/app.dart
+  s_a6f0db01fa1eb7::t_fef3b6d8e2a06c 169
+  s_a6f0db01fa1eb7::t_bbbd10b6bc8912 72-73
+  s_a6f0db01fa1eb7::t_6c359dfcdc019a 57
+  s_a6f0db01fa1eb7::t_4202d2c5a41fb7 8,21,28,31,33,35,71,91,122,140,153-162,187,189,191-193,203-210,212-214,216-218,221-222,225-227,236-238,245-247,255-259,261,263,267-287
+  s_a6f0db01fa1eb7::t_fb7a9f8eb34c49 25
+  s_a6f0db01fa1eb7::t_484c02edd63b8b 6
+  s_a6f0db01fa1eb7::t_a978df67f47fe2 88-89,107-108,113,126-130
+  s_a6f0db01fa1eb7::t_06dd7f80831fb1 48
+  s_a6f0db01fa1eb7::t_c5202ba72ff2ed 170
+  s_a6f0db01fa1eb7::t_aae20547378748 211
+  s_a6f0db01fa1eb7::t_c6cac481d02000 59
+  s_a6f0db01fa1eb7::t_04ec82d4d2f0db 17
+  s_a6f0db01fa1eb7::t_eb17e184a94ef1 105,131-133
+  s_a6f0db01fa1eb7::t_3298492412205a 228-231
+  s_a6f0db01fa1eb7::t_01802caec5ea4c 47
+  s_a6f0db01fa1eb7::t_4c5796fdb09a06 114-115
+  s_a6f0db01fa1eb7::t_f8ed0b258d7db5 144-146
+  s_a6f0db01fa1eb7::t_37ba0511eb3b3d 147
+  s_a6f0db01fa1eb7::t_08814fc8e2b940 183
+  s_a6f0db01fa1eb7::t_a43b28d63e8c03 46
+  s_a6f0db01fa1eb7::t_f88d09b127a4e7 182
+  s_a6f0db01fa1eb7::t_9d5a2343832ff2 58
+  s_a6f0db01fa1eb7::t_ade695eb9c993c 152
+  s_a6f0db01fa1eb7::t_854dbff61a2608 92-104
+  s_a6f0db01fa1eb7::t_6163e1f5e73ee8 106,288-289
+mobile/lib/core/theme/app_motion.dart
+  s_a6f0db01fa1eb7::t_c8f2dbf3d37955 8-9
+  s_a6f0db01fa1eb7::t_39492e5ad77aa7 1-7,10-18
+docs/architecture.md
+  s_a6f0db01fa1eb7::t_88b87866bf969e 24-26
+  s_a6f0db01fa1eb7::t_8639d14065d150 72
+  s_a6f0db01fa1eb7::t_dafffba0ad7528 48
+mobile/lib/domain/math_puzzle_generator.dart
+  s_a6f0db01fa1eb7::t_4e3520e043897e 90-98,100-108
+  s_a6f0db01fa1eb7::t_de6156ec5a2cf8 68-89,99
+backend/tests/test_health.py
+  s_a6f0db01fa1eb7::t_76cdb87bb67b1b 7
+mobile/test/state/auth_controller_test.dart
+  s_a6f0db01fa1eb7::t_8db6226319a290 1-44,74-90
+  s_a6f0db01fa1eb7::t_7bccb7996af49c 45-73
+  s_a6f0db01fa1eb7::t_db8f06702f4938 91-93
+docs/adr/0003-thin-fastapi-backend-jwt.md
+  s_a6f0db01fa1eb7::t_fe337b76812b5d 15,23-25
+mobile/lib/ui/widgets/progress_charts.dart
+  s_a6f0db01fa1eb7::t_e6e50658195123 1-198
+backend/app/schemas.py
+  s_a6f0db01fa1eb7::t_64008a190b18d2 31
+mobile/lib/ui/widgets/mode_card.dart
+  s_a6f0db01fa1eb7::t_323c235d11cbfe 6,20-27,30-41,43-46,48-57,59-67,70-75
+mobile/lib/data/backend/backend_api_client.dart
+  s_a6f0db01fa1eb7::t_5811b6c6fc0000 34-55
+mobile/lib/ui/screens/gameplay_screen.dart
+  s_a6f0db01fa1eb7::t_9b45d205a0fc84 8,10,20
+  s_a6f0db01fa1eb7::t_b65cefb61aad61 1-2
+  s_a6f0db01fa1eb7::t_22af5418ed4130 71-79
+  s_a6f0db01fa1eb7::t_2470952b003743 150
+  s_a6f0db01fa1eb7::t_bf8469213ea1a4 239-242
+  s_a6f0db01fa1eb7::t_4ee6b90f91bfdb 345,350-384,387,389-421,423-454,456
+  s_a6f0db01fa1eb7::t_b259b5a21b0efe 87,89
+  s_a6f0db01fa1eb7::t_17032c701daf4f 94,96
+  s_a6f0db01fa1eb7::t_5f80a23470f8b2 23
+  s_a6f0db01fa1eb7::t_ed0809c489c9a5 179
+  s_a6f0db01fa1eb7::t_0fe370cf85105f 262
+  s_a6f0db01fa1eb7::t_52fe85b9337e32 235-238,243
+  s_a6f0db01fa1eb7::t_c83d52ff729ecb 260-261,263-264
+  s_a6f0db01fa1eb7::t_0e914c46b478bc 346
+  s_a6f0db01fa1eb7::t_2cc0aaaa1c8939 45,47-51,57-59
+  s_a6f0db01fa1eb7::t_0408656d737bbc 7
+  s_a6f0db01fa1eb7::t_af64f169d85d53 215-222,225-229
+  s_a6f0db01fa1eb7::t_5ec2658dddf194 16
+  s_a6f0db01fa1eb7::t_059ce47de1d740 38-39
+  s_a6f0db01fa1eb7::t_9691f54a69ec41 95,97-100
+mobile/lib/domain/math_puzzle.dart
+  s_a6f0db01fa1eb7::t_129596117af8a0 1-9,15,21
+mobile/lib/ui/widgets/player_avatar.dart
+  s_a6f0db01fa1eb7::t_028f79a129417e 54-59
+  s_a6f0db01fa1eb7::t_c1318f647044ec 4,7,21-24,27-34
+  s_a6f0db01fa1eb7::t_a25c3c2f9cc05d 95-101,103-107,109-113,115-116,118-119,121-122,126-128,142
+  s_a6f0db01fa1eb7::t_4c600fcc953084 1-2,5-6,8-20,25-26,35-53,60-94,102,108,114,117,120,123-125,129-141,143-146
+  s_a6f0db01fa1eb7::t_d1e25df55c6489 3
+README.md
+  s_a6f0db01fa1eb7::t_085f60224d4612 18
+  s_a6f0db01fa1eb7::t_2434ba6c608cf2 59-60,62
+  s_a6f0db01fa1eb7::t_efea36ad3d16fa 39-47,58
+  s_a6f0db01fa1eb7::t_fd5e99bfa721ca 38
+mobile/lib/ui/screens/mode_select_screen.dart
+  s_a6f0db01fa1eb7::t_fd236559d7460c 12-14,34
+mobile/lib/domain/owner_keys.dart
+  s_a6f0db01fa1eb7::t_6acd06d2034c73 1-17
+mobile/lib/ui/screens/rescue_screen.dart
+  s_a6f0db01fa1eb7::t_cec9cba8d29c5b 295
+  s_a6f0db01fa1eb7::t_09204673a9db02 126-127
+  s_a6f0db01fa1eb7::t_2bcbfd2941585a 139,142
+  s_a6f0db01fa1eb7::t_de9f7872d75325 200,205,212
+  s_a6f0db01fa1eb7::t_83767235bc2800 24,26
+  s_a6f0db01fa1eb7::t_fe5b4d56a4726d 163
+  s_a6f0db01fa1eb7::t_1bdc348ff2ed32 99
+  s_a6f0db01fa1eb7::t_3c7e051fbd9eaf 4
+  s_a6f0db01fa1eb7::t_b5cb54c1a262c5 7
+  s_a6f0db01fa1eb7::t_2508c324147a87 180
+  s_a6f0db01fa1eb7::t_23d04d86187974 23,31,33,43,53
+  s_a6f0db01fa1eb7::t_175d100ac452cf 308-311
+  s_a6f0db01fa1eb7::t_1706d232893562 173,176
+  s_a6f0db01fa1eb7::t_cd7b1759b47890 230-231
+  s_a6f0db01fa1eb7::t_435b08aaef5b07 14,17-22,25,27-30,39-42,47-52,64-85,87-98,100-103,113,124-125,168,171-172,174-175,177-179,181-185,187-188,190-199,201-204,206-211,219-229,232-268,272,274-284,286-294,296-307,312-320,332-346,348-357,367-368,374-375,388,414-426
+  s_a6f0db01fa1eb7::t_e9b76a5ee22d60 32,34-38,44-46,54-63
+  s_a6f0db01fa1eb7::t_8a6147db985df9 186,189
+  s_a6f0db01fa1eb7::t_3ba8b70d7fa512 213-217
+  s_a6f0db01fa1eb7::t_bd130e52bbb42c 86
+mobile/lib/ui/widgets/staggered_entrance.dart
+  s_a6f0db01fa1eb7::t_dfd5180fc99ad2 1-42
+  s_a6f0db01fa1eb7::t_ffbbafd4441f01 43
+mobile/test/ui/gameplay_test.dart
+  s_a6f0db01fa1eb7::t_6a2387d9028b13 12
+  s_a6f0db01fa1eb7::t_994c78179e0406 38
+  s_a6f0db01fa1eb7::t_b59d1e0ff19664 68-140,142-144,155-156,167
+  s_a6f0db01fa1eb7::t_2d75b0a9676743 50-53
+  s_a6f0db01fa1eb7::t_227b0ee6969bc4 141,157,166,168,177
+mobile/test/ui/home_stats_test.dart
+  s_a6f0db01fa1eb7::t_dbc2791b9f9890 29
+  s_a6f0db01fa1eb7::t_3770a0dc9be171 30-31
+docs/testing-strategy.md
+  s_a6f0db01fa1eb7::t_ed14692e1ab2c3 21-22
+  s_a6f0db01fa1eb7::t_78b4d98df49ed3 32-34
+mobile/test/widget_test.dart
+  s_a6f0db01fa1eb7::t_39d700888b0460 9
+  s_a6f0db01fa1eb7::t_86bad7840211d2 76
+  s_a6f0db01fa1eb7::t_edb75745f2adaa 19
+  s_a6f0db01fa1eb7::t_f55853c03408a9 51
+  s_a6f0db01fa1eb7::t_5916518c2248cc 71,73
+  s_a6f0db01fa1eb7::t_efc2bd11651bc2 15,17-18
+  s_a6f0db01fa1eb7::t_46e1a41fd8ca03 28
+  s_a6f0db01fa1eb7::t_8a30dd73ea8919 79,106
+  s_a6f0db01fa1eb7::t_f9025e07fae7d2 90
+  s_a6f0db01fa1eb7::t_ef37001854dd49 48
+mobile/test/ui/auth_leaderboard_test.dart
+  s_a6f0db01fa1eb7::t_88908c78cc8fde 91
+  s_a6f0db01fa1eb7::t_c10a3f8184b22f 63-67
+  s_a6f0db01fa1eb7::t_33908b6139f678 68-69,71
+  s_a6f0db01fa1eb7::t_2c23e445c6cfe8 76-83,93
+  s_a6f0db01fa1eb7::t_b1e9812649924c 84-88
+  s_a6f0db01fa1eb7::t_3210019cc7cb5f 89-90,92
+  s_a6f0db01fa1eb7::t_5163022124b5db 94-95
+  s_a6f0db01fa1eb7::t_31e84b7f150b01 23-25
+mobile/lib/ui/widgets/question_card.dart
+  s_a6f0db01fa1eb7::t_da836cd56f9919 1-32
+mobile/lib/ui/screens/home_screen.dart
+  s_a6f0db01fa1eb7::t_f93f81447cfb19 11,16,35-38,46-51,53-57,60-128,131-145,151-154,163-171
+  s_a6f0db01fa1eb7::t_2c33898abec37a 7,9,25
+  s_a6f0db01fa1eb7::t_13886d1ad2c61c 40-43,45
+  s_a6f0db01fa1eb7::t_a892523c0b0a30 172
+  s_a6f0db01fa1eb7::t_3ea75ccc5bcb8d 13-14
+  s_a6f0db01fa1eb7::t_17f2d35fad286d 26
+  s_a6f0db01fa1eb7::t_764b6cba1fdec4 31-34
+  s_a6f0db01fa1eb7::t_7a50b8cc8f4599 44
+  s_a6f0db01fa1eb7::t_7cfc50b9b7f11e 146-150,155-162
+  s_a6f0db01fa1eb7::t_171a990abc9561 39,52
+  s_a6f0db01fa1eb7::t_427c8908a985a4 173-175
+mobile/lib/ui/widgets/initials_avatar.dart
+  s_a6f0db01fa1eb7::t_525a92428a9376 1-6
+  s_a6f0db01fa1eb7::t_64a84f4339b1d8 7
+mobile/test/domain/performance_summary_test.dart
+  s_a6f0db01fa1eb7::t_d7cdf1b034783c 1-46
+mobile/lib/ui/screens/profile_screen.dart
+  s_a6f0db01fa1eb7::t_24552fef12cf7d 8,12,16,29,34-43,48,53-58,82-85,91-95,97-102,105-108,110-111,113-119,121-123,125,128,131-148,150-168,171,173,175-184,187-188
+  s_a6f0db01fa1eb7::t_4c1a8f10e4f659 78-81
+  s_a6f0db01fa1eb7::t_824b4a4bb5460c 65
+  s_a6f0db01fa1eb7::t_2c59f11378b056 109,112
+  s_a6f0db01fa1eb7::t_6c5ebee1a749f2 19-21,73-76
+  s_a6f0db01fa1eb7::t_7c341fbaa1efc5 86-87,89-90
+  s_a6f0db01fa1eb7::t_621ade257835cf 189
+  s_a6f0db01fa1eb7::t_c7dfc838a16d7f 11
+  s_a6f0db01fa1eb7::t_d890565f671c85 124,126-127,129-130
+  s_a6f0db01fa1eb7::t_d4ad994488ce42 59-60
+backend/Dockerfile
+  s_a6f0db01fa1eb7::t_0fa41c407816e5 1-12
+mobile/lib/ui/widgets/danger_button.dart
+  s_a6f0db01fa1eb7::t_929aa4ca817989 1-77
+mobile/test/ui/progress_charts_test.dart
+  s_a6f0db01fa1eb7::t_50b7df335df158 1-157
+mobile/lib/data/backend/auth_repository.dart
+  s_a6f0db01fa1eb7::t_4fa136974d613f 19-22,40-45
+mobile/lib/data/fish/rescue_cache_dao.dart
+  s_a6f0db01fa1eb7::t_a13d409a729e83 47,52
+mobile/lib/domain/fish_counts.dart
+  s_a6f0db01fa1eb7::t_664d707cddfa44 7
+mobile/lib/domain/game_mode.dart
+  s_a6f0db01fa1eb7::t_c0e2fa9eb2688f 51,66,79
+mobile/test/data/fish/fish_api_client_test.dart
+  s_a6f0db01fa1eb7::t_e30df648775154 30-36,48-54,64-70
+mobile/test/data/fish/fish_api_parser_test.dart
+  s_a6f0db01fa1eb7::t_e23759b82cfc8d 24-30,34-40,44-50,54-60,63-70,75-81,85-91,95-101,107-113
+mobile/test/data/fish/fish_api_smoke_test.dart
+  s_a6f0db01fa1eb7::t_71248c55f7a616 14-34
+mobile/test/data/fish/rescue_puzzle_repository_test.dart
+  s_a6f0db01fa1eb7::t_9d9008716c00a7 15-16
+mobile/test/domain/answer_options_test.dart
+  s_a6f0db01fa1eb7::t_b35b25657ffdb2 7-19
+mobile/test/domain/game_engine_test.dart
+  s_a6f0db01fa1eb7::t_ca12285e5354b9 40-53,136-148,150-175
+mobile/test/domain/rescue_question_generator_test.dart
+  s_a6f0db01fa1eb7::t_de65e33d20a01c 9-22,32-53,56-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "68e18ae94bfbdd43bd8480d24b637dbf353001ba",
+  "prompts": {},
+  "sessions": {
+    "s_a6f0db01fa1eb7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7ede8c02-94be-4c46-9a48-0620da506453",
+        "model": "grok-4.7"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
