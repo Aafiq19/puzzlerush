@@ -31,6 +31,28 @@ class BackendApiClient {
     return _auth('/auth/login', username, password, created: false);
   }
 
+  Future<AuthSession> me({required String token}) async {
+    final response = await _send(
+      () => _http.get(_uri('/me'), headers: {'Authorization': 'Bearer $token'}),
+    );
+    _throwIfFailed(response);
+    final decoded = jsonDecode(response.body);
+    if (decoded is! Map<String, dynamic>) {
+      throw const BackendApiError(
+        BackendApiErrorCode.invalidJson,
+        'Profile response is not a JSON object',
+      );
+    }
+    final name = decoded['username'] as String?;
+    if (name == null || name.isEmpty) {
+      throw const BackendApiError(
+        BackendApiErrorCode.invalidJson,
+        'Profile response missing username',
+      );
+    }
+    return AuthSession(token: token, username: name);
+  }
+
   Future<void> submitResult(GameResult result, {required String token}) async {
     final response = await _send(
       () => _http.post(

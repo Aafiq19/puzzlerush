@@ -71,7 +71,7 @@ Wireframe pages labelled 1–3 are **missing** from `wireframe.pdf.pdf`.
 
 ## Explicitly not in MVP
 
-OCR, object detection, computer vision, a custom counting model. More than one rescue per run, a rescue timer, rescue bonus points. Achievements, settings (sound/haptics/motion), Sprint mode, speed bonus, weekly leaderboards, tab bar, server-side profile editing, refresh tokens, Alembic, production hosting, strong anti-cheat.
+OCR, object detection, computer vision, a custom counting model. More than one rescue per run, rescue bonus points. Achievements, settings (sound/haptics/motion), Sprint mode, speed bonus, weekly leaderboards, tab bar, server-side profile editing, refresh tokens, cookie sessions, Alembic, production hosting, strong anti-cheat, OpenTDB.
 
 ## Open questions / assumptions
 

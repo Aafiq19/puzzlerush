@@ -78,6 +78,6 @@ Verify: follow the README from a clean clone. Evidence file: `docs/evidence.md`.
 
 ## Post-MVP
 
-More rescue templates, rescue timer, more than one rescue per run, rescue bonus points. Achievements, settings, Sprint/speed bonus, weekly boards, tab bar. Refresh tokens, Alembic, hosted backend.
+More rescue templates, more than one rescue per run, rescue bonus points. Achievements, settings, Sprint/speed bonus, weekly boards, tab bar. Refresh tokens, cookie sessions, Alembic, hosted backend. OpenTDB is deferred.
 
 Full acceptance criteria: see `docs/requirements.md` and `docs/architecture.md`.

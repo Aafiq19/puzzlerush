@@ -9,7 +9,9 @@ import '../widgets/mode_card.dart';
 import '../widgets/primary_button.dart';
 
 class ModeSelectScreen extends StatefulWidget {
-  const ModeSelectScreen({super.key});
+  const ModeSelectScreen({super.key, this.embedded = false});
+
+  final bool embedded;
 
   @override
   State<ModeSelectScreen> createState() => _ModeSelectScreenState();
@@ -29,7 +31,7 @@ class _ModeSelectScreenState extends State<ModeSelectScreen> {
             children: [
               AppHeader(
                 title: 'Choose challenge',
-                onBack: () => Navigator.pop(context),
+                onBack: widget.embedded ? null : () => Navigator.pop(context),
               ),
               const Text(
                 'How would you like to play?',

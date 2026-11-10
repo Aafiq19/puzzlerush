@@ -27,7 +27,13 @@ void main() {
     );
     await expectLater(
       statusClient.fetchPuzzle(),
-      throwsA(isA<FishApiError>().having((e) => e.code, 'code', FishApiErrorCode.httpStatus)),
+      throwsA(
+        isA<FishApiError>().having(
+          (e) => e.code,
+          'code',
+          FishApiErrorCode.httpStatus,
+        ),
+      ),
     );
 
     final timeoutClient = FishApiClient(
@@ -39,7 +45,13 @@ void main() {
     );
     await expectLater(
       timeoutClient.fetchPuzzle(),
-      throwsA(isA<FishApiError>().having((e) => e.code, 'code', FishApiErrorCode.timeout)),
+      throwsA(
+        isA<FishApiError>().having(
+          (e) => e.code,
+          'code',
+          FishApiErrorCode.timeout,
+        ),
+      ),
     );
 
     final networkClient = FishApiClient(
@@ -49,7 +61,13 @@ void main() {
     );
     await expectLater(
       networkClient.fetchPuzzle(),
-      throwsA(isA<FishApiError>().having((e) => e.code, 'code', FishApiErrorCode.network)),
+      throwsA(
+        isA<FishApiError>().having(
+          (e) => e.code,
+          'code',
+          FishApiErrorCode.network,
+        ),
+      ),
     );
   });
 }

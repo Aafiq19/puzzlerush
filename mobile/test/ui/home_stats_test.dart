@@ -26,9 +26,9 @@ void main() {
     await tester.pumpWidget(PuzzleRushApp(profileController: profile));
     await tester.pump();
 
-    expect(find.text('Aafiq'), findsOneWidget);
-    expect(find.text('825'), findsOneWidget);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Aafiq'), findsWidgets);
+    expect(find.text('Playing as a guest'), findsOneWidget);
+    expect(find.text('Best score'), findsNothing);
 
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();

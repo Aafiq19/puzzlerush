@@ -14,7 +14,10 @@ import 'package:puzzlerush/domain/game_mode.dart';
 import 'package:puzzlerush/domain/game_state.dart';
 import 'package:puzzlerush/domain/math_puzzle_generator.dart';
 import 'package:puzzlerush/state/game_controller.dart';
+import 'package:puzzlerush/state/rescue_controller.dart';
+import 'package:puzzlerush/ui/screens/rescue_screen.dart';
 import 'package:puzzlerush/ui/widgets/answer_card.dart';
+import 'package:provider/provider.dart';
 
 class _IdleTimer implements Timer {
   @override
@@ -47,7 +50,9 @@ class _FakeSource implements RescuePuzzleSource {
 
 FishPuzzle fixturePuzzle() {
   final json =
-      jsonDecode(File('test/fixtures/fish/valid_puzzle.json').readAsStringSync())
+      jsonDecode(
+            File('test/fixtures/fish/valid_puzzle.json').readAsStringSync(),
+          )
           as Map<String, dynamic>;
   return FishPuzzle(
     imageBytes: Uint8List.fromList(base64.decode(json['question'] as String)),
@@ -63,8 +68,11 @@ GameController _controller() {
   );
 }
 
-Future<void> _openSurvival(WidgetTester tester, GameController controller) async {
-  final navContext = tester.element(find.text('Play'));
+Future<void> _openSurvival(
+  WidgetTester tester,
+  GameController controller,
+) async {
+  final navContext = tester.element(find.text('Welcome,'));
   Navigator.pushNamed(
     navContext,
     AppRoutes.gameplay,
@@ -75,8 +83,9 @@ Future<void> _openSurvival(WidgetTester tester, GameController controller) async
 
 void _missThree(GameController controller) {
   for (var i = 0; i < 3; i++) {
-    final wrong = controller.state.puzzle!.options
-        .firstWhere((n) => n != controller.state.puzzle!.answer);
+    final wrong = controller.state.puzzle!.options.firstWhere(
+      (n) => n != controller.state.puzzle!.answer,
+    );
     controller.selectAnswer(wrong);
     controller.continueAfterFeedback();
   }
@@ -86,7 +95,12 @@ void main() {
   testWidgets('declining last-life rescue goes to game over', (tester) async {
     final controller = _controller();
     addTearDown(controller.dispose);
-    await tester.pumpWidget(PuzzleRushApp(gameController: controller));
+    await tester.pumpWidget(
+      PuzzleRushApp(
+        gameController: controller,
+        rescueTickerFactory: (period, onTick) => _IdleTimer(),
+      ),
+    );
     await _openSurvival(tester, controller);
     _missThree(controller);
     await tester.pumpAndSettle();
@@ -104,6 +118,7 @@ void main() {
       PuzzleRushApp(
         gameController: controller,
         rescueSource: _FakeSource(null),
+        rescueTickerFactory: (period, onTick) => _IdleTimer(),
       ),
     );
     await _openSurvival(tester, controller);
@@ -125,13 +140,20 @@ void main() {
       PuzzleRushApp(
         gameController: controller,
         rescueSource: _FakeSource(fixturePuzzle()),
+        rescueTickerFactory: (period, onTick) => _IdleTimer(),
       ),
     );
     await _openSurvival(tester, controller);
     _missThree(controller);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Take rescue'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump();
+    final rescue = tester
+        .element(find.byType(RescueScreen))
+        .read<RescueController>();
+    rescue.markImageReady();
+    await tester.pump();
 
     expect(find.text('Choose the correct answer'), findsOneWidget);
     expect(find.textContaining('shared equally'), findsOneWidget);

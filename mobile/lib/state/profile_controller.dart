@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart';
 import '../data/stats_repository.dart';
 import '../domain/game_result.dart';
 import '../domain/game_state.dart';
+import '../domain/owner_keys.dart';
+import '../domain/performance_summary.dart';
 
 class ProfileController extends ChangeNotifier {
   ProfileController(this._repository);
@@ -18,24 +20,55 @@ class ProfileController extends ChangeNotifier {
 
   final StatsRepository _repository;
   LocalStats _stats = const LocalStats();
+  PerformanceSummary _summary = const PerformanceSummary(
+    gamesPlayed: 0,
+    highestScore: 0,
+    averageScore: 0,
+    accuracy: 0,
+    totalCorrect: 0,
+    bestCombo: 0,
+  );
+  List<GameResult> _recent = const [];
+  List<GameResult> _history = const [];
   var _loaded = false;
+  var _ownerKey = OwnerKeys.guest;
 
   LocalStats get stats => _stats;
+  PerformanceSummary get summary => _summary;
+  List<GameResult> get recentResults => _recent;
+  List<GameResult> get scoreHistory => _history;
   bool get isLoaded => _loaded;
+  String get ownerKey => _ownerKey;
+
+  Future<void> setActiveOwner(String ownerKey) async {
+    if (_ownerKey == ownerKey && _loaded) {
+      return;
+    }
+    _ownerKey = ownerKey;
+    await load();
+  }
 
   Future<void> load() async {
+    final all = await _repository.allResults(ownerKey: _ownerKey);
     _stats = LocalStats(
       displayName: await _repository.displayName(),
-      bestScore: await _repository.bestScore(),
-      gamesPlayed: await _repository.gamesPlayed(),
-      bestCombo: await _repository.bestCombo(),
+      bestScore: await _repository.bestScore(ownerKey: _ownerKey),
+      gamesPlayed: await _repository.gamesPlayed(ownerKey: _ownerKey),
+      bestCombo: await _repository.bestCombo(ownerKey: _ownerKey),
+      hapticsEnabled: await _repository.hapticsEnabled(),
+      reduceMotion: await _repository.reduceMotion(),
+      musicEnabled: await _repository.musicEnabled(),
+      sfxEnabled: await _repository.sfxEnabled(),
     );
+    _summary = PerformanceSummary.fromResults(all);
+    _recent = await _repository.recentResults(ownerKey: _ownerKey);
+    _history = all.length > 30 ? all.sublist(all.length - 30) : all;
     _loaded = true;
     notifyListeners();
   }
 
-  Future<GameResult> recordRun(GameState state) async {
-    final result = GameResult.fromState(state);
+  Future<GameResult> recordRun(GameState state, {String? ownerKey}) async {
+    final result = GameResult.fromState(state, ownerKey: ownerKey ?? _ownerKey);
     await _repository.insertResult(result);
     await load();
     return result;
@@ -43,6 +76,26 @@ class ProfileController extends ChangeNotifier {
 
   Future<void> setDisplayName(String name) async {
     await _repository.setDisplayName(name);
+    await load();
+  }
+
+  Future<void> setHapticsEnabled(bool value) async {
+    await _repository.setHapticsEnabled(value);
+    await load();
+  }
+
+  Future<void> setReduceMotion(bool value) async {
+    await _repository.setReduceMotion(value);
+    await load();
+  }
+
+  Future<void> setMusicEnabled(bool value) async {
+    await _repository.setMusicEnabled(value);
+    await load();
+  }
+
+  Future<void> setSfxEnabled(bool value) async {
+    await _repository.setSfxEnabled(value);
     await load();
   }
 }

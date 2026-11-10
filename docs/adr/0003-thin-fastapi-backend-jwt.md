@@ -12,7 +12,7 @@ A small FastAPI + PostgreSQL service: register/login (bcrypt + short-lived JWT),
 
 - Local-only MVP — weaker demonstration of identity and interoperability.
 - Full profile/achievements/refresh tokens — too much for the first delivery.
-- Session cookies — less convenient for a mobile client.
+- Session cookies — browsers send a `Cookie` header automatically after `Set-Cookie`. A Flutter `http.Client` has no cookie jar unless we add one. Bearer JWT in `flutter_secure_storage` is the mobile session.
 
 ## Reasons
 
@@ -20,4 +20,6 @@ Clear service boundary, environment-based secrets, enough identity for the modul
 
 ## Consequences
 
-No refresh tokens or password reset. Tokens in `flutter_secure_storage`. Alembic is post-MVP (schema changes may require a DB reset). Client scores are only plausibility-checked.
+No HTTP cookies, cookie jars, refresh tokens, or password reset. Access tokens (HS256, default 120 minutes) are stored with `flutter_secure_storage` and sent as `Authorization: Bearer`. `GET /me` revalidates a restored session when the API is reachable; a network failure does **not** delete a stored token. Production refuses placeholder JWT secrets. Alembic is post-MVP (schema changes may require a DB reset). Client scores are only plausibility-checked.
+
+Do not claim the app implements cookies. Cookies remain lecture theory: a browser session cookie vs this app’s explicit Bearer header.

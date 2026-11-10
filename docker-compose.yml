@@ -15,5 +15,21 @@ services:
       timeout: 5s
       retries: 5
 
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      PUZZLERUSH_ENV: development
+      DATABASE_URL: postgresql+psycopg://puzzlerush:puzzlerush@db:5432/puzzlerush
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-env}
+      JWT_EXPIRE_MINUTES: "120"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend/app:/app/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
 volumes:
   puzzlerush_pgdata:

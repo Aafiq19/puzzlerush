@@ -22,14 +22,15 @@ class PendingSyncRepository {
       'rescue_used': result.rescueUsed ? 1 : 0,
       'status': pendingStatus,
       'attempts': 0,
+      'owner_key': result.ownerKey,
     }, conflictAlgorithm: ConflictAlgorithm.ignore);
   }
 
-  Future<List<GameResult>> pending() async {
+  Future<List<GameResult>> pending({String? ownerKey}) async {
     final rows = await _db.query(
       'pending_sync',
-      where: 'status = ?',
-      whereArgs: [pendingStatus],
+      where: ownerKey == null ? 'status = ?' : 'status = ? AND owner_key = ?',
+      whereArgs: ownerKey == null ? [pendingStatus] : [pendingStatus, ownerKey],
       orderBy: 'attempts ASC',
     );
     return rows.map(_fromRow).toList();
@@ -69,6 +70,7 @@ class PendingSyncRepository {
       bestCombo: row['best_combo'] as int,
       endedAt: DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
       rescueUsed: (row['rescue_used'] as int) == 1,
+      ownerKey: row['owner_key'] as String? ?? 'guest',
     );
   }
 }

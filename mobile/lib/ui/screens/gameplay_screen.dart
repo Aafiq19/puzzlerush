@@ -1,19 +1,26 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/routing/app_routes.dart';
+import '../../core/rush_audio.dart';
+import '../../core/rush_haptics.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../domain/game_state.dart';
 import '../../domain/rescue_outcome.dart';
-import '../../data/backend/sync_service.dart';
 import '../../state/game_controller.dart';
 import '../../state/profile_controller.dart';
+import '../../state/run_completion.dart';
 import '../widgets/answer_card.dart';
 import '../widgets/app_header.dart';
 import '../widgets/primary_button.dart';
+import '../widgets/question_card.dart';
 import '../widgets/secondary_button.dart';
 import '../widgets/status_chips.dart';
+import '../widgets/victory_celebration.dart';
 
 class GameplayScreen extends StatefulWidget {
   const GameplayScreen({super.key});
@@ -28,17 +35,28 @@ class _GameplayScreenState extends State<GameplayScreen> {
   var _openedGameOver = false;
   var _pauseDialogOpen = false;
   var _rescueOfferOpen = false;
+  var _soundedAttempt = 0;
+  late final RushAudio _audio;
 
   @override
   void initState() {
     super.initState();
     _controller = context.read<GameController>();
+    _audio = context.read<RushAudio>();
     _controller.addListener(_onController);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _audio.beginRun();
+      }
+    });
     _lifecycle = AppLifecycleListener(
       onStateChange: (state) {
         if (state == AppLifecycleState.hidden ||
             state == AppLifecycleState.paused) {
           _controller.pauseFromLifecycle();
+          _audio.pauseForBackground();
+        } else if (state == AppLifecycleState.resumed) {
+          _audio.resumeFromForeground();
         }
       },
     );
@@ -50,6 +68,15 @@ class _GameplayScreenState extends State<GameplayScreen> {
     }
     final controller = context.read<GameController>();
     final phase = controller.state.phase;
+    if (phase == GamePhase.showingFeedback &&
+        controller.state.attemptedCount != _soundedAttempt) {
+      _soundedAttempt = controller.state.attemptedCount;
+      if (controller.state.lastAnswerCorrect == true) {
+        _audio.playCorrect();
+      } else if (controller.state.lastAnswerCorrect == false) {
+        _audio.playIncorrect();
+      }
+    }
     if (phase == GamePhase.gameOver && !_openedGameOver) {
       _openedGameOver = true;
       final snapshot = controller.state;
@@ -57,15 +84,20 @@ class _GameplayScreenState extends State<GameplayScreen> {
         if (!mounted) {
           return;
         }
-        final result = await context.read<ProfileController>().recordRun(
+        await context.read<RunCompletionHandler>()(
           snapshot,
+          ownerKey: controller.ownerKey,
         );
         if (!mounted) {
           return;
         }
-        await context.read<SyncService?>()?.onGameOver(result);
-        if (!mounted) {
-          return;
+        _audio.endRun();
+        if (shouldCelebrateVictory(snapshot)) {
+          _audio.playVictory();
+          await showVictoryCelebration(context);
+          if (!mounted) {
+            return;
+          }
         }
         Navigator.pushReplacementNamed(
           context,
@@ -115,6 +147,7 @@ class _GameplayScreenState extends State<GameplayScreen> {
   void dispose() {
     _controller.removeListener(_onController);
     _lifecycle?.dispose();
+    _audio.endRun();
     super.dispose();
   }
 
@@ -143,7 +176,7 @@ class _GameplayScreenState extends State<GameplayScreen> {
                       ? null
                       : controller.pause,
                   icon: const Icon(Icons.pause_rounded),
-                  color: AppColors.onCanvas,
+                  color: AppColors.ink,
                 ),
               ),
               Row(
@@ -179,32 +212,35 @@ class _GameplayScreenState extends State<GameplayScreen> {
                   ComboHud(streak: state.comboStreak),
                 ],
               ),
+              if (state.mode.roundLimit != null) ...[
+                const SizedBox(height: AppSpacing.xs),
+                LinearProgressIndicator(
+                  value: (state.round / state.mode.roundLimit!).clamp(0, 1),
+                  minHeight: 8,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+              ],
               const SizedBox(height: AppSpacing.sm),
               Expanded(
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(AppSpacing.sm),
-                  decoration: BoxDecoration(
-                    color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(AppSpacing.radius),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: Center(
-                    child: Text(
-                      puzzle?.prompt ?? '',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w700,
-                        height: 1.3,
-                      ),
-                    ),
+                child: AnimatedSwitcher(
+                  duration: AppMotion.of(context, AppMotion.question),
+                  child: QuestionCard(
+                    key: ValueKey(state.round),
+                    puzzle: puzzle,
                   ),
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
               if (feedback || offeringRescue) ...[
-                _FeedbackPanel(state: state),
+                AnimatedSwitcher(
+                  duration: MediaQuery.disableAnimationsOf(context)
+                      ? Duration.zero
+                      : const Duration(milliseconds: 200),
+                  child: _FeedbackPanel(
+                    key: ValueKey(state.lastSelected),
+                    state: state,
+                  ),
+                ),
                 const SizedBox(height: AppSpacing.sm),
                 if (feedback)
                   PrimaryButton(
@@ -221,7 +257,11 @@ class _GameplayScreenState extends State<GameplayScreen> {
                   options: puzzle?.options ?? const [],
                   gameState: state,
                   enabled: awaiting,
-                  onSelect: controller.selectAnswer,
+                  onSelect: (value) {
+                    RushHaptics.light(context.read<ProfileController>());
+                    context.read<RushAudio>().playTap();
+                    controller.selectAnswer(value);
+                  },
                 ),
               ],
               const SizedBox(height: AppSpacing.sm),
@@ -302,49 +342,118 @@ class _AnswerGrid extends StatelessWidget {
   }
 }
 
-class _FeedbackPanel extends StatelessWidget {
-  const _FeedbackPanel({required this.state});
+class _FeedbackPanel extends StatefulWidget {
+  const _FeedbackPanel({super.key, required this.state});
 
   final GameState state;
 
   @override
+  State<_FeedbackPanel> createState() => _FeedbackPanelState();
+}
+
+class _FeedbackPanelState extends State<_FeedbackPanel>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _shake;
+  var _startedShake = false;
+
+  bool get _correct => widget.state.lastAnswerCorrect == true;
+
+  @override
+  void initState() {
+    super.initState();
+    _shake = AnimationController(vsync: this, duration: AppMotion.shake);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_startedShake || _correct) {
+      return;
+    }
+    _startedShake = true;
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      _shake.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _shake.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final correct = state.lastAnswerCorrect == true;
+    final state = widget.state;
     final points = state.lastPointsAwarded ?? 0;
-    return Semantics(
-      liveRegion: true,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(AppSpacing.sm),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(AppSpacing.radius),
-          border: Border.all(
-            color: correct ? AppColors.rush : AppColors.lifeLost,
+    final accent = _correct ? AppColors.success : AppColors.error;
+    final title = _correct ? 'Correct answer!' : 'Not quite!';
+    final detail = _correct
+        ? '+$points points'
+        : 'Give it another try next time!';
+    final semantic = [
+      title,
+      if (state.lastSelected != null) 'You chose ${state.lastSelected}.',
+      if (!_correct && state.puzzle != null)
+        'Correct answer ${state.puzzle!.answer}.',
+      detail,
+    ].join(' ');
+
+    return AnimatedBuilder(
+      animation: _shake,
+      builder: (context, child) {
+        final offset = _correct
+            ? 0.0
+            : (sin(_shake.value * pi * 4) * (1 - _shake.value) * 8);
+        return Transform.translate(offset: Offset(offset, 0), child: child);
+      },
+      child: Semantics(
+        liveRegion: true,
+        label: semantic,
+        child: ExcludeSemantics(
+          child: AnimatedContainer(
+            duration: AppMotion.of(context, AppMotion.press),
+            width: double.infinity,
+            padding: const EdgeInsets.all(AppSpacing.sm),
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(AppSpacing.radius),
+              border: Border.all(color: accent, width: 1.5),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      _correct
+                          ? Icons.check_circle_rounded
+                          : Icons.cancel_rounded,
+                      color: accent,
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 18,
+                          color: accent,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.xxs),
+                if (state.lastSelected != null)
+                  Text('You chose ${state.lastSelected}.'),
+                if (!_correct && state.puzzle != null)
+                  Text('Correct answer ${state.puzzle!.answer}.'),
+                const SizedBox(height: AppSpacing.xxs),
+                Text(detail, style: const TextStyle(color: AppColors.muted)),
+              ],
+            ),
           ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              correct ? 'Correct answer!' : 'Incorrect answer',
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 18,
-                color: correct ? AppColors.rush : AppColors.lifeLost,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xxs),
-            if (state.lastSelected != null)
-              Text('You chose ${state.lastSelected}.'),
-            if (!correct && state.puzzle != null)
-              Text('Correct answer ${state.puzzle!.answer}.'),
-            const SizedBox(height: AppSpacing.xxs),
-            Text(
-              correct ? '+$points points' : 'Score unchanged. Combo reset.',
-              style: const TextStyle(color: AppColors.muted),
-            ),
-          ],
         ),
       ),
     );

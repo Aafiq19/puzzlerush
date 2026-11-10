@@ -3,6 +3,7 @@ import 'package:puzzlerush/data/db.dart';
 import 'package:puzzlerush/data/sqlite_stats_repository.dart';
 import 'package:puzzlerush/domain/game_mode.dart';
 import 'package:puzzlerush/domain/game_result.dart';
+import 'package:puzzlerush/domain/owner_keys.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
@@ -17,8 +18,8 @@ void main() {
     final repo = SqliteStatsRepository(db);
 
     expect(await repo.displayName(), 'Guest');
-    expect(await repo.bestScore(), 0);
-    expect(await repo.gamesPlayed(), 0);
+    expect(await repo.bestScore(ownerKey: OwnerKeys.guest), 0);
+    expect(await repo.gamesPlayed(ownerKey: OwnerKeys.guest), 0);
 
     await repo.setDisplayName('Aafiq');
     expect(await repo.displayName(), 'Aafiq');
@@ -46,8 +47,59 @@ void main() {
       ),
     );
 
-    expect(await repo.bestScore(), 400);
-    expect(await repo.gamesPlayed(), 2);
-    expect(await repo.bestCombo(), 3);
+    expect(await repo.bestScore(ownerKey: OwnerKeys.guest), 400);
+    expect(await repo.gamesPlayed(ownerKey: OwnerKeys.guest), 2);
+    expect(await repo.bestCombo(ownerKey: OwnerKeys.guest), 3);
+    expect(await repo.gamesPlayed(ownerKey: OwnerKeys.account('alice')), 0);
+
+    expect(await repo.hapticsEnabled(), isTrue);
+    await repo.setHapticsEnabled(false);
+    expect(await repo.hapticsEnabled(), isFalse);
+    expect(await repo.reduceMotion(), isFalse);
+    await repo.setReduceMotion(true);
+    expect(await repo.reduceMotion(), isTrue);
+    expect(await repo.musicEnabled(), isTrue);
+    expect(await repo.sfxEnabled(), isTrue);
+    await repo.setMusicEnabled(false);
+    await repo.setSfxEnabled(false);
+    expect(await repo.musicEnabled(), isFalse);
+    expect(await repo.sfxEnabled(), isFalse);
+  });
+
+  test('aggregates are isolated by owner_key', () async {
+    final db = await openAppDatabase(path: inMemoryDatabasePath);
+    addTearDown(db.close);
+    final repo = SqliteStatsRepository(db);
+    await repo.insertResult(
+      GameResult(
+        id: 'guest',
+        mode: GameModeId.practice,
+        score: 50,
+        correct: 1,
+        attempted: 1,
+        bestCombo: 1,
+        endedAt: DateTime.utc(2026, 1, 1),
+      ),
+    );
+    await repo.insertResult(
+      GameResult(
+        id: 'alice',
+        mode: GameModeId.survival,
+        score: 400,
+        correct: 3,
+        attempted: 3,
+        bestCombo: 3,
+        endedAt: DateTime.utc(2026, 1, 2),
+        ownerKey: OwnerKeys.account('alice'),
+      ),
+    );
+
+    expect(await repo.bestScore(ownerKey: OwnerKeys.guest), 50);
+    expect(await repo.bestScore(ownerKey: OwnerKeys.account('alice')), 400);
+    expect(await repo.bestScore(ownerKey: OwnerKeys.account('bob')), 0);
+    expect(
+      (await repo.allResults(ownerKey: OwnerKeys.account('alice'))).single.id,
+      'alice',
+    );
   });
 }

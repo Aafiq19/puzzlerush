@@ -6,6 +6,7 @@ import '../domain/game_engine.dart';
 import '../domain/game_mode.dart';
 import '../domain/game_state.dart';
 import '../domain/math_puzzle_generator.dart';
+import '../domain/owner_keys.dart';
 import '../domain/rescue_outcome.dart';
 
 typedef TickerFactory = Timer Function(Duration period, void Function() onTick);
@@ -27,11 +28,15 @@ class GameController extends ChangeNotifier {
 
   GameState get state => _engine.state;
 
+  /// Captured at [start] so a later login/logout cannot reassign the run.
+  String ownerKey = OwnerKeys.guest;
+
   static Timer _defaultTicker(Duration period, void Function() onTick) {
     return Timer.periodic(period, (_) => onTick());
   }
 
-  void start(GameModeConfig mode) {
+  void start(GameModeConfig mode, {String? ownerKey}) {
+    this.ownerKey = ownerKey ?? OwnerKeys.guest;
     _stopTicker();
     _engine.start(mode: mode, puzzle: _generator.next(round: 1));
     _syncTicker();
@@ -39,7 +44,7 @@ class GameController extends ChangeNotifier {
   }
 
   void restart() {
-    start(state.mode);
+    start(state.mode, ownerKey: ownerKey);
   }
 
   void selectAnswer(int value) {
@@ -81,6 +86,7 @@ class GameController extends ChangeNotifier {
 
   void pause() {
     _engine.pause();
+    _stopTicker();
     notifyListeners();
   }
 
@@ -93,6 +99,7 @@ class GameController extends ChangeNotifier {
 
   void resume() {
     _engine.resume();
+    _syncTicker();
     notifyListeners();
   }
 
@@ -102,9 +109,13 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool get tickerIsActive => _timer != null;
+
   void _syncTicker() {
-    if (state.phase == GamePhase.gameOver ||
-        state.remainingSeconds == null) {
+    final shouldRun =
+        state.phase == GamePhase.awaitingAnswer &&
+        state.remainingSeconds != null;
+    if (!shouldRun) {
       _stopTicker();
       return;
     }

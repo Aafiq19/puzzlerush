@@ -3,12 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 
 class AppHeader extends StatelessWidget {
-  const AppHeader({
-    super.key,
-    required this.title,
-    this.onBack,
-    this.trailing,
-  });
+  const AppHeader({super.key, required this.title, this.onBack, this.trailing});
 
   final String title;
   final VoidCallback? onBack;
@@ -25,7 +20,7 @@ class AppHeader extends StatelessWidget {
               tooltip: 'Back',
               onPressed: onBack,
               icon: const Icon(Icons.arrow_back_rounded),
-              color: AppColors.onCanvas,
+              color: AppColors.ink,
             )
           else
             const SizedBox(width: 48),
@@ -33,10 +28,7 @@ class AppHeader extends StatelessWidget {
             child: Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
           ),
           SizedBox(

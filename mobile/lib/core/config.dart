@@ -4,3 +4,5 @@ const backendBaseUrl = String.fromEnvironment(
   'BACKEND_URL',
   defaultValue: 'http://127.0.0.1:8000',
 );
+
+const appVersion = '1.0.0+1';

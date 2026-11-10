@@ -5,9 +5,22 @@ abstract class StatsRepository {
   Future<String> displayName();
   Future<void> setDisplayName(String name);
   Future<void> insertResult(GameResult result);
-  Future<int> bestScore();
-  Future<int> gamesPlayed();
-  Future<int> bestCombo();
+  Future<int> bestScore({required String ownerKey});
+  Future<int> gamesPlayed({required String ownerKey});
+  Future<int> bestCombo({required String ownerKey});
+  Future<List<GameResult>> recentResults({
+    required String ownerKey,
+    int limit = 10,
+  });
+  Future<List<GameResult>> allResults({required String ownerKey});
+  Future<bool> hapticsEnabled();
+  Future<void> setHapticsEnabled(bool value);
+  Future<bool> reduceMotion();
+  Future<void> setReduceMotion(bool value);
+  Future<bool> musicEnabled();
+  Future<void> setMusicEnabled(bool value);
+  Future<bool> sfxEnabled();
+  Future<void> setSfxEnabled(bool value);
 }
 
 class MemoryStatsRepository implements StatsRepository {
@@ -19,6 +32,10 @@ class MemoryStatsRepository implements StatsRepository {
 
   String _displayName;
   final List<GameResult> _results;
+  var _haptics = true;
+  var _reduceMotion = false;
+  var _music = true;
+  var _sfx = true;
 
   @override
   Future<String> displayName() async => _displayName;
@@ -34,23 +51,75 @@ class MemoryStatsRepository implements StatsRepository {
     _results.add(result);
   }
 
+  Iterable<GameResult> _owned(String ownerKey) =>
+      _results.where((result) => result.ownerKey == ownerKey);
+
   @override
-  Future<int> bestScore() async {
-    if (_results.isEmpty) {
+  Future<int> bestScore({required String ownerKey}) async {
+    final scores = _owned(ownerKey).map((r) => r.score);
+    if (scores.isEmpty) {
       return 0;
     }
-    return _results.map((r) => r.score).reduce((a, b) => a > b ? a : b);
+    return scores.reduce((a, b) => a > b ? a : b);
   }
 
   @override
-  Future<int> gamesPlayed() async => _results.length;
+  Future<int> gamesPlayed({required String ownerKey}) async =>
+      _owned(ownerKey).length;
 
   @override
-  Future<int> bestCombo() async {
-    if (_results.isEmpty) {
+  Future<int> bestCombo({required String ownerKey}) async {
+    final combos = _owned(ownerKey).map((r) => r.bestCombo);
+    if (combos.isEmpty) {
       return 0;
     }
-    return _results.map((r) => r.bestCombo).reduce((a, b) => a > b ? a : b);
+    return combos.reduce((a, b) => a > b ? a : b);
+  }
+
+  @override
+  Future<List<GameResult>> allResults({required String ownerKey}) async =>
+      List.unmodifiable(_owned(ownerKey));
+
+  @override
+  Future<List<GameResult>> recentResults({
+    required String ownerKey,
+    int limit = 10,
+  }) async {
+    final copy = [..._owned(ownerKey)]
+      ..sort((a, b) => b.endedAt.compareTo(a.endedAt));
+    return copy.take(limit).toList();
+  }
+
+  @override
+  Future<bool> hapticsEnabled() async => _haptics;
+
+  @override
+  Future<void> setHapticsEnabled(bool value) async {
+    _haptics = value;
+  }
+
+  @override
+  Future<bool> reduceMotion() async => _reduceMotion;
+
+  @override
+  Future<void> setReduceMotion(bool value) async {
+    _reduceMotion = value;
+  }
+
+  @override
+  Future<bool> musicEnabled() async => _music;
+
+  @override
+  Future<void> setMusicEnabled(bool value) async {
+    _music = value;
+  }
+
+  @override
+  Future<bool> sfxEnabled() async => _sfx;
+
+  @override
+  Future<void> setSfxEnabled(bool value) async {
+    _sfx = value;
   }
 }
 

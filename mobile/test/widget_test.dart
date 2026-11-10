@@ -6,15 +6,17 @@ import 'package:puzzlerush/app.dart';
 import 'package:puzzlerush/core/routing/app_routes.dart';
 import 'package:puzzlerush/data/backend/backend_api_client.dart';
 import 'package:puzzlerush/domain/game_mode.dart';
+import 'package:puzzlerush/ui/widgets/primary_button.dart';
 
 void main() {
   testWidgets('home shows guest dashboard and play', (tester) async {
     await tester.pumpWidget(const PuzzleRushApp());
 
-    expect(find.text('Welcome back,'), findsOneWidget);
+    expect(find.text('Welcome,'), findsOneWidget);
     expect(find.text('Guest'), findsOneWidget);
-    expect(find.text('Best score'), findsOneWidget);
-    expect(find.text('Play'), findsOneWidget);
+    expect(find.text('Playing as a guest'), findsOneWidget);
+    expect(find.text('Best score'), findsNothing);
+    expect(find.widgetWithText(PrimaryButton, 'Play'), findsOneWidget);
     expect(find.text('Progress is saved on this device.'), findsOneWidget);
   });
 
@@ -23,7 +25,7 @@ void main() {
   ) async {
     await tester.pumpWidget(const PuzzleRushApp());
 
-    await tester.tap(find.text('Play'));
+    await tester.tap(find.widgetWithText(PrimaryButton, 'Play'));
     await tester.pumpAndSettle();
 
     expect(find.text('How would you like to play?'), findsOneWidget);
@@ -43,12 +45,10 @@ void main() {
     expect(find.text('Start Game'), findsOneWidget);
   });
 
-  testWidgets('start game opens gameplay for selected mode', (
-    tester,
-  ) async {
+  testWidgets('start game opens gameplay for selected mode', (tester) async {
     await tester.pumpWidget(const PuzzleRushApp());
 
-    await tester.tap(find.text('Play'));
+    await tester.tap(find.widgetWithText(PrimaryButton, 'Play'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Practice'));
     await tester.pump();
@@ -68,17 +68,15 @@ void main() {
   testWidgets('back from mode select returns home', (tester) async {
     await tester.pumpWidget(const PuzzleRushApp());
 
-    await tester.tap(find.text('Play'));
+    await tester.tap(find.widgetWithText(PrimaryButton, 'Play'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Back'));
+    await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome back,'), findsOneWidget);
+    expect(find.text('Welcome,'), findsOneWidget);
   });
 
-  testWidgets('explore opens leaderboard and profile', (
-    tester,
-  ) async {
+  testWidgets('explore opens leaderboard and profile', (tester) async {
     await tester.pumpWidget(
       PuzzleRushApp(
         backendClient: BackendApiClient(
@@ -89,6 +87,7 @@ void main() {
       ),
     );
 
+    await tester.ensureVisible(find.text('Leaderboard'));
     await tester.tap(find.text('Leaderboard'));
     await tester.pumpAndSettle();
     expect(find.text('Ranks'), findsOneWidget);
@@ -104,7 +103,7 @@ void main() {
 
   testWidgets('named game-over route is registered', (tester) async {
     await tester.pumpWidget(const PuzzleRushApp());
-    final context = tester.element(find.text('Play'));
+    final context = tester.element(find.widgetWithText(PrimaryButton, 'Play'));
     Navigator.pushNamed(context, AppRoutes.gameOver);
     await tester.pumpAndSettle();
     expect(find.text('Run complete'), findsOneWidget);

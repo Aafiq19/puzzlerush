@@ -1,73 +1,68 @@
 # Assignment evidence
 
-Recorded 2 Nov 2026 during Step 10. This is a reliability and documentation pass, not a new gameplay feature.
+Updated after the Rush Paper UI redesign (Phases 0–9) plus earlier polish (JWT, `/me`, six-second rescue). Earlier Step 10 notes still apply.
 
-## What the MVP does
+## What the app does
 
 - Local math quiz: Puzzle Rush (10 / 90s / 3 lives), Survival (20s per puzzle / 3 lives), Practice (no timer or lives).
 - Scoring: 100 per correct, +25 on the second consecutive, +50 on the third or later.
-- Last-life rescue (not Practice, not Puzzle Rush total-time expiry): university Fish API JSON `question` / `fish` / `chest`. No OCR.
-- Optional FastAPI accounts, idempotent result upload, public leaderboard (Practice excluded).
+- Last-life rescue (not Practice, not Puzzle Rush total-time expiry): university Fish API JSON `question` / `fish` / `chest`. No OCR. After the image is decoded, a **six-second wall-clock** countdown starts. One settle (correct / wrong / timeout).
+- Optional FastAPI accounts, JWT Bearer in secure storage, `GET /me` to revalidate a restored session, idempotent result upload, public leaderboard (Practice excluded).
+- **Not implemented:** HTTP cookies, refresh tokens, OpenTDB.
 
 ## Automated gates (this machine)
+
+Recorded when these phases were implemented. Re-run the commands to refresh.
 
 | Command | Result |
 | --- | --- |
 | `cd mobile && flutter analyze` | No issues |
-| `cd mobile && flutter test` | 59 passed, 1 skipped (live smoke unless `FISH_API_SMOKE=1`) |
-| `cd backend && pytest` | 8 passed |
-| `FISH_API_SMOKE=1 flutter test test/data/fish/fish_api_smoke_test.dart` | Passed (example: fish=3, chest=6, difference) |
-
-Unit tests cover generator rules, engine (including 675 + 150 = 825), rescue eligibility, Fish parser, cache, sync (guest / 422 / 401 / network), and widget flows for play, rescue, auth, and leaderboard.
+| `cd mobile && flutter test` | 74 passed, 1 skipped (live smoke unless `FISH_API_SMOKE=1`) |
+| `cd backend && pytest` | 14 passed |
 
 ## Manual matrix
 
-Statuses are honest. “Covered in tests” means an automated test exists; it is not a substitute for a device pass.
+Statuses are honest. “Covered in tests” is not a substitute for a device pass.
 
 | Scenario | Expected | Status |
 | --- | --- | --- |
-| Play Puzzle Rush / Survival / Practice offline | Main loop works with no API | Covered in widget/engine tests; play on a device from the README |
-| Pause and background the app | Clock held; pause dialog | Engine holds ticks off `awaitingAnswer`; lifecycle calls `pauseFromLifecycle` |
-| Last-life rescue online, correct | Lives = 1, run continues | Covered in engine + rescue widget tests |
-| Last-life rescue wrong or declined | Game Over | Covered in tests |
-| Last-life rescue, airplane, empty cache | Unavailable → Game Over | Covered in tests (fake source / no cache) |
-| Malformed Fish JSON | Unavailable, run not stuck | Parser unit tests map to `FishApiError` |
-| Fish API timeout / non-200 | Unavailable or cache | Client unit tests |
-| Backend down, guest play | Game still plays | Guests never queue uploads |
-| Backend down, signed-in finish | Row stays `pending`, retried later | Sync service network test |
-| Duplicate `client_run_id` | One server row | Backend + client tests |
-| Implausible score | 422, not retried | Backend + sync tests |
-| 401 on upload | Pending kept, sign-in prompt | Sync + profile copy |
-| Leaderboard with no account | Public ranks or “Could not load” | Widget test with mock; live needs uvicorn |
-| Practice never offered rescue | No dialog | Engine test |
-| Puzzle Rush 90s expiry | No rescue | Engine test |
+| Play Puzzle Rush / Survival / Practice offline | Main loop works with no API | Covered in widget/engine tests |
+| Pause and background the app | Clock held; pause dialog; ticker stopped while paused | Covered in `game_controller_test` |
+| Last-life rescue: image then 6s countdown | Timer starts only after image ready | Covered in `rescue_controller_test` |
+| Last-life rescue correct | Lives = 1, run continues | Engine + rescue widget tests |
+| Last-life rescue wrong, timeout, or declined | Game Over | Controller tests for timeout; widgets for decline/wrong path |
+| Last-life rescue, airplane, empty cache | Unavailable → Game Over | Widget test |
+| Restore JWT, `/me` 200 | Stay signed in | `auth_controller_test` |
+| Restore JWT, `/me` 401 | Sign-in prompt, token cleared | `auth_controller_test` |
+| Restore JWT, `/me` network error | Token kept | `auth_controller_test` |
+| Production placeholder JWT | Process must not start | `test_config.py` |
+| Guest play | Never queues upload | Sync tests |
+| Leaderboard without account | Public ranks or error copy | Widget test with mock |
+| Dedicated login / register | Separate routes; 4-field register | `auth_leaderboard_test`, hub tests |
+| Hub Home / Play / Progress / Profile | Bottom nav + IndexedStack | `widget_test`, `hub_progress_settings_test` |
+| Personal dashboard empty + aggregates | SQLite `PerformanceSummary` + charts | Domain + widget tests |
+| Settings haptics / reduce motion | Local `local_profile` keys | Widget + SQLite tests |
 
-## How to follow the README from a clean clone
+Device/simulator visual pass: **iPhone 16e simulator was listed** (`72B93632-…`) but the app was **not** launched for a visual walkthrough in this session. **No Android emulator or device was connected.** Run the README flow on an emulator before the assignment video.
 
-1. Install Flutter 3.41+, Python 3.12+, Docker Desktop.
-2. `cd mobile && flutter pub get && flutter run` — play offline.
-3. `docker compose up -d db` then the backend commands in the README (Compose port **55432**).
-4. Sign in on Profile, finish Survival, confirm one `game_results` row in Postgres.
-5. Open `/docs` on the API and `GET /leaderboard?mode=survival`.
+## Cookies vs Bearer (for the video)
 
-## Accessibility (Step 10)
+Browsers store `Set-Cookie` and send `Cookie` automatically. PuzzleRush is a Flutter `http.Client` with **no cookie jar**. The session is a JWT in `flutter_secure_storage`, sent as `Authorization: Bearer`. See [ADR 0003](adr/0003-thin-fastapi-backend-jwt.md).
 
-- Answer options, explore tiles, and stats expose a single spoken label.
-- Lives HUD is announced as “Lives x of y” instead of three unlabeled hearts.
-- Rescue image is labeled without revealing the numeric answer.
-- Loading indicators have labels.
-- Feedback uses a live region after submit.
-- Sign-in and profile screens scroll with the keyboard.
+## Video outline
 
-## Limitations (not defects of this step)
+1. Architecture: Flutter, Fish API, FastAPI, SQLite, PostgreSQL.
+2. Guest Puzzle Rush (math, combo, lives).
+3. Survival last life → Fish image → countdown starts → success or timeout.
+4. Offline rescue cache vs empty cache.
+5. Register/login, `/me`, `POST /results`, leaderboard.
+6. Slide: cookies (theory) vs Bearer (this app).
+7. `GameEngine` has no Fish HTTP import.
+
+## Limitations
 
 - Scores are plausibility-checked, not cheat-proof.
 - No refresh tokens, Alembic, hosted production, or password reset.
 - Equal-share rescue questions are rare with fish 0–9.
 - Offline rescue needs a previously cached puzzle.
 - Android emulator must use `BACKEND_URL=http://10.0.2.2:8000`.
-- Local Homebrew Postgres on 5432 is not the Compose database.
-
-## Out of scope (post-MVP)
-
-OCR, extra rescues, rescue timer, achievements, settings, Sprint mode, weekly boards.

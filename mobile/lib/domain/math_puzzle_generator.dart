@@ -65,7 +65,47 @@ class MathPuzzleGenerator {
     if (options.length != 4 || !options.contains(answer)) {
       return null;
     }
-    return MathPuzzle(prompt: prompt, answer: answer, options: options);
+    final swap = round % 3 == 1;
+    return MathPuzzle(
+      prompt: prompt,
+      answer: answer,
+      options: options,
+      spans: _spans(op: op, a: a, b: b, swapAB: swap),
+    );
+  }
+
+  List<MathPromptSpan> _spans({
+    required _Op op,
+    required int a,
+    required int b,
+    required bool swapAB,
+  }) {
+    final first = swapAB ? MathSpanKind.numberB : MathSpanKind.numberA;
+    final second = swapAB ? MathSpanKind.numberA : MathSpanKind.numberB;
+    if (op == _Op.missingAdd) {
+      return [
+        const MathPromptSpan('What number belongs in: ', MathSpanKind.plain),
+        MathPromptSpan('$a', first),
+        const MathPromptSpan(' + ', MathSpanKind.operator),
+        const MathPromptSpan('?', MathSpanKind.plain),
+        const MathPromptSpan(' = ', MathSpanKind.operator),
+        MathPromptSpan('$b', MathSpanKind.numberC),
+      ];
+    }
+    final symbol = switch (op) {
+      _Op.add => ' + ',
+      _Op.subtract => ' − ',
+      _Op.multiply => ' × ',
+      _Op.divide => ' ÷ ',
+      _Op.missingAdd => ' + ',
+    };
+    return [
+      const MathPromptSpan('What is ', MathSpanKind.plain),
+      MathPromptSpan('$a', first),
+      MathPromptSpan(symbol, MathSpanKind.operator),
+      MathPromptSpan('$b', second),
+      const MathPromptSpan('?', MathSpanKind.plain),
+    ];
   }
 
   List<_Op> _opsFor(int round) {

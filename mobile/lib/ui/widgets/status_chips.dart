@@ -47,10 +47,24 @@ class LivesHud extends StatelessWidget {
             for (var i = 0; i < max; i++)
               Padding(
                 padding: const EdgeInsets.only(right: 4),
-                child: Icon(
-                  Icons.favorite,
-                  size: 18,
-                  color: i < current ? AppColors.lifeLost : AppColors.border,
+                child: AnimatedScale(
+                  scale: i < current ? 1 : 0.85,
+                  duration: MediaQuery.disableAnimationsOf(context)
+                      ? Duration.zero
+                      : const Duration(milliseconds: 180),
+                  child: AnimatedOpacity(
+                    opacity: i < current ? 1 : 0.35,
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 180),
+                    child: Icon(
+                      Icons.favorite,
+                      size: 18,
+                      color: i < current
+                          ? AppColors.lifeLost
+                          : AppColors.border,
+                    ),
+                  ),
                 ),
               ),
             Text(
@@ -72,11 +86,17 @@ class ComboHud extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = streak <= 0 ? 'No combo' : '×$streak combo';
-    return Text(
-      text,
-      style: TextStyle(
-        color: streak > 0 ? AppColors.rush : AppColors.muted,
-        fontWeight: FontWeight.w600,
+    return AnimatedSwitcher(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 200),
+      child: Text(
+        text,
+        key: ValueKey(text),
+        style: TextStyle(
+          color: streak > 0 ? AppColors.rush : AppColors.muted,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }
@@ -106,9 +126,18 @@ class _HudBlock extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.xxs),
-            Text(
-              value,
-              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+            AnimatedSwitcher(
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 200),
+              child: Text(
+                value,
+                key: ValueKey(value),
+                style: const TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
             if (footnote != null)
               Text(footnote!, style: const TextStyle(color: AppColors.muted)),

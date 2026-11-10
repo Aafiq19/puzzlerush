@@ -21,9 +21,9 @@ The main game never imports Fish API code. The only link is a `RescueOutcome` re
 | `core/` | Config, theme tokens, shared errors |
 | `domain/` | `GameMode`, `GameState`, `GameEngine`, `MathPuzzleGenerator`, `answer_options`, `RescueQuestionGenerator` |
 | `data/fish/` | `FishApiClient`, JSON parse, PNG decode, rescue cache DAO, `RescuePuzzleRepository` |
-| `data/results/` | Local run results and pending-sync rows |
-| `data/backend/` | HTTP client for our API, auth repository, sync |
-| `state/` | ChangeNotifiers (`GameController`, `RescueController`, profile, auth, connectivity, leaderboard) |
+| `data/sqlite_stats_repository.dart` | Local finished-run statistics |
+| `data/backend/` | HTTP client for our API, auth repository, pending sync |
+| `state/` | ChangeNotifiers (`GameController`, `RescueController`, profile, auth, leaderboard). Connectivity is a stream in `main.dart`, not a ChangeNotifier. |
 | `ui/screens/`, `ui/widgets/` | Presentation only |
 
 No extra interface layer by default. Pass dependencies through constructors so tests can inject fakes.
@@ -45,7 +45,7 @@ No extra interface layer by default. Pass dependencies through constructors so t
 2. Player taps an option → engine returns a new `GameState` and a `GameEvent`.
 3. UI shows feedback. Continue loads the next puzzle or Game Over.
 4. If the last life would be lost and rescue is unused → offer dialog.
-5. If accepted → rescue route fetches (or uses cache), generates a question from `fish`/`chest`, player answers.
+5. If accepted → rescue route fetches (or uses cache), generates a question from `fish`/`chest`. After the image is decoded, a six-second wall-clock countdown starts. The player answers once.
 6. `RescueOutcome` (`succeeded | failed | unavailable | declined`) is popped back. Success sets lives to 1 and continues; otherwise Game Over.
 7. Signed-in runs are written to `pending_sync` and uploaded when connectivity allows.
 
@@ -69,4 +69,4 @@ See `docs/testing-strategy.md`. Domain logic is unit-tested without Flutter. API
 
 ## Design decisions
 
-Recorded in `docs/adr/`: provider, SQLite for results and a small rescue cache, thin FastAPI + JWT, idempotent sync, wireframe rules + prototype visuals, math main game + Fish API rescue.
+Recorded in `docs/adr/`: provider, SQLite for results and a small rescue cache, thin FastAPI + JWT (Bearer, not cookies), idempotent sync, wireframe rules + prototype visuals, math main game + Fish API rescue, six-second wall-clock rescue countdown.

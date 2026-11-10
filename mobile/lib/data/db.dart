@@ -1,7 +1,7 @@
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
-const appSchemaVersion = 3;
+const appSchemaVersion = 4;
 
 Future<void> createAppSchema(Database db, int version) async {
   await db.execute('''
@@ -13,7 +13,8 @@ Future<void> createAppSchema(Database db, int version) async {
       attempted INTEGER NOT NULL,
       best_combo INTEGER NOT NULL,
       ended_at TEXT NOT NULL,
-      rescue_used INTEGER NOT NULL DEFAULT 0
+      rescue_used INTEGER NOT NULL DEFAULT 0,
+      owner_key TEXT NOT NULL DEFAULT 'guest'
     )
   ''');
   await db.execute('''
@@ -22,15 +23,16 @@ Future<void> createAppSchema(Database db, int version) async {
       value TEXT NOT NULL
     )
   ''');
-  await db.insert('local_profile', {
-    'key': 'display_name',
-    'value': 'Guest',
-  });
+  await db.insert('local_profile', {'key': 'display_name', 'value': 'Guest'});
   await createRescueCacheTable(db);
   await createPendingSyncTable(db);
 }
 
-Future<void> upgradeAppSchema(Database db, int oldVersion, int newVersion) async {
+Future<void> upgradeAppSchema(
+  Database db,
+  int oldVersion,
+  int newVersion,
+) async {
   if (oldVersion < 2) {
     await createRescueCacheTable(db);
   }
@@ -39,6 +41,16 @@ Future<void> upgradeAppSchema(Database db, int oldVersion, int newVersion) async
       'ALTER TABLE game_results ADD COLUMN rescue_used INTEGER NOT NULL DEFAULT 0',
     );
     await createPendingSyncTable(db);
+  }
+  if (oldVersion < 4) {
+    await db.execute(
+      "ALTER TABLE game_results ADD COLUMN owner_key TEXT NOT NULL DEFAULT 'guest'",
+    );
+    if (oldVersion >= 3) {
+      await db.execute(
+        "ALTER TABLE pending_sync ADD COLUMN owner_key TEXT NOT NULL DEFAULT 'guest'",
+      );
+    }
   }
 }
 
@@ -53,7 +65,8 @@ Future<void> createPendingSyncTable(Database db) async {
       best_combo INTEGER NOT NULL,
       rescue_used INTEGER NOT NULL,
       status TEXT NOT NULL,
-      attempts INTEGER NOT NULL DEFAULT 0
+      attempts INTEGER NOT NULL DEFAULT 0,
+      owner_key TEXT NOT NULL DEFAULT 'guest'
     )
   ''');
 }
@@ -76,7 +89,8 @@ Future<Database> openAppDatabase({
   DatabaseFactory? factory,
 }) async {
   final opener = factory ?? databaseFactory;
-  final dbPath = path ?? p.join(await opener.getDatabasesPath(), 'puzzlerush.db');
+  final dbPath =
+      path ?? p.join(await opener.getDatabasesPath(), 'puzzlerush.db');
   return opener.openDatabase(
     dbPath,
     options: OpenDatabaseOptions(
