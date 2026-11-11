@@ -1,0 +1,311 @@
+mobile/test/ui/auth_leaderboard_test.dart
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 6-8
+backend/app/security.py
+  s_a6f0db01fa1eb7::t_445a008cda33ab 29,31
+  s_a6f0db01fa1eb7::t_0dafeb38658807 47-48,54
+mobile/test/ui/leaderboard_podium_test.dart
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 5-7
+backend/tests/test_mail.py
+  s_a6f0db01fa1eb7::t_1ab49863ff7e67 1-63
+backend/app/config.py
+  s_a6f0db01fa1eb7::t_ac36a3f52a7d43 31-41
+  s_a6f0db01fa1eb7::t_3340029d909313 42-43
+mobile/lib/data/stats_repository.dart
+  s_a6f0db01fa1eb7::t_28badb9607dc7f 16
+  s_a6f0db01fa1eb7::t_6a6f03ce40b4e6 85-88
+  s_a6f0db01fa1eb7::t_e1fc3e59f53900 84
+mobile/test/ui/auth_chrome_p4_test.dart
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 9
+mobile/lib/ui/widgets/auth_form_field.dart
+  s_a6f0db01fa1eb7::t_05f496461c558c 72
+  s_a6f0db01fa1eb7::t_048980d1e585ed 18-19
+  s_a6f0db01fa1eb7::t_3f1576a8102e6c 46-47
+  s_a6f0db01fa1eb7::t_932030840b304d 32-33
+mobile/lib/ui/screens/forgot_password_screen.dart
+  s_a6f0db01fa1eb7::t_3f76d11acee58e 122-125
+  s_a6f0db01fa1eb7::t_2de2bedd6307f2 1-121,126-183
+mobile/lib/ui/widgets/secondary_button.dart
+  s_a6f0db01fa1eb7::t_b6900645a205f5 4,13,19,26,31,35-38,45-58
+docs/architecture.md
+  s_a6f0db01fa1eb7::t_8bda84fc7737b6 40
+  s_a6f0db01fa1eb7::t_5e007178b608b5 49
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 25
+  s_a6f0db01fa1eb7::t_6e4714f7cdb1be 23
+  s_a6f0db01fa1eb7::t_99e42c5389a43c 5,9
+backend/tests/test_config.py
+  s_a6f0db01fa1eb7::t_a5d4b1f9792eae 26-41
+mobile/test/state/auth_controller_test.dart
+  s_a6f0db01fa1eb7::t_25b8b22c355303 100-105
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 4-6
+  s_a6f0db01fa1eb7::t_cd36193d371d98 93-99,106-141
+backend/app/recovery.py
+  s_a6f0db01fa1eb7::t_bbe83568c8b144 168-170,172,174,176-181
+  s_a6f0db01fa1eb7::t_d1d65c981511ae 45-49
+  s_a6f0db01fa1eb7::t_f7dbf430f03c8d 188-189
+  s_a6f0db01fa1eb7::t_e12bff88c29fa0 26
+  s_a6f0db01fa1eb7::t_37254f9cc767d3 252-255,288-289,295
+  s_a6f0db01fa1eb7::t_d4d8e3027d7921 1-25,27-44,50-53,79-113,115,135-167,171,173,175,182-187,190-251,256-273,277-279,281,283,290-294,296-370,374,377,379,384-389
+  s_a6f0db01fa1eb7::t_55ca5b60151a54 56-76
+  s_a6f0db01fa1eb7::t_0a7b905011bcfe 114,116-134
+  s_a6f0db01fa1eb7::t_d97e9c4d4ec53a 274-276,280,282,284-287
+  s_a6f0db01fa1eb7::t_04a61e22fdb4f4 371-373,375-376,378,380-383
+  s_a6f0db01fa1eb7::t_2e0cc6b02b23cd 54-55,77-78
+mobile/test/ui/password_recovery_test.dart
+  s_a6f0db01fa1eb7::t_3f76d11acee58e 367-369
+  s_a6f0db01fa1eb7::t_f9b72f9e997040 246-292
+  s_a6f0db01fa1eb7::t_6c4ede76547dc1 101
+  s_a6f0db01fa1eb7::t_f78ce64e3be0ad 232,234-243
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 9-11
+  s_a6f0db01fa1eb7::t_68d701dd6e278d 353,355-358,366
+  s_a6f0db01fa1eb7::t_81456db02b10b9 316-320
+  s_a6f0db01fa1eb7::t_2d882d31f260ce 67,73
+  s_a6f0db01fa1eb7::t_b4f0ceb28834eb 359-365
+  s_a6f0db01fa1eb7::t_b988503c2b7ea0 98,354
+  s_a6f0db01fa1eb7::t_6eae3251067207 30-35
+  s_a6f0db01fa1eb7::t_10601f422569a1 121
+  s_a6f0db01fa1eb7::t_c45a2e29e5c0c1 97,99-100
+  s_a6f0db01fa1eb7::t_ceb9dd3a99130f 207-216
+  s_a6f0db01fa1eb7::t_fb40d8be5b7b04 13-17
+  s_a6f0db01fa1eb7::t_d8b6567018d2b5 233
+  s_a6f0db01fa1eb7::t_1218d9a57e6c40 198-199
+  s_a6f0db01fa1eb7::t_d6d8ca160dbefa 1-8,12,18-29,36-66,68-72,74-96,102-120,122-152,154-197,200-206,217-222,227,229-230,244-245,293-315,321-352,370-387
+  s_a6f0db01fa1eb7::t_b4eea19ce1b4c5 153
+  s_a6f0db01fa1eb7::t_a810b803685a9d 228,231
+  s_a6f0db01fa1eb7::t_ab9d7d84eb5783 223-226
+mobile/lib/state/leaderboard_controller.dart
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 3-4
+mobile/lib/ui/screens/register_screen.dart
+  s_a6f0db01fa1eb7::t_fa790d10801197 34
+  s_a6f0db01fa1eb7::t_97514c602eb29b 206-228
+  s_a6f0db01fa1eb7::t_e57d715dd175f7 56-61
+  s_a6f0db01fa1eb7::t_a2a64ab6c23c61 45
+  s_a6f0db01fa1eb7::t_96f6c2e7ad350e 263
+  s_a6f0db01fa1eb7::t_debd37a1e5fc78 275
+mobile/test/data/fish/fish_api_smoke_test.dart
+  s_a6f0db01fa1eb7::t_39543279cbc66a 7,15
+  s_a6f0db01fa1eb7::t_6a930110746744 33
+mobile/lib/data/fish/fish_api_client.dart
+  s_a6f0db01fa1eb7::t_b8c5fcc1d74829 6,11,13-18,24,29-31,35,46
+mobile/test/ui/account_switch_test.dart
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 8-10
+backend/app/mail.py
+  s_a6f0db01fa1eb7::t_b9e000a6835c3e 1-33,37-46,48-100
+  s_a6f0db01fa1eb7::t_2789f39f3d432e 34-36
+  s_a6f0db01fa1eb7::t_2dea64bc505825 47
+mobile/lib/app.dart
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 10-13
+  s_a6f0db01fa1eb7::t_22e14fa08dc05c 260-263
+  s_a6f0db01fa1eb7::t_772db0c75121eb 26
+  s_a6f0db01fa1eb7::t_4cd783e54a7664 35
+backend/app/db.py
+  s_a6f0db01fa1eb7::t_30eacf3174d805 23-30
+  s_a6f0db01fa1eb7::t_a030331a0a492e 3
+docs/adr/0006-math-main-game-fish-api-rescue.md
+  s_a6f0db01fa1eb7::t_d5ec0647cf4f6e 26-31
+backend/app/models.py
+  s_a6f0db01fa1eb7::t_08f8e5a15196f5 125
+  s_a6f0db01fa1eb7::t_d9bdaba7fcd7f3 4-14
+  s_a6f0db01fa1eb7::t_a3ab9f4de3b3aa 29-41
+  s_a6f0db01fa1eb7::t_a449413fab8493 81-102,104-124,126-141
+  s_a6f0db01fa1eb7::t_facc1b1c9ec4f4 48-51
+  s_a6f0db01fa1eb7::t_dc937e8b98c833 103
+mobile/lib/state/profile_controller.dart
+  s_a6f0db01fa1eb7::t_0a3263ae9ac985 70-76
+backend/.env.example
+  s_a6f0db01fa1eb7::t_94b9bf2e0dfaa4 12-15,17,19
+  s_a6f0db01fa1eb7::t_45aba45c2479fe 1-5
+  s_a6f0db01fa1eb7::t_f92b645715f97a 11,16,18,20-25
+  s_a6f0db01fa1eb7::t_d116ce21f50bd0 26-28
+mobile/lib/state/auth_controller.dart
+  s_a6f0db01fa1eb7::t_fc158f3e07c91f 10-16
+  s_a6f0db01fa1eb7::t_0a11e60de3b1f9 209-220,229-246,252-262,264-270
+  s_a6f0db01fa1eb7::t_4c86c9faedc258 65-68
+  s_a6f0db01fa1eb7::t_10f3abf62452e2 75-100
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 5-7
+  s_a6f0db01fa1eb7::t_3f76d11acee58e 166-167,169,195-198,223-224,247-251
+  s_a6f0db01fa1eb7::t_8f8a2641f03fcd 168
+  s_a6f0db01fa1eb7::t_83e2b100764784 31-34
+  s_a6f0db01fa1eb7::t_79e2468b93778a 109,115-165,170-177
+  s_a6f0db01fa1eb7::t_9c0946b2711a6b 110-114
+  s_a6f0db01fa1eb7::t_33fcf46fb84808 221-222,225-228
+docs/adr/0003-thin-fastapi-backend-jwt.md
+  s_a6f0db01fa1eb7::t_ec94fcabb9a6c2 23,26-55
+mobile/test/data/api/sync_service_test.dart
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 4-8
+  s_a6f0db01fa1eb7::t_b988503c2b7ea0 261-296
+  s_a6f0db01fa1eb7::t_e0a1ed4068d4de 260
+mobile/lib/data/api/pending_sync_repository.dart
+  s_a6f0db01fa1eb7::t_e25216e2020665 39-46
+mobile/lib/ui/screens/reset_password_screen.dart
+  s_a6f0db01fa1eb7::t_a40d5cc348e60a 2
+  s_a6f0db01fa1eb7::t_81031a5ca48775 173-177,180-183
+  s_a6f0db01fa1eb7::t_4d22f4bca2def7 1,3-172,178-179,184-224,229-292
+  s_a6f0db01fa1eb7::t_3f76d11acee58e 225-228
+backend/app/schemas.py
+  s_a6f0db01fa1eb7::t_844a6eb5f9f205 56-57,63-64,69-83,85-91,96-106,108-113
+  s_a6f0db01fa1eb7::t_ac684fb38b3279 16-25,29,39-44
+  s_a6f0db01fa1eb7::t_4cc3eaa7257ef9 107
+  s_a6f0db01fa1eb7::t_06530d43eb0a20 92-95
+  s_a6f0db01fa1eb7::t_e65ea9cb331c09 84
+  s_a6f0db01fa1eb7::t_105f8d533cd4b5 45
+  s_a6f0db01fa1eb7::t_ecf1f9e72ba040 114-115
+mobile/lib/data/api/sync_service.dart
+  s_a6f0db01fa1eb7::t_5c0d8f83df4194 58-71,74,89-90
+  s_a6f0db01fa1eb7::t_215d1aabefa614 26-44,49,52,55,94-95
+  s_a6f0db01fa1eb7::t_2bd41de0d6c4b9 1-2
+backend/tests/test_account_deletion.py
+  s_a6f0db01fa1eb7::t_8c7b1e615db996 1-113
+mobile/lib/data/api/auth_repository.dart
+  s_a6f0db01fa1eb7::t_0417c0bdd36064 52,57-58,64,67,69,71,74,76,78,81,92,94-100
+  s_a6f0db01fa1eb7::t_203a3839909148 50-51
+  s_a6f0db01fa1eb7::t_0496f62d0362a6 53-56
+  s_a6f0db01fa1eb7::t_9f513a7cd99dfc 59-63
+  s_a6f0db01fa1eb7::t_6d00323b4fc81c 65-66
+  s_a6f0db01fa1eb7::t_ddee5f47a36c52 68
+  s_a6f0db01fa1eb7::t_6ff9accd2ac299 70
+  s_a6f0db01fa1eb7::t_da165dfa1f4de4 72-73
+  s_a6f0db01fa1eb7::t_c597db4c220117 75
+  s_a6f0db01fa1eb7::t_df3295bed54ad1 77
+  s_a6f0db01fa1eb7::t_32440944b12922 79-80
+  s_a6f0db01fa1eb7::t_48fe07d375014f 82-84,89-91
+  s_a6f0db01fa1eb7::t_dc5bf8c47389bd 93
+mobile/test/ui/visual_consistency_p34_test.dart
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 11-13
+mobile/test/ui/home_profile_p33_test.dart
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 8-10
+mobile/lib/data/sqlite_stats_repository.dart
+  s_a6f0db01fa1eb7::t_ca56395cba64c0 36-43
+  s_a6f0db01fa1eb7::t_ec7b7198b983a9 35
+backend/migrations/001_email_recovery.sql
+  s_a6f0db01fa1eb7::t_dce3cd32bba60f 1-67
+mobile/lib/ui/screens/login_screen.dart
+  s_a6f0db01fa1eb7::t_88007b30f50ba2 160-173
+docker-compose.yml
+  s_a6f0db01fa1eb7::t_e620cf64144676 22-23
+backend/app/fish.py
+  s_a6f0db01fa1eb7::t_56bf28223afad8 1-90
+backend/app/main.py
+  s_a6f0db01fa1eb7::t_35ce921fb76e6a 36
+  s_a6f0db01fa1eb7::t_d010e99b558540 10
+AGENTS.md
+  s_a6f0db01fa1eb7::t_ddd7717524f6cd 20,22
+mobile/test/data/fish/fish_api_client_test.dart
+  s_a6f0db01fa1eb7::t_738a1ed2b2c32c 15-16
+mobile/lib/data/api/backend_api_client.dart
+  s_a6f0db01fa1eb7::t_71337ca2dabd61 37,48,53,60,63,67,70,74,77,80-81,84,86-88,90,92-108,206,213-214,217,219-220,222,229,238,245,247,251,260,309,311
+  s_a6f0db01fa1eb7::t_ce7b2c75914809 34-36
+  s_a6f0db01fa1eb7::t_6f4c6a67c186a9 45-47
+  s_a6f0db01fa1eb7::t_fc4a967cc20e5e 49-52
+  s_a6f0db01fa1eb7::t_2be3b6e6c1edfd 54-59
+  s_a6f0db01fa1eb7::t_342eb23d74a631 61-62
+  s_a6f0db01fa1eb7::t_01c737fdfc287b 64-66
+  s_a6f0db01fa1eb7::t_fe9ef660b1a0e3 68-69
+  s_a6f0db01fa1eb7::t_6c0238696953d9 71-73
+  s_a6f0db01fa1eb7::t_a5023c96234bad 75-76
+  s_a6f0db01fa1eb7::t_fa221ad9323f88 78-79
+  s_a6f0db01fa1eb7::t_3f77e6c8f65e85 82-83
+  s_a6f0db01fa1eb7::t_0bc9f9677773b9 85
+  s_a6f0db01fa1eb7::t_eba42baadfd20e 89
+  s_a6f0db01fa1eb7::t_c697fa5ba9ed90 91
+  s_a6f0db01fa1eb7::t_9f6944c188176e 205
+  s_a6f0db01fa1eb7::t_53a869e0e19853 207-212
+  s_a6f0db01fa1eb7::t_149165d6303168 215-216
+  s_a6f0db01fa1eb7::t_77c1df8bc83be8 218
+  s_a6f0db01fa1eb7::t_7413c02eac65a0 221
+  s_a6f0db01fa1eb7::t_6f63db50bbef7e 223-228
+  s_a6f0db01fa1eb7::t_f67db15738c7e2 230-232,235-237
+  s_a6f0db01fa1eb7::t_302f323bcb8958 239-244
+  s_a6f0db01fa1eb7::t_3e2a3e31a9efb6 246
+  s_a6f0db01fa1eb7::t_32c4c01630a1b5 248-250
+  s_a6f0db01fa1eb7::t_3ff535362ddb63 252-254,257-259
+  s_a6f0db01fa1eb7::t_63e0a54a233a26 306-308
+  s_a6f0db01fa1eb7::t_aa591a45242b80 310
+  s_a6f0db01fa1eb7::t_b774f2809f8eeb 312
+mobile/lib/ui/screens/profile_screen.dart
+  s_a6f0db01fa1eb7::t_be56890a7cfe42 2
+  s_a6f0db01fa1eb7::t_690038241adccb 307-317
+  s_a6f0db01fa1eb7::t_ab8ab39f5469e6 248
+  s_a6f0db01fa1eb7::t_15d2625cb3f4ee 44-45
+  s_a6f0db01fa1eb7::t_dacd8c2d41e854 60-61,65-87,90-91,94-106,110
+  s_a6f0db01fa1eb7::t_b805835ee27d0e 5,16
+  s_a6f0db01fa1eb7::t_3d72f6b36a2c18 37
+  s_a6f0db01fa1eb7::t_3f76d11acee58e 92
+  s_a6f0db01fa1eb7::t_eda12934b676f5 325
+  s_a6f0db01fa1eb7::t_2a9b47d2e8c66f 88-89,93
+  s_a6f0db01fa1eb7::t_f26518faa203e6 111,259-260,266-279,300-306,359-362
+  s_a6f0db01fa1eb7::t_0c250f0b1ed160 32-33,35-36
+  s_a6f0db01fa1eb7::t_4d23d842774663 107-109
+  s_a6f0db01fa1eb7::t_0b608ce5052880 261-265,280-299,318-324,326-358
+  s_a6f0db01fa1eb7::t_769ef78c99c2dd 112
+mobile/test/core/auth_validation_test.dart
+  s_a6f0db01fa1eb7::t_d395a4198daeca 15-21
+mobile/test/ui/delete_account_test.dart
+  s_a6f0db01fa1eb7::t_1983bc3a4e3156 1-47,52-147,152-180
+  s_a6f0db01fa1eb7::t_b988503c2b7ea0 48-51
+  s_a6f0db01fa1eb7::t_cd32e879def3fe 148-151
+backend/tests/conftest.py
+  s_a6f0db01fa1eb7::t_a1980868dde66c 5,11-19
+backend/tests/test_recovery.py
+  s_a6f0db01fa1eb7::t_9220e9b566fdab 7,10
+  s_a6f0db01fa1eb7::t_edb0aee7eb3db7 192
+  s_a6f0db01fa1eb7::t_f2b7305522505f 312
+  s_a6f0db01fa1eb7::t_4efdf97b35d2a2 24-25
+  s_a6f0db01fa1eb7::t_6fa5292ecf361d 432-499
+  s_a6f0db01fa1eb7::t_d08207df0caa3d 1-6,8-9,11-13,15-23,26-191,193-253,255-311,313-321,500-600
+  s_a6f0db01fa1eb7::t_5ab382fc31d963 14
+  s_a6f0db01fa1eb7::t_2187a219c86f7b 322-431
+  s_a6f0db01fa1eb7::t_e68788db7a9e34 254
+mobile/lib/core/routing/app_routes.dart
+  s_a6f0db01fa1eb7::t_315d2cb0df6861 12-13
+backend/tests/test_rescue_proxy.py
+  s_a6f0db01fa1eb7::t_0ff4340ad1a773 1-89
+mobile/lib/main.dart
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 7-11
+docs/api-analysis.md
+  s_a6f0db01fa1eb7::t_c23ce2aedfec14 21
+backend/migrations/001_email_recovery_rollback.sql
+  s_a6f0db01fa1eb7::t_2e0209a81a71ba 1-15
+mobile/lib/core/auth_validation.dart
+  s_a6f0db01fa1eb7::t_821c9e9ac69a4f 2
+  s_a6f0db01fa1eb7::t_e1d8338299707a 15-25
+mobile/test/widget_test.dart
+  s_a6f0db01fa1eb7::t_9879aab9b66bd8 7
+mobile/lib/ui/screens/settings_screen.dart
+  s_a6f0db01fa1eb7::t_791408ddef8865 140-151
+  s_a6f0db01fa1eb7::t_627c7d311385cb 201,205-305
+  s_a6f0db01fa1eb7::t_bf8761cd48641e 198-200,202-204,306-308
+  s_a6f0db01fa1eb7::t_6bb452b80201a1 8,12
+backend/app/routers/auth.py
+  s_a6f0db01fa1eb7::t_41c58193a39510 24
+  s_a6f0db01fa1eb7::t_22a59b06e85626 7,9-11,13-23,25-32,39-53,55-66,72-76,82-84,111-182,188-207,213
+  s_a6f0db01fa1eb7::t_217166bdb57c45 208-212
+  s_a6f0db01fa1eb7::t_edd45f5021affd 12
+  s_a6f0db01fa1eb7::t_732b13dd3bde5f 87-100
+  s_a6f0db01fa1eb7::t_756ee10ab9c205 1
+  s_a6f0db01fa1eb7::t_00b11e9899cd80 85-86
+backend/app/routers/rescue.py
+  s_a6f0db01fa1eb7::t_02a377d3964b14 1-43
+mobile/lib/data/api/auth_session.dart
+  s_a6f0db01fa1eb7::t_947bfc9790d72a 2-7,11-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fc69d32e3c5e5c557b79de98091ef03a090ce824",
+  "prompts": {},
+  "humans": {
+    "h_41aee29aa55585": {
+      "author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_a6f0db01fa1eb7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7ede8c02-94be-4c46-9a48-0620da506453",
+        "model": "grok-4.7"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
