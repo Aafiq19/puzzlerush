@@ -17,9 +17,9 @@ PuzzleRush is a university assignment: an offline-first Flutter math puzzle game
 
 - `mobile/lib/domain/` is pure Dart: no Flutter, HTTP, or database imports.
 - UI screens render state and forward events. Gameplay rules live in `GameEngine`.
-- The university Fish API is used only for the rescue challenge. Do not proxy it through our backend. Do not use it to generate main-game questions.
+- The university Fish API is used only for the rescue challenge. FastAPI fetches it and returns the image and counts. Do not use it to generate main-game questions.
 - Main-game code must not import Fish API client or rescue data types.
-- Our backend does not serve puzzle images or answers.
+- The backend does not generate main-game puzzles and does not reveal a rescue answer. Rescue grading stays on the device.
 - Do not add OCR or computer-vision packages to obtain fish or chest counts.
 - Never show the puzzle answer in the UI before the player submits.
 - Do not commit secrets. Use `.env` locally; keep `.env.example` placeholder-only.

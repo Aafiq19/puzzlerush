@@ -13,6 +13,7 @@ abstract class StatsRepository {
     int limit = 10,
   });
   Future<List<GameResult>> allResults({required String ownerKey});
+  Future<void> deleteResults({required String ownerKey});
   Future<bool> hapticsEnabled();
   Future<void> setHapticsEnabled(bool value);
   Future<bool> reduceMotion();
@@ -79,6 +80,11 @@ class MemoryStatsRepository implements StatsRepository {
   @override
   Future<List<GameResult>> allResults({required String ownerKey}) async =>
       List.unmodifiable(_owned(ownerKey));
+
+  @override
+  Future<void> deleteResults({required String ownerKey}) async {
+    _results.removeWhere((result) => result.ownerKey == ownerKey);
+  }
 
   @override
   Future<List<GameResult>> recentResults({

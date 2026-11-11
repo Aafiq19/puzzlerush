@@ -12,4 +12,11 @@ void main() {
     expect(validatePassword('short'), isNotNull);
     expect(validatePassword('secret123'), isNull);
   });
+
+  test('email is optional unless a recovery form requires it', () {
+    expect(validateEmail(''), isNull);
+    expect(validateEmail('', required: true), 'Enter an email address.');
+    expect(validateEmail('not-an-email'), isNotNull);
+    expect(validateEmail('aafiq@example.com'), isNull);
+  });
 }

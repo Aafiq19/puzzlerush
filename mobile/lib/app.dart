@@ -7,10 +7,10 @@ import 'core/rush_audio.dart';
 import 'core/routing/app_routes.dart';
 import 'core/theme/app_motion.dart';
 import 'core/theme/app_theme.dart';
-import 'data/backend/auth_repository.dart';
-import 'data/backend/backend_api_client.dart';
-import 'data/backend/sync_service.dart';
-import 'data/backend/token_store.dart';
+import 'data/api/auth_repository.dart';
+import 'data/api/backend_api_client.dart';
+import 'data/api/sync_service.dart';
+import 'data/api/token_store.dart';
 import 'data/fish/rescue_puzzle_repository.dart';
 import 'domain/game_mode.dart';
 import 'domain/game_state.dart';
@@ -23,6 +23,7 @@ import 'state/leaderboard_controller.dart';
 import 'state/profile_controller.dart';
 import 'state/rescue_controller.dart';
 import 'state/run_completion.dart';
+import 'ui/screens/forgot_password_screen.dart';
 import 'ui/screens/game_over_screen.dart';
 import 'ui/screens/gameplay_screen.dart';
 import 'ui/screens/hub_shell.dart';
@@ -31,6 +32,7 @@ import 'ui/screens/leaderboard_screen.dart';
 import 'ui/screens/login_screen.dart';
 import 'ui/screens/profile_screen.dart';
 import 'ui/screens/register_screen.dart';
+import 'ui/screens/reset_password_screen.dart';
 import 'ui/screens/rescue_screen.dart';
 import 'ui/screens/settings_screen.dart';
 
@@ -255,6 +257,10 @@ Route<dynamic> generateRoute(
       return _fade<void>(settings, const LoginScreen());
     case AppRoutes.register:
       return _fade<void>(settings, const RegisterScreen());
+    case AppRoutes.forgotPassword:
+      return _fade<void>(settings, const ForgotPasswordScreen());
+    case AppRoutes.resetPassword:
+      return _fade<void>(settings, const ResetPasswordScreen());
     case AppRoutes.settings:
       return _fade<void>(settings, const SettingsScreen());
     case AppRoutes.profile:

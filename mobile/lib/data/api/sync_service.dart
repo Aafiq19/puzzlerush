@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../domain/game_mode.dart';
 import '../../domain/game_result.dart';
 import '../../domain/owner_keys.dart';
@@ -21,6 +23,25 @@ class SyncService {
   final AuthRepository _auth;
   final void Function()? onUnauthorized;
   var _flushing = false;
+  var _blocked = false;
+
+  Future<void> blockFlush() async {
+    _blocked = true;
+    while (_flushing) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+  }
+
+  void unblockFlush() {
+    _blocked = false;
+  }
+
+  Future<void> discardOwner(String ownerKey) async {
+    await _pending.deleteForOwner(ownerKey);
+    for (final result in await _pending.pending(ownerKey: ownerKey)) {
+      await _pending.markRejected(result.id);
+    }
+  }
 
   Future<void> onGameOver(GameResult result) async {
     if (result.mode == GameModeId.practice) {
@@ -34,17 +55,20 @@ class SyncService {
   }
 
   Future<void> flush() async {
-    if (_flushing) {
+    if (_blocked || _flushing) {
       return;
     }
     _flushing = true;
     try {
       final session = await _auth.readSession();
-      if (session == null) {
+      if (session == null || _blocked) {
         return;
       }
       final ownerKey = OwnerKeys.fromUsername(session.username);
       for (final result in await _pending.pending(ownerKey: ownerKey)) {
+        if (_blocked) {
+          return;
+        }
         if (result.ownerKey != ownerKey || result.ownerKey == OwnerKeys.guest) {
           continue;
         }

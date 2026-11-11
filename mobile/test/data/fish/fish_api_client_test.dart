@@ -12,7 +12,8 @@ void main() {
     final client = FishApiClient(
       httpClient: MockClient((request) async {
         expect(request.method, 'GET');
-        expect(request.url.toString(), fishApiUrl);
+        expect(request.url.path, '/rescue/puzzle');
+        expect(request.url.host, isNot('marcconrad.com'));
         return http.Response(body, 200, headers: {'content-type': 'text/html'});
       }),
     );

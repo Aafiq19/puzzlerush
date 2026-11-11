@@ -1,4 +1,5 @@
 final usernamePattern = RegExp(r'^[A-Za-z0-9_]{3,32}$');
+final emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
 String? validateUsername(String value) {
   final trimmed = value.trim();
@@ -7,6 +8,17 @@ String? validateUsername(String value) {
   }
   if (!usernamePattern.hasMatch(trimmed)) {
     return 'Use 3–32 letters, digits, or underscores.';
+  }
+  return null;
+}
+
+String? validateEmail(String value, {bool required = false}) {
+  final trimmed = value.trim();
+  if (trimmed.isEmpty) {
+    return required ? 'Enter an email address.' : null;
+  }
+  if (!emailPattern.hasMatch(trimmed) || trimmed.length > 254) {
+    return 'Enter a valid email address.';
   }
   return null;
 }

@@ -2,11 +2,11 @@
 
 ## Overview
 
-A Flutter client owns the main math game, local SQLite, and optional result sync. The university Fish API is used only when a rescue is offered. Our FastAPI service stores users and submitted runs in PostgreSQL.
+A Flutter client owns the main math game, local SQLite, and optional result sync. Rescue images come from our FastAPI service, which is the only caller of the university Fish API. FastAPI also stores users and submitted runs in PostgreSQL.
 
 ```
 Flutter UI → GameController → GameEngine + MathPuzzleGenerator
-           → RescueController → RescuePuzzleRepository → FishApiClient → Fish API
+           → RescueController → RescuePuzzleRepository → FishApiClient → FastAPI → Fish API
                              → RescueQuestionGenerator
            → SyncService → BackendApiClient → FastAPI → PostgreSQL
 ```
@@ -20,9 +20,9 @@ The main game never imports Fish API code. The only link is a `RescueOutcome` re
 | `main.dart`, `app.dart` | Provider wiring, routes, theme |
 | `core/` | Config, theme tokens, shared errors |
 | `domain/` | `GameMode`, `GameState`, `GameEngine`, `MathPuzzleGenerator`, `answer_options`, `RescueQuestionGenerator` |
-| `data/fish/` | `FishApiClient`, JSON parse, PNG decode, rescue cache DAO, `RescuePuzzleRepository` |
+| `data/fish/` | Rescue client for our API, JSON parse, PNG check, rescue cache DAO, `RescuePuzzleRepository` |
 | `data/sqlite_stats_repository.dart` | Local finished-run statistics |
-| `data/backend/` | HTTP client for our API, auth repository, pending sync |
+| `data/api/` | HTTP client for our API, auth repository, pending sync |
 | `state/` | ChangeNotifiers (`GameController`, `RescueController`, profile, auth, leaderboard). Connectivity is a stream in `main.dart`, not a ChangeNotifier. |
 | `ui/screens/`, `ui/widgets/` | Presentation only |
 
@@ -37,6 +37,7 @@ No extra interface layer by default. Pass dependencies through constructors so t
 | `db.py` | Engine / session (from Step 8) |
 | `models.py`, `schemas.py` | Persistence and validation |
 | `security.py` | Password hash and JWT |
+| `fish.py`, `routers/rescue.py` | University Fish API fetch for rescue only |
 | `routers/` | HTTP endpoints |
 
 ## Data flow
@@ -45,7 +46,7 @@ No extra interface layer by default. Pass dependencies through constructors so t
 2. Player taps an option → engine returns a new `GameState` and a `GameEvent`.
 3. UI shows feedback. Continue loads the next puzzle or Game Over.
 4. If the last life would be lost and rescue is unused → offer dialog.
-5. If accepted → rescue route fetches (or uses cache), generates a question from `fish`/`chest`. After the image is decoded, a six-second wall-clock countdown starts. The player answers once.
+5. If accepted → the app asks our API for a rescue puzzle (or uses the SQLite cache). The API fetches the university Fish API. The phone generates a question from `fish`/`chest`. After the image is decoded, a six-second wall-clock countdown starts. The player answers once.
 6. `RescueOutcome` (`succeeded | failed | unavailable | declined`) is popped back. Success sets lives to 1 and continues; otherwise Game Over.
 7. Signed-in runs are written to `pending_sync` and uploaded when connectivity allows.
 

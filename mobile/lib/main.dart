@@ -4,11 +4,11 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 
 import 'app.dart';
-import 'data/backend/auth_repository.dart';
-import 'data/backend/backend_api_client.dart';
-import 'data/backend/pending_sync_repository.dart';
-import 'data/backend/sync_service.dart';
-import 'data/backend/token_store.dart';
+import 'data/api/auth_repository.dart';
+import 'data/api/backend_api_client.dart';
+import 'data/api/pending_sync_repository.dart';
+import 'data/api/sync_service.dart';
+import 'data/api/token_store.dart';
 import 'data/db.dart';
 import 'data/fish/fish_api_client.dart';
 import 'data/fish/rescue_cache_dao.dart';

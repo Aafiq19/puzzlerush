@@ -7,6 +7,7 @@ from app.config import settings
 from app.db import configure_engine, init_db, probe_database
 from app.routers import leaderboard, results
 from app.routers.auth import me_router, router as auth_router
+from app.routers.rescue import router as rescue_router
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +33,7 @@ def create_app() -> FastAPI:
     app.include_router(me_router)
     app.include_router(results.router)
     app.include_router(leaderboard.router)
+    app.include_router(rescue_router)
 
     @app.get("/health")
     def health(response: Response) -> dict[str, str]:

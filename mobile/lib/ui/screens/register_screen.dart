@@ -31,6 +31,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _username = TextEditingController();
   final _password = TextEditingController();
   final _confirm = TextEditingController();
+  final _email = TextEditingController();
   var _obscure = true;
   var _succeeded = false;
   var _shakeSignal = 0;
@@ -41,6 +42,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     _username.dispose();
     _password.dispose();
     _confirm.dispose();
+    _email.dispose();
     super.dispose();
   }
 
@@ -51,7 +53,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
         !(_formKey.currentState?.validate() ?? false)) {
       return;
     }
-    final ok = await auth.register(_username.text.trim(), _password.text);
+    final email = _email.text.trim();
+    final ok = await auth.register(
+      _username.text.trim(),
+      _password.text,
+      email: email.isEmpty ? null : email,
+    );
     if (!mounted) {
       return;
     }
@@ -196,6 +203,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   ),
                                 ),
                                 const SizedBox(height: AppSpacing.xs),
+                                StaggeredEntrance(
+                                  index: 7,
+                                  child: AuthFormField(
+                                    controller: _email,
+                                    label: 'Recovery email',
+                                    textInputAction: TextInputAction.done,
+                                    autofillHints: const [AutofillHints.email],
+                                    validator: (value) =>
+                                        validateEmail(value ?? ''),
+                                    onSubmitted: (_) => _submit(),
+                                  ),
+                                ),
+                                const SizedBox(height: AppSpacing.xxs),
+                                const Text(
+                                  'Optional. Verify it later to recover a forgotten password. You can still sign in if the email is delayed.',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: AppColors.muted,
+                                    fontSize: 13,
+                                    height: 1.4,
+                                  ),
+                                ),
+                                const SizedBox(height: AppSpacing.xs),
                                 Text(
                                   _password.text.length >= 8
                                       ? 'Password length looks good.'
@@ -230,7 +260,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                         ),
                                 ),
                                 StaggeredEntrance(
-                                  index: 7,
+                                  index: 8,
                                   child: PrimaryButton(
                                     label: 'Create account',
                                     busy: auth.busy,
@@ -242,7 +272,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 ),
                                 const SizedBox(height: AppSpacing.xs),
                                 StaggeredEntrance(
-                                  index: 8,
+                                  index: 9,
                                   child: SecondaryButton(
                                     label: 'Already have an account? Sign in',
                                     onPressed: auth.busy

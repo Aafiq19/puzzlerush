@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
-import '../data/backend/backend_api_client.dart';
-import '../data/backend/backend_api_error.dart';
+import '../data/api/backend_api_client.dart';
+import '../data/api/backend_api_error.dart';
 import '../domain/game_mode.dart';
 import '../domain/leaderboard_entry.dart';
 

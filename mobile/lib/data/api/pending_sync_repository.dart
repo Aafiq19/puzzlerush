@@ -36,6 +36,14 @@ class PendingSyncRepository {
     return rows.map(_fromRow).toList();
   }
 
+  Future<void> deleteForOwner(String ownerKey) async {
+    await _db.delete(
+      'pending_sync',
+      where: 'owner_key = ?',
+      whereArgs: [ownerKey],
+    );
+  }
+
   Future<void> markSynced(String clientRunId) async {
     await _db.delete(
       'pending_sync',

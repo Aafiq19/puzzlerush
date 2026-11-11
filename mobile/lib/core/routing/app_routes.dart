@@ -9,5 +9,7 @@ abstract final class AppRoutes {
   static const profile = '/profile';
   static const signIn = '/sign-in';
   static const register = '/register';
+  static const forgotPassword = '/forgot-password';
+  static const resetPassword = '/reset-password';
   static const settings = '/settings';
 }

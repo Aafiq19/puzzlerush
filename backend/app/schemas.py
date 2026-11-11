@@ -13,9 +13,20 @@ class GameMode(StrEnum):
     survival = "survival"
 
 
+EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+def normalize_email(value: str) -> str:
+    cleaned = value.strip().lower()
+    if not EMAIL_PATTERN.fullmatch(cleaned) or len(cleaned) > 254:
+        raise ValueError("Enter a valid email address.")
+    return cleaned
+
+
 class RegisterRequest(BaseModel):
     username: str
     password: str = Field(min_length=8, max_length=72)
+    email: str | None = None
 
     @field_validator("username")
     @classmethod
@@ -24,6 +35,13 @@ class RegisterRequest(BaseModel):
         if not USERNAME_PATTERN.fullmatch(trimmed):
             raise ValueError("username must be 3-32 letters, digits, or underscores")
         return trimmed
+
+    @field_validator("email")
+    @classmethod
+    def email_format(cls, value: str | None) -> str | None:
+        if value is None or not value.strip():
+            return None
+        return normalize_email(value)
 
 
 class LoginRequest(BaseModel):
@@ -35,13 +53,64 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     username: str
+    email: str | None = None
+    email_verified: bool = False
 
 
 class UserOut(BaseModel):
     id: UUID
     username: str
+    email: str | None = None
+    email_verified: bool = False
 
     model_config = {"from_attributes": True}
+
+
+class MessageResponse(BaseModel):
+    message: str
+
+
+class EmailRequest(BaseModel):
+    email: str
+
+    @field_validator("email")
+    @classmethod
+    def email_format(cls, value: str) -> str:
+        return normalize_email(value)
+
+
+class EmailConfirmRequest(BaseModel):
+    email: str
+    code: str = Field(pattern=r"^\d{6}$")
+
+    @field_validator("email")
+    @classmethod
+    def email_format(cls, value: str) -> str:
+        return normalize_email(value)
+
+
+class DeleteAccountRequest(BaseModel):
+    password: str = Field(min_length=8, max_length=72)
+
+
+class PasswordResetRequest(BaseModel):
+    email: str
+
+    @field_validator("email")
+    @classmethod
+    def email_format(cls, value: str) -> str:
+        return normalize_email(value)
+
+
+class PasswordResetConfirmRequest(BaseModel):
+    email: str
+    code: str = Field(pattern=r"^\d{6}$")
+    password: str = Field(min_length=8, max_length=72)
+
+    @field_validator("email")
+    @classmethod
+    def email_format(cls, value: str) -> str:
+        return normalize_email(value)
 
 
 class ResultCreate(BaseModel):

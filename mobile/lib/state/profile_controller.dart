@@ -67,6 +67,13 @@ class ProfileController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> deleteOwnedResults(String ownerKey) async {
+    await _repository.deleteResults(ownerKey: ownerKey);
+    if (_ownerKey == ownerKey) {
+      await load();
+    }
+  }
+
   Future<GameResult> recordRun(GameState state, {String? ownerKey}) async {
     final result = GameResult.fromState(state, ownerKey: ownerKey ?? _ownerKey);
     await _repository.insertResult(result);

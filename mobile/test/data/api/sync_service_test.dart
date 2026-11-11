@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:puzzlerush/data/backend/auth_repository.dart';
-import 'package:puzzlerush/data/backend/backend_api_client.dart';
-import 'package:puzzlerush/data/backend/pending_sync_repository.dart';
-import 'package:puzzlerush/data/backend/sync_service.dart';
-import 'package:puzzlerush/data/backend/token_store.dart';
+import 'package:puzzlerush/data/api/auth_repository.dart';
+import 'package:puzzlerush/data/api/backend_api_client.dart';
+import 'package:puzzlerush/data/api/pending_sync_repository.dart';
+import 'package:puzzlerush/data/api/sync_service.dart';
+import 'package:puzzlerush/data/api/token_store.dart';
 import 'package:puzzlerush/data/db.dart';
 import 'package:puzzlerush/domain/game_mode.dart';
 import 'package:puzzlerush/domain/game_result.dart';
@@ -257,4 +257,41 @@ void main() {
     expect(aliceRow.single['owner_key'], OwnerKeys.account('alice'));
     expect(aliceRow.single['status'], pendingStatus);
   });
+
+  test(
+    'a blocked flush does not upload and discard keeps guest rows',
+    () async {
+      var posts = 0;
+      final api = BackendApiClient(
+        httpClient: MockClient((request) async {
+          posts += 1;
+          return http.Response('{}', 200);
+        }),
+      );
+      await store.write('jwt', 'token');
+      await store.write('username', 'aafiq');
+      final sync = SyncService(pending: pending, api: api, auth: signedIn(api));
+      await pending.enqueue(
+        _run(
+          id: '88888888-8888-4888-8888-888888888888',
+          ownerKey: OwnerKeys.account('aafiq'),
+        ),
+      );
+      await pending.enqueue(
+        _run(
+          id: '99999999-9999-4999-8999-999999999999',
+          ownerKey: OwnerKeys.guest,
+        ),
+      );
+      await sync.blockFlush();
+      await sync.flush();
+      expect(posts, 0);
+      await sync.discardOwner(OwnerKeys.account('aafiq'));
+      expect(
+        await pending.pending(ownerKey: OwnerKeys.account('aafiq')),
+        isEmpty,
+      );
+      expect(await pending.pending(ownerKey: OwnerKeys.guest), hasLength(1));
+    },
+  );
 }

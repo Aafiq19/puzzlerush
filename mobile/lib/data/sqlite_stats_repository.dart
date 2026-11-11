@@ -33,6 +33,15 @@ class SqliteStatsRepository implements StatsRepository {
   }
 
   @override
+  Future<void> deleteResults({required String ownerKey}) async {
+    await _db.delete(
+      'game_results',
+      where: 'owner_key = ?',
+      whereArgs: [ownerKey],
+    );
+  }
+
+  @override
   Future<void> insertResult(GameResult result) async {
     await _db.insert('game_results', {
       'id': result.id,

@@ -18,7 +18,7 @@ Query parameters (both optional; documented at `https://marcconrad.com/uob/fish/
 | `out=json` or `out=csv` | `json` | Response format |
 | `base64=yes` or `base64=no` | `no` | Embed the PNG as base64, or return an image URL |
 
-The client uses JSON with an embedded image so there is no second request to another host.
+FastAPI calls this URL for `GET /rescue/puzzle`. The Flutter app calls only our API, then checks that the returned image is a PNG. JSON with an embedded image avoids a second request to another host.
 
 ## JSON response (confirmed)
 

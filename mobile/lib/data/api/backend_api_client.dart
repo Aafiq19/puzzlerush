@@ -23,12 +23,87 @@ class BackendApiClient {
   final String baseUrl;
   final Duration timeout;
 
-  Future<AuthSession> register(String username, String password) {
-    return _auth('/auth/register', username, password, created: true);
+  Future<AuthSession> register(
+    String username,
+    String password, {
+    String? email,
+  }) {
+    return _auth(
+      '/auth/register',
+      username,
+      password,
+      created: true,
+      email: email,
+    );
   }
 
   Future<AuthSession> login(String username, String password) {
     return _auth('/auth/login', username, password, created: false);
+  }
+
+  Future<void> requestPasswordReset(String email) {
+    return _postMessage('/auth/forgot-password', {
+      'email': email,
+    }, accepted: true);
+  }
+
+  Future<void> confirmPasswordReset({
+    required String email,
+    required String code,
+    required String password,
+  }) {
+    return _postMessage('/auth/reset-password', {
+      'email': email,
+      'code': code,
+      'password': password,
+    });
+  }
+
+  Future<void> requestEmailVerification({
+    required String token,
+    required String email,
+  }) {
+    return _postMessage('/auth/email/request', {'email': email}, token: token);
+  }
+
+  Future<void> addRecoveryEmail({
+    required String token,
+    required String email,
+  }) {
+    return _postMessage('/auth/recovery-email', {'email': email}, token: token);
+  }
+
+  Future<AuthSession> verifyEmail({
+    required String token,
+    required String email,
+    required String code,
+  }) async {
+    final response = await _send(
+      () => _http.post(
+        _uri('/auth/email/confirm'),
+        headers: _jsonHeaders(token),
+        body: jsonEncode({'email': email, 'code': code}),
+      ),
+    );
+    _throwIfFailed(response);
+    return _sessionFromProfile(response.body, token);
+  }
+
+  Future<void> deleteAccount({
+    required String token,
+    required String password,
+  }) async {
+    final response = await _send(
+      () => _http.delete(
+        _uri('/auth/account'),
+        headers: _jsonHeaders(token),
+        body: jsonEncode({'password': password}),
+      ),
+    );
+    if (response.statusCode == 204) {
+      return;
+    }
+    _throwIfFailed(response);
   }
 
   Future<AuthSession> me({required String token}) async {
@@ -36,21 +111,7 @@ class BackendApiClient {
       () => _http.get(_uri('/me'), headers: {'Authorization': 'Bearer $token'}),
     );
     _throwIfFailed(response);
-    final decoded = jsonDecode(response.body);
-    if (decoded is! Map<String, dynamic>) {
-      throw const BackendApiError(
-        BackendApiErrorCode.invalidJson,
-        'Profile response is not a JSON object',
-      );
-    }
-    final name = decoded['username'] as String?;
-    if (name == null || name.isEmpty) {
-      throw const BackendApiError(
-        BackendApiErrorCode.invalidJson,
-        'Profile response missing username',
-      );
-    }
-    return AuthSession(token: token, username: name);
+    return _sessionFromProfile(response.body, token);
   }
 
   Future<void> submitResult(GameResult result, {required String token}) async {
@@ -112,12 +173,17 @@ class BackendApiClient {
     String username,
     String password, {
     required bool created,
+    String? email,
   }) async {
     final response = await _send(
       () => _http.post(
         _uri(path),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'username': username, 'password': password}),
+        body: jsonEncode({
+          'username': username,
+          'password': password,
+          if (email != null && email.isNotEmpty) 'email': email,
+        }),
       ),
     );
     _throwIfFailed(response, created: created);
@@ -136,7 +202,62 @@ class BackendApiClient {
         'Auth response missing access_token',
       );
     }
-    return AuthSession(token: token, username: name);
+    return _sessionFromMap(decoded, token: token, username: name);
+  }
+
+  Future<void> _postMessage(
+    String path,
+    Map<String, Object> body, {
+    String? token,
+    bool accepted = false,
+  }) async {
+    final response = await _send(
+      () => _http.post(
+        _uri(path),
+        headers: _jsonHeaders(token),
+        body: jsonEncode(body),
+      ),
+    );
+    _throwIfFailed(response, accepted: accepted);
+  }
+
+  Map<String, String> _jsonHeaders(String? token) {
+    return {
+      'Content-Type': 'application/json',
+      if (token != null) 'Authorization': 'Bearer $token',
+    };
+  }
+
+  AuthSession _sessionFromProfile(String body, String token) {
+    final decoded = jsonDecode(body);
+    if (decoded is! Map<String, dynamic>) {
+      throw const BackendApiError(
+        BackendApiErrorCode.invalidJson,
+        'Profile response is not a JSON object',
+      );
+    }
+    final name = decoded['username'] as String?;
+    if (name == null || name.isEmpty) {
+      throw const BackendApiError(
+        BackendApiErrorCode.invalidJson,
+        'Profile response missing username',
+      );
+    }
+    return _sessionFromMap(decoded, token: token, username: name);
+  }
+
+  AuthSession _sessionFromMap(
+    Map<String, dynamic> decoded, {
+    required String token,
+    required String username,
+  }) {
+    final email = decoded['email'];
+    return AuthSession(
+      token: token,
+      username: username,
+      recoveryEmail: email is String && email.isNotEmpty ? email : null,
+      recoveryEmailVerified: decoded['email_verified'] == true,
+    );
   }
 
   Future<http.Response> _send(Future<http.Response> Function() request) async {
@@ -154,8 +275,14 @@ class BackendApiClient {
     }
   }
 
-  void _throwIfFailed(http.Response response, {bool created = false}) {
-    if (response.statusCode == 200 || (created && response.statusCode == 201)) {
+  void _throwIfFailed(
+    http.Response response, {
+    bool created = false,
+    bool accepted = false,
+  }) {
+    if (response.statusCode == 200 ||
+        (created && response.statusCode == 201) ||
+        (accepted && response.statusCode == 202)) {
       return;
     }
     final code = switch (response.statusCode) {
@@ -166,9 +293,21 @@ class BackendApiClient {
     };
     throw BackendApiError(
       code,
-      'Backend returned ${response.statusCode}',
+      _errorDetail(response),
       statusCode: response.statusCode,
     );
+  }
+
+  String _errorDetail(http.Response response) {
+    try {
+      final decoded = jsonDecode(response.body);
+      if (decoded is Map<String, dynamic> && decoded['detail'] is String) {
+        return decoded['detail'] as String;
+      }
+    } catch (_) {
+      return 'Backend returned ${response.statusCode}';
+    }
+    return 'Backend returned ${response.statusCode}';
   }
 
   Uri _uri(String path, [Map<String, String>? query]) {

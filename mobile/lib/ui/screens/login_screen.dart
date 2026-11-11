@@ -157,6 +157,20 @@ class _LoginScreenState extends State<LoginScreen> {
                                     onSubmitted: (_) => _submit(),
                                   ),
                                 ),
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: TextButton(
+                                    onPressed: auth.busy
+                                        ? null
+                                        : () {
+                                            Navigator.pushNamed(
+                                              context,
+                                              AppRoutes.forgotPassword,
+                                            );
+                                          },
+                                    child: const Text('Forgot password?'),
+                                  ),
+                                ),
                                 AnimatedSwitcher(
                                   duration: AppMotion.of(
                                     context,

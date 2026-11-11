@@ -2,12 +2,21 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import db as dbmod
+from app.mail import RecordingMailer, get_mailer
 from app.main import app
 from app.models import Base
 
 
 @pytest.fixture
-def client():
+def mailer():
+    box = RecordingMailer()
+    app.dependency_overrides[get_mailer] = lambda: box
+    yield box
+    app.dependency_overrides.pop(get_mailer, None)
+
+
+@pytest.fixture
+def client(mailer: RecordingMailer):
     dbmod.configure_engine("sqlite+pysqlite:///:memory:")
     dbmod.init_db()
     with TestClient(app) as test_client:

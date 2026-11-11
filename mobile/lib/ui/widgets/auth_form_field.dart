@@ -15,6 +15,8 @@ class AuthFormField extends StatelessWidget {
     this.textInputAction,
     this.autofillHints,
     this.formatters,
+    this.keyboardType,
+    this.maxLength,
     this.onSubmitted,
     this.onChanged,
   });
@@ -27,6 +29,8 @@ class AuthFormField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final Iterable<String>? autofillHints;
   final List<TextInputFormatter>? formatters;
+  final TextInputType? keyboardType;
+  final int? maxLength;
   final ValueChanged<String>? onSubmitted;
   final ValueChanged<String>? onChanged;
 
@@ -39,6 +43,8 @@ class AuthFormField extends StatelessWidget {
       autovalidateMode: AutovalidateMode.onUserInteraction,
       textInputAction: textInputAction,
       autofillHints: autofillHints,
+      keyboardType: keyboardType,
+      maxLength: maxLength,
       inputFormatters: formatters,
       onFieldSubmitted: onSubmitted,
       onChanged: onChanged,
@@ -63,6 +69,7 @@ class AuthFormField extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           borderSide: const BorderSide(color: AppColors.primary, width: 1.6),
         ),
+        counterText: maxLength == null ? null : '',
         suffixIcon: onToggleObscure == null
             ? null
             : IconButton(

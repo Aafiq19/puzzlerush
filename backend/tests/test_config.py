@@ -23,6 +23,22 @@ def test_production_rejects_short_secret() -> None:
         Settings(environment="production", jwt_secret="short-secret-value")
 
 
+def test_gmail_smtp_settings_load_from_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SMTP_HOST", "smtp.gmail.com")
+    monkeypatch.setenv("SMTP_PORT", "587")
+    monkeypatch.setenv("SMTP_USERNAME", "sender@gmail.com")
+    monkeypatch.setenv("SMTP_PASSWORD", "app-password-value")
+    monkeypatch.setenv("SMTP_FROM", "sender@gmail.com")
+    monkeypatch.setenv("SMTP_TLS", "true")
+    loaded = Settings(_env_file=None)
+    assert loaded.smtp_host == "smtp.gmail.com"
+    assert loaded.smtp_port == 587
+    assert loaded.smtp_username == "sender@gmail.com"
+    assert loaded.smtp_from == "sender@gmail.com"
+    assert loaded.smtp_tls is True
+    assert loaded.smtp_password == "app-password-value"
+
+
 def test_production_accepts_long_secret() -> None:
     loaded = Settings(
         environment="production",
