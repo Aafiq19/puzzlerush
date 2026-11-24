@@ -82,6 +82,7 @@ void main() {
       );
       await tester.tap(find.widgetWithText(PrimaryButton, 'Play'));
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Practice'));
       await tester.tap(find.text('Practice'));
       await tester.pump();
       await tester.tap(find.text('Continue'));

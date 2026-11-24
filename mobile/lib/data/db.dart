@@ -1,7 +1,7 @@
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
-const appSchemaVersion = 4;
+const appSchemaVersion = 5;
 
 Future<void> createAppSchema(Database db, int version) async {
   await db.execute('''
@@ -14,7 +14,8 @@ Future<void> createAppSchema(Database db, int version) async {
       best_combo INTEGER NOT NULL,
       ended_at TEXT NOT NULL,
       rescue_used INTEGER NOT NULL DEFAULT 0,
-      owner_key TEXT NOT NULL DEFAULT 'guest'
+      owner_key TEXT NOT NULL DEFAULT 'guest',
+      level INTEGER NOT NULL DEFAULT 1
     )
   ''');
   await db.execute('''
@@ -26,6 +27,7 @@ Future<void> createAppSchema(Database db, int version) async {
   await db.insert('local_profile', {'key': 'display_name', 'value': 'Guest'});
   await createRescueCacheTable(db);
   await createPendingSyncTable(db);
+  await createLevelProgressTable(db);
 }
 
 Future<void> upgradeAppSchema(
@@ -52,6 +54,19 @@ Future<void> upgradeAppSchema(
       );
     }
   }
+  if (oldVersion < 5) {
+    if (!await _hasColumn(db, 'game_results', 'level')) {
+      await db.execute(
+        'ALTER TABLE game_results ADD COLUMN level INTEGER NOT NULL DEFAULT 1',
+      );
+    }
+    if (!await _hasColumn(db, 'pending_sync', 'level')) {
+      await db.execute(
+        'ALTER TABLE pending_sync ADD COLUMN level INTEGER NOT NULL DEFAULT 1',
+      );
+    }
+    await createLevelProgressTable(db);
+  }
 }
 
 Future<void> createPendingSyncTable(Database db) async {
@@ -66,9 +81,27 @@ Future<void> createPendingSyncTable(Database db) async {
       rescue_used INTEGER NOT NULL,
       status TEXT NOT NULL,
       attempts INTEGER NOT NULL DEFAULT 0,
-      owner_key TEXT NOT NULL DEFAULT 'guest'
+      owner_key TEXT NOT NULL DEFAULT 'guest',
+      level INTEGER NOT NULL DEFAULT 1
     )
   ''');
+}
+
+Future<void> createLevelProgressTable(Database db) async {
+  await db.execute('''
+    CREATE TABLE IF NOT EXISTS level_progress (
+      owner_key TEXT NOT NULL,
+      level INTEGER NOT NULL,
+      best_score INTEGER NOT NULL,
+      completed INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (owner_key, level)
+    )
+  ''');
+}
+
+Future<bool> _hasColumn(Database db, String table, String column) async {
+  final info = await db.rawQuery('PRAGMA table_info($table)');
+  return info.any((row) => row['name'] == column);
 }
 
 Future<void> createRescueCacheTable(Database db) async {

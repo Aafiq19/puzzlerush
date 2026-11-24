@@ -5,6 +5,7 @@ import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../domain/game_level.dart';
 import '../../domain/game_mode.dart';
 import '../../domain/game_state.dart';
 import '../../state/profile_controller.dart';
@@ -63,7 +64,7 @@ class GameOverScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.xxs),
               Text(
-                state?.mode.name ?? 'PuzzleRush',
+                '${state?.mode.name ?? 'PuzzleRush'} · ${GameLevel.label(state?.level ?? 1)}',
                 style: const TextStyle(color: AppColors.muted),
               ),
               if (isPersonalBest) ...[
@@ -130,7 +131,10 @@ class GameOverScreen extends StatelessWidget {
                     AppRoutes.gameplay,
                     (route) =>
                         route.settings.name == AppRoutes.home || route.isFirst,
-                    arguments: mode,
+                    arguments: PlaySelection(
+                      mode: mode,
+                      level: state?.level ?? GameLevel.minLevel,
+                    ),
                   );
                 },
               ),

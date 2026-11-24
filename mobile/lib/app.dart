@@ -12,6 +12,7 @@ import 'data/api/backend_api_client.dart';
 import 'data/api/sync_service.dart';
 import 'data/api/token_store.dart';
 import 'data/fish/rescue_puzzle_repository.dart';
+import 'domain/game_level.dart';
 import 'domain/game_mode.dart';
 import 'domain/game_state.dart';
 import 'domain/owner_keys.dart';
@@ -190,12 +191,17 @@ Route<dynamic> generateRoute(
     case AppRoutes.modes:
       return _fade<void>(settings, const HubShell());
     case AppRoutes.instructions:
+      final instructions = _playArg(settings);
       return _fade<void>(
         settings,
-        InstructionsScreen(mode: _modeArg(settings)),
+        InstructionsScreen(
+          mode: instructions.mode,
+          level: instructions.level,
+        ),
       );
     case AppRoutes.gameplay:
-      final mode = _modeArg(settings);
+      final play = _playArg(settings);
+      final mode = play.mode;
       if (mode.startingLives != null) {
         final prefetch = rescueSource?.prefetch();
         if (prefetch != null) {
@@ -208,7 +214,11 @@ Route<dynamic> generateRoute(
           builder: (_) {
             if (gameController != null) {
               if (gameController.state.phase == GamePhase.idle) {
-                gameController.start(mode, ownerKey: runOwnerKey);
+                gameController.start(
+                  mode,
+                  ownerKey: runOwnerKey,
+                  level: play.level,
+                );
               }
               return ChangeNotifierProvider<GameController>.value(
                 value: gameController,
@@ -217,7 +227,11 @@ Route<dynamic> generateRoute(
             }
             return ChangeNotifierProvider(
               create: (_) =>
-                  GameController()..start(mode, ownerKey: runOwnerKey),
+                  GameController()..start(
+                    mode,
+                    ownerKey: runOwnerKey,
+                    level: play.level,
+                  ),
               child: const GameplayScreen(),
             );
           },
@@ -293,10 +307,16 @@ Route<T> _fade<T>(RouteSettings settings, Widget child) {
   );
 }
 
-GameModeConfig _modeArg(RouteSettings settings) {
+PlaySelection _playArg(RouteSettings settings) {
   final args = settings.arguments;
-  if (args is GameModeConfig) {
-    return args;
+  if (args is PlaySelection) {
+    return PlaySelection(
+      mode: args.mode,
+      level: GameLevel.clamp(args.level),
+    );
   }
-  return GameModeConfig.puzzleRush;
+  if (args is GameModeConfig) {
+    return PlaySelection(mode: args);
+  }
+  return const PlaySelection(mode: GameModeConfig.puzzleRush);
 }

@@ -29,12 +29,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('How would you like to play?'), findsOneWidget);
-    expect(find.text('Selected mode: Puzzle Rush'), findsOneWidget);
+    expect(find.text('Selected: Level 1 · Puzzle Rush'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Survival'));
     await tester.tap(find.text('Survival'));
     await tester.pump();
 
-    expect(find.text('Selected mode: Survival'), findsOneWidget);
+    expect(find.text('Selected: Level 1 · Survival'), findsOneWidget);
 
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
@@ -50,6 +51,7 @@ void main() {
 
     await tester.tap(find.widgetWithText(PrimaryButton, 'Play'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Practice'));
     await tester.tap(find.text('Practice'));
     await tester.pump();
     await tester.tap(find.text('Continue'));

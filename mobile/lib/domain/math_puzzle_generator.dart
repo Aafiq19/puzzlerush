@@ -11,10 +11,11 @@ class MathPuzzleGenerator {
 
   final Random _random;
 
-  MathPuzzle next({required int round}) {
+  MathPuzzle next({required int round, int level = 1}) {
     final safeRound = round < 1 ? 1 : round;
+    final safeLevel = level < 1 ? 1 : (level > 5 ? 5 : level);
     for (var attempt = 0; attempt < 80; attempt++) {
-      final puzzle = _tryBuild(safeRound);
+      final puzzle = _tryBuild(safeRound, safeLevel);
       if (puzzle != null) {
         return puzzle;
       }
@@ -22,8 +23,9 @@ class MathPuzzleGenerator {
     throw StateError('Failed to generate a valid math puzzle');
   }
 
-  MathPuzzle? _tryBuild(int round) {
-    final op = _opsFor(round)[_random.nextInt(_opsFor(round).length)];
+  MathPuzzle? _tryBuild(int round, int level) {
+    final ops = _opsFor(round, level);
+    final op = ops[_random.nextInt(ops.length)];
     final int a;
     final int b;
     final int answer;
@@ -31,28 +33,28 @@ class MathPuzzleGenerator {
 
     switch (op) {
       case _Op.add:
-        a = _rand(1, _addMax(round));
-        b = _rand(1, _addMax(round));
+        a = _rand(1, _addMax(round, level));
+        b = _rand(1, _addMax(round, level));
         answer = a + b;
         prompt = 'What is $a + $b?';
       case _Op.subtract:
-        a = _rand(1, _addMax(round));
+        a = _rand(1, _addMax(round, level));
         b = _rand(0, a);
         answer = a - b;
         prompt = 'What is $a − $b?';
       case _Op.multiply:
-        a = _rand(1, _mulMax(round));
-        b = _rand(1, _mulMax(round));
+        a = _rand(1, _mulMax(round, level));
+        b = _rand(1, _mulMax(round, level));
         answer = a * b;
         prompt = 'What is $a × $b?';
       case _Op.divide:
-        b = _rand(2, _mulMax(round));
-        answer = _rand(1, _mulMax(round));
+        b = _rand(2, _mulMax(round, level));
+        answer = _rand(1, _mulMax(round, level));
         a = b * answer;
         prompt = 'What is $a ÷ $b?';
       case _Op.missingAdd:
-        a = _rand(1, _addMax(round));
-        answer = _rand(0, _addMax(round));
+        a = _rand(1, _addMax(round, level));
+        answer = _rand(0, _addMax(round, level));
         b = a + answer;
         prompt = 'What number belongs in: $a + ? = $b';
     }
@@ -108,7 +110,22 @@ class MathPuzzleGenerator {
     ];
   }
 
-  List<_Op> _opsFor(int round) {
+  /// Level 1 uses the original round bands. Levels 2 and 3 shift into those
+  /// bands earlier. Levels 4 and 5 raise the caps above the original hard band.
+  List<_Op> _opsFor(int round, int level) {
+    if (level <= 1) {
+      return _opsForRound(round);
+    }
+    if (level == 2) {
+      return _opsForRound(round + 3);
+    }
+    if (level == 3) {
+      return _opsForRound(round + 6);
+    }
+    return _Op.values;
+  }
+
+  List<_Op> _opsForRound(int round) {
     if (round <= 3) {
       return const [_Op.add, _Op.subtract];
     }
@@ -118,7 +135,23 @@ class MathPuzzleGenerator {
     return _Op.values;
   }
 
-  int _addMax(int round) {
+  int _addMax(int round, int level) {
+    if (level <= 1) {
+      return _addMaxRound(round);
+    }
+    if (level == 2) {
+      return _addMaxRound(round + 3);
+    }
+    if (level == 3) {
+      return _addMaxRound(round + 6);
+    }
+    if (level == 4) {
+      return 80;
+    }
+    return 120;
+  }
+
+  int _addMaxRound(int round) {
     if (round <= 3) {
       return 10;
     }
@@ -128,7 +161,23 @@ class MathPuzzleGenerator {
     return 50;
   }
 
-  int _mulMax(int round) {
+  int _mulMax(int round, int level) {
+    if (level <= 1) {
+      return _mulMaxRound(round);
+    }
+    if (level == 2) {
+      return _mulMaxRound(round + 3);
+    }
+    if (level == 3) {
+      return _mulMaxRound(round + 6);
+    }
+    if (level == 4) {
+      return 15;
+    }
+    return 20;
+  }
+
+  int _mulMaxRound(int round) {
     if (round <= 3) {
       return 5;
     }

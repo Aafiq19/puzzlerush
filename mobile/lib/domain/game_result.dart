@@ -14,6 +14,7 @@ class GameResult {
     required this.endedAt,
     this.rescueUsed = false,
     this.ownerKey = OwnerKeys.guest,
+    this.level = 1,
   });
 
   final String id;
@@ -25,6 +26,7 @@ class GameResult {
   final DateTime endedAt;
   final bool rescueUsed;
   final String ownerKey;
+  final int level;
 
   factory GameResult.fromState(
     GameState state, {
@@ -42,6 +44,7 @@ class GameResult {
       endedAt: endedAt ?? DateTime.now().toUtc(),
       rescueUsed: state.rescueUsed,
       ownerKey: ownerKey,
+      level: state.level < 1 ? 1 : state.level,
     );
   }
 }

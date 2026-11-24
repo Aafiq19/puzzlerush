@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../domain/game_engine.dart';
+import '../domain/game_level.dart';
 import '../domain/game_mode.dart';
 import '../domain/game_state.dart';
 import '../domain/math_puzzle_generator.dart';
@@ -31,20 +32,28 @@ class GameController extends ChangeNotifier {
   /// Captured at [start] so a later login/logout cannot reassign the run.
   String ownerKey = OwnerKeys.guest;
 
+  /// Captured at [start] so a later selection cannot change this run.
+  int level = GameLevel.minLevel;
+
   static Timer _defaultTicker(Duration period, void Function() onTick) {
     return Timer.periodic(period, (_) => onTick());
   }
 
-  void start(GameModeConfig mode, {String? ownerKey}) {
+  void start(GameModeConfig mode, {String? ownerKey, int? level}) {
     this.ownerKey = ownerKey ?? OwnerKeys.guest;
+    this.level = GameLevel.clamp(level ?? GameLevel.minLevel);
     _stopTicker();
-    _engine.start(mode: mode, puzzle: _generator.next(round: 1));
+    _engine.start(
+      mode: mode,
+      puzzle: _generator.next(round: 1, level: this.level),
+      level: this.level,
+    );
     _syncTicker();
     notifyListeners();
   }
 
   void restart() {
-    start(state.mode, ownerKey: ownerKey);
+    start(state.mode, ownerKey: ownerKey, level: level);
   }
 
   void selectAnswer(int value) {
@@ -67,7 +76,7 @@ class GameController extends ChangeNotifier {
       return;
     }
     final nextRound = state.round + 1;
-    _engine.continueNext(_generator.next(round: nextRound));
+    _engine.continueNext(_generator.next(round: nextRound, level: level));
     _syncTicker();
     notifyListeners();
   }
@@ -78,7 +87,9 @@ class GameController extends ChangeNotifier {
     }
     _engine.resolveRescue(outcome);
     if (state.phase == GamePhase.showingFeedback) {
-      _engine.continueNext(_generator.next(round: state.round + 1));
+      _engine.continueNext(
+        _generator.next(round: state.round + 1, level: level),
+      );
     }
     _syncTicker();
     notifyListeners();

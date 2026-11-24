@@ -23,6 +23,7 @@ class PendingSyncRepository {
       'status': pendingStatus,
       'attempts': 0,
       'owner_key': result.ownerKey,
+      'level': result.level < 1 ? 1 : result.level,
     }, conflictAlgorithm: ConflictAlgorithm.ignore);
   }
 
@@ -79,6 +80,7 @@ class PendingSyncRepository {
       endedAt: DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
       rescueUsed: (row['rescue_used'] as int) == 1,
       ownerKey: row['owner_key'] as String? ?? 'guest',
+      level: row['level'] is int ? row['level'] as int : 1,
     );
   }
 }

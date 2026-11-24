@@ -36,6 +36,16 @@ void main() {
     controller.dispose();
   });
 
+  test('start captures level and restart keeps it', () {
+    controller.start(GameModeConfig.survival, level: 4);
+    expect(controller.level, 4);
+    expect(controller.state.level, 4);
+    controller.restart();
+    expect(controller.level, 4);
+    expect(controller.state.level, 4);
+    expect(controller.state.round, 1);
+  });
+
   test('start captures ownerKey and restart keeps it', () {
     controller.start(
       GameModeConfig.practice,

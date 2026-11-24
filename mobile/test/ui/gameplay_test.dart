@@ -37,6 +37,7 @@ void main() {
     await tester.pumpWidget(PuzzleRushApp(gameController: controller));
     await tester.tap(find.widgetWithText(PrimaryButton, 'Play'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Practice'));
     await tester.tap(find.text('Practice'));
     await tester.pump();
     await tester.tap(find.text('Continue'));
@@ -77,6 +78,7 @@ void main() {
     await tester.pumpWidget(PuzzleRushApp(gameController: controller));
     await tester.tap(find.widgetWithText(PrimaryButton, 'Play'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Practice'));
     await tester.tap(find.text('Practice'));
     await tester.pump();
     await tester.tap(find.text('Continue'));

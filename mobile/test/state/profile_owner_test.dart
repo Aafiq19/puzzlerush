@@ -89,6 +89,58 @@ void main() {
       await profile.setActiveOwner(OwnerKeys.account('alice'));
       expect(profile.stats.gamesPlayed, 1);
       expect(profile.stats.bestScore, 300);
+      expect(profile.isLevelUnlocked(2), isTrue);
+      expect(profile.isLevelUnlocked(1), isTrue);
     },
   );
+
+  test('practice does not unlock the next level', () async {
+    final profile = ProfileController.memory();
+    await profile.load();
+    await profile.recordRun(
+      GameState(
+        mode: GameModeConfig.practice,
+        phase: GamePhase.gameOver,
+        round: 10,
+        score: 1500,
+        comboStreak: 0,
+        bestCombo: 10,
+        correctCount: 10,
+        attemptedCount: 10,
+        level: 1,
+      ),
+    );
+    expect(profile.isLevelUnlocked(2), isFalse);
+
+    await profile.recordRun(
+      GameState(
+        mode: GameModeConfig.puzzleRush,
+        phase: GamePhase.gameOver,
+        round: 10,
+        score: 299,
+        comboStreak: 0,
+        bestCombo: 2,
+        correctCount: 2,
+        attemptedCount: 10,
+        level: 1,
+      ),
+    );
+    expect(profile.isLevelUnlocked(2), isFalse);
+
+    await profile.recordRun(
+      const GameState(
+        mode: GameModeConfig.puzzleRush,
+        phase: GamePhase.gameOver,
+        round: 10,
+        score: 300,
+        comboStreak: 0,
+        bestCombo: 2,
+        correctCount: 2,
+        attemptedCount: 10,
+        level: 1,
+      ),
+    );
+    expect(profile.isLevelUnlocked(2), isTrue);
+    expect(profile.isLevelUnlocked(3), isFalse);
+  });
 }

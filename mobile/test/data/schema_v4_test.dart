@@ -11,15 +11,19 @@ void main() {
     databaseFactory = databaseFactoryFfi;
   });
 
-  test('fresh database creates v4 tables with owner_key', () async {
+  test('fresh database creates v5 tables with owner_key and level', () async {
     final db = await openAppDatabase(path: inMemoryDatabasePath);
     addTearDown(db.close);
 
-    expect(await db.getVersion(), 4);
+    expect(await db.getVersion(), 5);
     final resultInfo = await db.rawQuery('PRAGMA table_info(game_results)');
     final pendingInfo = await db.rawQuery('PRAGMA table_info(pending_sync)');
+    final progressInfo = await db.rawQuery('PRAGMA table_info(level_progress)');
     expect(resultInfo.any((row) => row['name'] == 'owner_key'), isTrue);
+    expect(resultInfo.any((row) => row['name'] == 'level'), isTrue);
     expect(pendingInfo.any((row) => row['name'] == 'owner_key'), isTrue);
+    expect(pendingInfo.any((row) => row['name'] == 'level'), isTrue);
+    expect(progressInfo.any((row) => row['name'] == 'completed'), isTrue);
   });
 
   test(
@@ -100,13 +104,14 @@ void main() {
 
       final v4 = await openAppDatabase(path: path);
       addTearDown(v4.close);
-      expect(await v4.getVersion(), 4);
+      expect(await v4.getVersion(), 5);
 
       final results = await v4.query('game_results');
       expect(results, hasLength(1));
       expect(results.single['id'], 'legacy-run');
       expect(results.single['score'], 250);
       expect(results.single['owner_key'], 'guest');
+      expect(results.single['level'], 1);
 
       final pending = await v4.query('pending_sync');
       expect(pending, hasLength(1));
@@ -114,6 +119,94 @@ void main() {
       expect(pending.single['attempts'], 3);
       expect(pending.single['status'], 'pending');
       expect(pending.single['owner_key'], 'guest');
+      expect(pending.single['level'], 1);
     },
   );
+
+  test('v4 databases keep existing rows and default them to level 1', () async {
+    final path = p.join(
+      Directory.systemTemp.path,
+      'puzzlerush_v4_${DateTime.now().microsecondsSinceEpoch}.db',
+    );
+    addTearDown(() async {
+      final file = File(path);
+      if (await file.exists()) {
+        await file.delete();
+      }
+    });
+
+    final v4 = await databaseFactory.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 4,
+        onCreate: (db, version) async {
+          await db.execute('''
+            CREATE TABLE game_results (
+              id TEXT PRIMARY KEY,
+              mode TEXT NOT NULL,
+              score INTEGER NOT NULL,
+              correct INTEGER NOT NULL,
+              attempted INTEGER NOT NULL,
+              best_combo INTEGER NOT NULL,
+              ended_at TEXT NOT NULL,
+              rescue_used INTEGER NOT NULL DEFAULT 0,
+              owner_key TEXT NOT NULL DEFAULT 'guest'
+            )
+          ''');
+          await db.execute('''
+            CREATE TABLE local_profile (
+              key TEXT PRIMARY KEY,
+              value TEXT NOT NULL
+            )
+          ''');
+          await db.execute('''
+            CREATE TABLE pending_sync (
+              client_run_id TEXT PRIMARY KEY,
+              mode TEXT NOT NULL,
+              score INTEGER NOT NULL,
+              correct INTEGER NOT NULL,
+              attempted INTEGER NOT NULL,
+              best_combo INTEGER NOT NULL,
+              rescue_used INTEGER NOT NULL,
+              status TEXT NOT NULL,
+              attempts INTEGER NOT NULL DEFAULT 0,
+              owner_key TEXT NOT NULL DEFAULT 'guest'
+            )
+          ''');
+          await db.execute('''
+            CREATE TABLE rescue_cache (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              image BLOB NOT NULL,
+              fish INTEGER NOT NULL,
+              chest INTEGER NOT NULL,
+              image_hash TEXT NOT NULL UNIQUE,
+              fetched_at TEXT NOT NULL
+            )
+          ''');
+        },
+      ),
+    );
+    await v4.insert('game_results', {
+      'id': 'kept-run',
+      'mode': 'puzzleRush',
+      'score': 100,
+      'correct': 1,
+      'attempted': 1,
+      'best_combo': 1,
+      'ended_at': '2026-01-01T00:00:00.000Z',
+      'rescue_used': 0,
+      'owner_key': 'user:alice',
+    });
+    await v4.close();
+
+    final v5 = await openAppDatabase(path: path);
+    addTearDown(v5.close);
+    expect(await v5.getVersion(), 5);
+    final results = await v5.query('game_results');
+    expect(results.single['id'], 'kept-run');
+    expect(results.single['owner_key'], 'user:alice');
+    expect(results.single['level'], 1);
+    final progress = await v5.query('level_progress');
+    expect(progress, isEmpty);
+  });
 }

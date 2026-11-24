@@ -30,6 +30,7 @@ class GameEngine {
   EngineResult start({
     required GameModeConfig mode,
     required MathPuzzle puzzle,
+    int level = 1,
   }) {
     _state = GameState(
       mode: mode,
@@ -43,6 +44,7 @@ class GameEngine {
       lives: mode.startingLives,
       remainingSeconds: mode.timeLimitSeconds,
       puzzle: puzzle,
+      level: level < 1 ? 1 : level,
     );
     return EngineResult(state: _state);
   }

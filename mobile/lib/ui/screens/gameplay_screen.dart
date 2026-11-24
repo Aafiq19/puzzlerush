@@ -549,8 +549,9 @@ String formatClock(int? seconds) {
 
 String roundLabel(GameState state) {
   final limit = state.mode.roundLimit;
+  final level = 'Level ${state.level}';
   if (limit != null) {
-    return '${state.mode.name}  ·  Round ${state.round} of $limit';
+    return '$level  ·  ${state.mode.name}  ·  Round ${state.round} of $limit';
   }
-  return '${state.mode.name}  ·  Round ${state.round}';
+  return '$level  ·  ${state.mode.name}  ·  Round ${state.round}';
 }

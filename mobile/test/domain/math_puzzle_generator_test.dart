@@ -53,6 +53,65 @@ void main() {
     }
   });
 
+  test('level 1 round 1 stays on addition and subtraction', () {
+    final generator = MathPuzzleGenerator(random: Random(4));
+    for (var i = 0; i < 40; i++) {
+      final prompt = generator.next(round: 1, level: 1).prompt;
+      expect(prompt.contains('×'), isFalse);
+      expect(prompt.contains('÷'), isFalse);
+      expect(prompt.contains('belongs'), isFalse);
+    }
+  });
+
+  test('level 2 starts with multiplication and not division', () {
+    final generator = MathPuzzleGenerator(random: Random(5));
+    var seenMultiply = 0;
+    for (var i = 0; i < 80; i++) {
+      final prompt = generator.next(round: 1, level: 2).prompt;
+      expect(prompt.contains('÷'), isFalse);
+      expect(prompt.contains('belongs'), isFalse);
+      if (prompt.contains('×')) {
+        seenMultiply++;
+      }
+    }
+    expect(seenMultiply, greaterThan(0));
+  });
+
+  test('level 3 can use division on the first puzzle', () {
+    final generator = MathPuzzleGenerator(random: Random(8));
+    var seenDivide = 0;
+    for (var i = 0; i < 200; i++) {
+      final puzzle = generator.next(round: 1, level: 3);
+      final match = RegExp(
+        r'What is (\d+) ÷ (\d+)\?',
+      ).firstMatch(puzzle.prompt);
+      if (match == null) {
+        continue;
+      }
+      seenDivide++;
+      expect(int.parse(match.group(1)!) % int.parse(match.group(2)!), 0);
+    }
+    expect(seenDivide, greaterThan(0));
+  });
+
+  test('level 5 addition can use numbers above the original cap', () {
+    final generator = MathPuzzleGenerator(random: Random(2));
+    var seenLarge = 0;
+    for (var i = 0; i < 120; i++) {
+      final prompt = generator.next(round: 1, level: 5).prompt;
+      final match = RegExp(r'What is (\d+) \+ (\d+)\?').firstMatch(prompt);
+      if (match == null) {
+        continue;
+      }
+      final a = int.parse(match.group(1)!);
+      final b = int.parse(match.group(2)!);
+      if (a > 50 || b > 50) {
+        seenLarge++;
+      }
+    }
+    expect(seenLarge, greaterThan(0));
+  });
+
   test('the same seed repeats the first puzzle', () {
     final a = MathPuzzleGenerator(random: Random(11)).next(round: 1);
     final b = MathPuzzleGenerator(random: Random(11)).next(round: 1);

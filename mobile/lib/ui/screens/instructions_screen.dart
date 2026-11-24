@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../domain/game_level.dart';
 import '../../domain/game_mode.dart';
 import '../widgets/app_header.dart';
 import '../widgets/primary_button.dart';
@@ -10,9 +11,14 @@ import '../widgets/rush_card.dart';
 import '../widgets/stat_card.dart';
 
 class InstructionsScreen extends StatelessWidget {
-  const InstructionsScreen({super.key, required this.mode});
+  const InstructionsScreen({
+    super.key,
+    required this.mode,
+    this.level = GameLevel.minLevel,
+  });
 
   final GameModeConfig mode;
+  final int level;
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +50,19 @@ class InstructionsScreen extends StatelessWidget {
                         fontSize: 32,
                         fontWeight: FontWeight.w700,
                       ),
+                    ),
+                    const SizedBox(height: AppSpacing.xxs),
+                    Text(
+                      GameLevel.label(level),
+                      style: const TextStyle(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.xxs),
+                    Text(
+                      GameLevel.summary(level),
+                      style: const TextStyle(color: AppColors.muted, height: 1.4),
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Row(
@@ -89,7 +108,7 @@ class InstructionsScreen extends StatelessWidget {
                   Navigator.pushNamed(
                     context,
                     AppRoutes.gameplay,
-                    arguments: mode,
+                    arguments: PlaySelection(mode: mode, level: level),
                   );
                 },
               ),

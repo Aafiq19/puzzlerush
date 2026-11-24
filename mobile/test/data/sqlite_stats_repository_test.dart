@@ -102,4 +102,63 @@ void main() {
       'alice',
     );
   });
+
+  test('stores the run level and keeps level progress per owner', () async {
+    final db = await openAppDatabase(path: inMemoryDatabasePath);
+    addTearDown(db.close);
+    final repo = SqliteStatsRepository(db);
+    await repo.insertResult(
+      GameResult(
+        id: 'lvl',
+        mode: GameModeId.survival,
+        score: 300,
+        correct: 2,
+        attempted: 3,
+        bestCombo: 2,
+        endedAt: DateTime.utc(2026, 2, 1),
+        ownerKey: OwnerKeys.account('alice'),
+        level: 2,
+      ),
+    );
+    expect(
+      (await repo.allResults(ownerKey: OwnerKeys.account('alice'))).single.level,
+      2,
+    );
+
+    await repo.recordLevelAttempt(
+      ownerKey: OwnerKeys.guest,
+      level: 1,
+      score: 1000,
+      completed: false,
+    );
+    await repo.recordLevelAttempt(
+      ownerKey: OwnerKeys.account('alice'),
+      level: 1,
+      score: 300,
+      completed: true,
+    );
+    await repo.recordLevelAttempt(
+      ownerKey: OwnerKeys.account('alice'),
+      level: 1,
+      score: 100,
+      completed: false,
+    );
+
+    final guest = await repo.levelProgress(ownerKey: OwnerKeys.guest);
+    expect(guest.single.completed, isFalse);
+    expect(guest.single.bestScore, 1000);
+
+    final alice = await repo.levelProgress(
+      ownerKey: OwnerKeys.account('alice'),
+    );
+    expect(alice.single.completed, isTrue);
+    expect(alice.single.bestScore, 300);
+
+    await repo.deleteResults(ownerKey: OwnerKeys.account('alice'));
+    expect(
+      await repo.levelProgress(ownerKey: OwnerKeys.account('alice')),
+      isEmpty,
+    );
+    expect(await repo.levelProgress(ownerKey: OwnerKeys.guest), hasLength(1));
+  });
 }

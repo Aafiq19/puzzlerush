@@ -136,7 +136,7 @@ void main() {
     await tester.ensureVisible(find.text('Survival'));
     await tester.tap(find.text('Survival'));
     await tester.pump();
-    expect(find.text('Selected mode: Survival'), findsOneWidget);
+    expect(find.text('Selected: Level 1 · Survival'), findsOneWidget);
     final selected = tester
         .widgetList<RushCard>(_modeCards)
         .where((card) => card.selected)

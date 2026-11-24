@@ -31,6 +31,7 @@ class GameState {
     this.gameOverReason,
     this.phaseBeforePause,
     this.rescueUsed = false,
+    this.level = 1,
   });
 
   final GameModeConfig mode;
@@ -50,6 +51,7 @@ class GameState {
   final GameOverReason? gameOverReason;
   final GamePhase? phaseBeforePause;
   final bool rescueUsed;
+  final int level;
 
   bool get hasLives => lives != null;
 
@@ -79,6 +81,7 @@ class GameState {
     GamePhase? phaseBeforePause,
     bool clearPhaseBeforePause = false,
     bool? rescueUsed,
+    int? level,
   }) {
     return GameState(
       mode: mode ?? this.mode,
@@ -110,6 +113,7 @@ class GameState {
           ? null
           : (phaseBeforePause ?? this.phaseBeforePause),
       rescueUsed: rescueUsed ?? this.rescueUsed,
+      level: level ?? this.level,
     );
   }
 }

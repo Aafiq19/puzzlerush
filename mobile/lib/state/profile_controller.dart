@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../data/stats_repository.dart';
+import '../domain/game_level.dart';
 import '../domain/game_result.dart';
 import '../domain/game_state.dart';
 import '../domain/owner_keys.dart';
@@ -32,6 +33,7 @@ class ProfileController extends ChangeNotifier {
   List<GameResult> _history = const [];
   var _loaded = false;
   var _ownerKey = OwnerKeys.guest;
+  var _completedLevels = <int>{};
 
   LocalStats get stats => _stats;
   PerformanceSummary get summary => _summary;
@@ -39,6 +41,14 @@ class ProfileController extends ChangeNotifier {
   List<GameResult> get scoreHistory => _history;
   bool get isLoaded => _loaded;
   String get ownerKey => _ownerKey;
+  Set<int> get completedLevels => Set.unmodifiable(_completedLevels);
+
+  bool isLevelUnlocked(int level) {
+    return GameLevel.isUnlocked(
+      level: level,
+      completedLevels: _completedLevels,
+    );
+  }
 
   Future<void> setActiveOwner(String ownerKey) async {
     if (_ownerKey == ownerKey && _loaded) {
@@ -61,6 +71,11 @@ class ProfileController extends ChangeNotifier {
       sfxEnabled: await _repository.sfxEnabled(),
     );
     _summary = PerformanceSummary.fromResults(all);
+    final progress = await _repository.levelProgress(ownerKey: _ownerKey);
+    _completedLevels = {
+      for (final row in progress)
+        if (row.completed) row.level,
+    };
     _recent = await _repository.recentResults(ownerKey: _ownerKey);
     _history = all.length > 30 ? all.sublist(all.length - 30) : all;
     _loaded = true;
@@ -77,6 +92,16 @@ class ProfileController extends ChangeNotifier {
   Future<GameResult> recordRun(GameState state, {String? ownerKey}) async {
     final result = GameResult.fromState(state, ownerKey: ownerKey ?? _ownerKey);
     await _repository.insertResult(result);
+    await _repository.recordLevelAttempt(
+      ownerKey: result.ownerKey,
+      level: GameLevel.clamp(result.level),
+      score: result.score,
+      completed: GameLevel.completes(
+        level: result.level,
+        score: result.score,
+        mode: result.mode,
+      ),
+    );
     await load();
     return result;
   }
