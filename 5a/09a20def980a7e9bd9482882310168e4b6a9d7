@@ -1,0 +1,72 @@
+mobile/lib/ui/screens/register_screen.dart
+  s_07c8aed1b0cdc2::t_96db7495dbee67 14
+  s_07c8aed1b0cdc2::t_47ee325c210e5f 95
+mobile/lib/ui/screens/leaderboard_screen.dart
+  s_07c8aed1b0cdc2::t_8fa21c8808eddc 13
+  s_07c8aed1b0cdc2::t_915c23336deccf 25
+mobile/lib/ui/screens/profile_screen.dart
+  s_07c8aed1b0cdc2::t_3cf22017abdb53 13
+  s_07c8aed1b0cdc2::t_fadafc5b931054 127
+mobile/lib/ui/screens/instructions_screen.dart
+  s_07c8aed1b0cdc2::t_ef3717bb4950fa 9
+  s_07c8aed1b0cdc2::t_8e66ac121fb0bc 26
+mobile/test/widget_test.dart
+  s_07c8aed1b0cdc2::t_3138ec646e2c49 24
+  s_07c8aed1b0cdc2::t_60742c24b743c7 10
+  s_07c8aed1b0cdc2::t_d5d5e4f47b4972 22-23
+mobile/lib/ui/screens/mode_select_screen.dart
+  s_07c8aed1b0cdc2::t_2d25359d694b09 11
+  s_07c8aed1b0cdc2::t_05fab37b9f14c7 32
+mobile/lib/ui/screens/rescue_screen.dart
+  s_07c8aed1b0cdc2::t_c40ced68adeaec 116-117
+  s_07c8aed1b0cdc2::t_f825ea107eb031 11
+mobile/lib/ui/screens/settings_screen.dart
+  s_07c8aed1b0cdc2::t_a256ddb7f1f3ce 12
+  s_07c8aed1b0cdc2::t_39cd63a184618e 23
+mobile/lib/ui/widgets/rush_backdrop.dart
+  s_07c8aed1b0cdc2::t_6d9547ed901c0f 1-70
+mobile/lib/ui/screens/progress_screen.dart
+  s_07c8aed1b0cdc2::t_54b07596958759 71
+  s_07c8aed1b0cdc2::t_d78a2324aecade 12
+mobile/lib/ui/screens/game_over_screen.dart
+  s_07c8aed1b0cdc2::t_e2cda98aca88ed 13
+  s_07c8aed1b0cdc2::t_115481a1fbb61e 36
+mobile/lib/ui/screens/gameplay_screen.dart
+  s_07c8aed1b0cdc2::t_9dd2e87f205a10 164-165
+  s_07c8aed1b0cdc2::t_2b6bc61fa28d88 18
+mobile/pubspec.yaml
+  s_07c8aed1b0cdc2::t_ff61de310baa5a 72
+mobile/lib/ui/screens/forgot_password_screen.dart
+  s_07c8aed1b0cdc2::t_9b83604b948b83 60
+  s_07c8aed1b0cdc2::t_9e56864060b45a 11
+mobile/lib/ui/screens/reset_password_screen.dart
+  s_07c8aed1b0cdc2::t_6441a1c0cde031 107
+  s_07c8aed1b0cdc2::t_fd89373936d4c1 12
+mobile/lib/ui/screens/home_screen.dart
+  s_07c8aed1b0cdc2::t_1ea85dc7b15ee3 28
+  s_07c8aed1b0cdc2::t_0bdfb7ea3702a9 12
+mobile/lib/ui/screens/login_screen.dart
+  s_07c8aed1b0cdc2::t_996702bcfff6e4 76
+  s_07c8aed1b0cdc2::t_26f658a49c0983 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5a09a20def980a7e9bd9482882310168e4b6a9d7",
+  "prompts": {},
+  "humans": {
+    "h_41aee29aa55585": {
+      "author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_07c8aed1b0cdc2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2a4a44b1-79a3-41e3-92fb-2ade4dc1a9b4",
+        "model": "grok-4.7"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
