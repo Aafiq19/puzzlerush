@@ -1,0 +1,126 @@
+mobile/test/data/sqlite_stats_repository_test.dart
+  s_07c8aed1b0cdc2::t_f90e258a46c958 105-163
+mobile/lib/domain/game_state.dart
+  s_07c8aed1b0cdc2::t_ff004af354e7ac 54
+  s_07c8aed1b0cdc2::t_201f570406de5d 34
+  s_07c8aed1b0cdc2::t_d26584598a4cae 84
+  s_07c8aed1b0cdc2::t_d1f1fa9c8f0a1e 116
+mobile/lib/state/game_controller.dart
+  s_07c8aed1b0cdc2::t_5bc5e9b1c86b5c 35-37
+  s_07c8aed1b0cdc2::t_4fc83597e86836 42,44,46-50,56
+  s_07c8aed1b0cdc2::t_4198bcfc6ebc26 6
+  s_07c8aed1b0cdc2::t_7a0752130f0573 79
+  s_07c8aed1b0cdc2::t_a229d7ff8d579d 90-92
+mobile/lib/domain/math_puzzle_generator.dart
+  s_07c8aed1b0cdc2::t_111ad818b51730 56-57
+  s_07c8aed1b0cdc2::t_0781fb65715d80 113-128,138-154,164-180
+  s_07c8aed1b0cdc2::t_6d3445d6106fdd 41
+  s_07c8aed1b0cdc2::t_bca170d1d8645a 46-47
+  s_07c8aed1b0cdc2::t_a8066f2ad3dbec 51-52
+  s_07c8aed1b0cdc2::t_b8a8f38d005f89 14,16,18,26-28
+  s_07c8aed1b0cdc2::t_cf8b51b6595403 36-37
+mobile/lib/ui/screens/game_over_screen.dart
+  s_07c8aed1b0cdc2::t_65f64e976e0395 8
+  s_07c8aed1b0cdc2::t_5b9e481a1f4881 67
+  s_07c8aed1b0cdc2::t_d2919d5535f10d 134-137
+mobile/lib/data/stats_repository.dart
+  s_07c8aed1b0cdc2::t_34f04304e2fbc0 1
+  s_07c8aed1b0cdc2::t_fce375eb62d674 97-146
+  s_07c8aed1b0cdc2::t_c4099a671d1d09 44-45
+  s_07c8aed1b0cdc2::t_ae41e6e8677b7c 18-24
+mobile/test/state/profile_owner_test.dart
+  s_07c8aed1b0cdc2::t_eb452bbc12844a 92-93,96-145
+mobile/test/widget_test.dart
+  s_07c8aed1b0cdc2::t_587b8ced97c4e7 54
+  s_07c8aed1b0cdc2::t_0271037140c811 32
+  s_07c8aed1b0cdc2::t_19e9ad4e51e126 34
+  s_07c8aed1b0cdc2::t_554f30e7a1324a 38
+mobile/lib/data/sqlite_stats_repository.dart
+  s_07c8aed1b0cdc2::t_836bc919933574 234
+  s_07c8aed1b0cdc2::t_43919696e1ef2b 62,66-118
+  s_07c8aed1b0cdc2::t_e0d37ae6d62ffd 3
+  s_07c8aed1b0cdc2::t_6ed4d24be333e1 43-47
+  s_07c8aed1b0cdc2::t_fe251c6049e5a1 119
+mobile/lib/ui/screens/mode_select_screen.dart
+  s_07c8aed1b0cdc2::t_d4d4742590e2f6 25,29-30
+  s_07c8aed1b0cdc2::t_7ea4dbefd31c19 53,89
+  s_07c8aed1b0cdc2::t_af9753171c7061 116-181
+  s_07c8aed1b0cdc2::t_8d98428058060c 94,104
+  s_07c8aed1b0cdc2::t_04f9a33b81e994 2,7,9
+  s_07c8aed1b0cdc2::t_e34890f0fdbc80 43-52,54-69,71-88,90
+mobile/test/ui/gameplay_test.dart
+  s_07c8aed1b0cdc2::t_04fef3212dd0eb 40,81
+mobile/lib/data/db.dart
+  s_07c8aed1b0cdc2::t_61f9cac39c7eca 4
+  s_07c8aed1b0cdc2::t_251fd8d8b04b46 84-85,90-105
+  s_07c8aed1b0cdc2::t_74ef7724d6b5b0 17-18
+  s_07c8aed1b0cdc2::t_932c1344c4153e 30
+  s_07c8aed1b0cdc2::t_3b62a18bb2387e 57-69
+  s_07c8aed1b0cdc2::t_280f8e9569d020 106
+mobile/lib/state/profile_controller.dart
+  s_07c8aed1b0cdc2::t_c0b9e6b1dbdc78 36
+  s_07c8aed1b0cdc2::t_8b3a329a7f0fb3 44-51
+  s_07c8aed1b0cdc2::t_f18a594fb957c3 95-104
+  s_07c8aed1b0cdc2::t_40a5b12fbb258f 74-78
+  s_07c8aed1b0cdc2::t_075ecd2a6f3e3d 4
+mobile/lib/domain/game_level.dart
+  s_07c8aed1b0cdc2::t_e641e548711c36 1-94
+mobile/lib/domain/game_engine.dart
+  s_07c8aed1b0cdc2::t_2efd0a53c924fe 33,47
+mobile/test/data/schema_v4_test.dart
+  s_07c8aed1b0cdc2::t_60484b2e251c8a 14,18,21,23,25-26
+  s_07c8aed1b0cdc2::t_2688c743fcf795 107
+  s_07c8aed1b0cdc2::t_c97e9cdf2e272c 122,125-211
+  s_07c8aed1b0cdc2::t_4cfd3e85fee135 114
+mobile/test/ui/audio_settings_p5_test.dart
+  s_07c8aed1b0cdc2::t_87481650b40178 85
+mobile/test/ui/visual_consistency_p34_test.dart
+  s_07c8aed1b0cdc2::t_d7ee365ba08c74 139
+mobile/lib/ui/screens/instructions_screen.dart
+  s_07c8aed1b0cdc2::t_dc09c2bd5490be 6
+  s_07c8aed1b0cdc2::t_5fbe7da1bb13aa 14-18,21
+  s_07c8aed1b0cdc2::t_804547e7a18305 54-66
+  s_07c8aed1b0cdc2::t_bebafbeb598877 111
+mobile/lib/ui/screens/gameplay_screen.dart
+  s_07c8aed1b0cdc2::t_842ac928fc4030 552,554,556
+mobile/lib/data/api/pending_sync_repository.dart
+  s_07c8aed1b0cdc2::t_3e217f54e89e5f 83
+  s_07c8aed1b0cdc2::t_1d6e7c33730538 26
+mobile/test/domain/math_puzzle_generator_test.dart
+  s_07c8aed1b0cdc2::t_2c8aadc8631104 56-114
+mobile/test/ui/level_select_test.dart
+  s_07c8aed1b0cdc2::t_ed80dec249116e 1-20
+mobile/test/state/game_controller_test.dart
+  s_07c8aed1b0cdc2::t_690a035440a82e 39-48
+mobile/lib/domain/game_result.dart
+  s_07c8aed1b0cdc2::t_33eb4b0326ca9e 29
+  s_07c8aed1b0cdc2::t_855fa512e85cac 47
+  s_07c8aed1b0cdc2::t_376a93496716c7 17
+mobile/lib/app.dart
+  s_07c8aed1b0cdc2::t_07b3ec523e0fd8 194,197-200,203-204
+  s_07c8aed1b0cdc2::t_1cddc2d6b31685 230-234
+  s_07c8aed1b0cdc2::t_1fedab048a2258 217-221
+  s_07c8aed1b0cdc2::t_249aff702722b6 15
+  s_07c8aed1b0cdc2::t_8378836a3d8a60 310,312-317,319,321
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "47db78e3b4d5ef6625f428d9f45167fd4a38951d",
+  "prompts": {},
+  "humans": {
+    "h_41aee29aa55585": {
+      "author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_07c8aed1b0cdc2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2a4a44b1-79a3-41e3-92fb-2ade4dc1a9b4",
+        "model": "grok-4.7"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
