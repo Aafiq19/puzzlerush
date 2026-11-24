@@ -9,6 +9,7 @@ import '../../domain/game_mode.dart';
 import '../../state/hub_tab_controller.dart';
 import '../../state/profile_controller.dart';
 import '../widgets/app_header.dart';
+import '../widgets/rush_backdrop.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/progress_charts.dart';
@@ -67,7 +68,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
     final history = profile.scoreHistory;
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final animateCharts = _chartNonce > 0 && !reduceMotion;
-    return Scaffold(
+    return RushScaffold(
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

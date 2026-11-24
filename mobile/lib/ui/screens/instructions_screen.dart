@@ -6,6 +6,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../domain/game_level.dart';
 import '../../domain/game_mode.dart';
 import '../widgets/app_header.dart';
+import '../widgets/rush_backdrop.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/rush_card.dart';
 import '../widgets/stat_card.dart';
@@ -22,7 +23,7 @@ class InstructionsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return RushScaffold(
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

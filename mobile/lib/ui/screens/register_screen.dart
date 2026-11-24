@@ -11,6 +11,7 @@ import '../../state/auth_controller.dart';
 import '../../state/hub_tab_controller.dart';
 import '../../state/profile_controller.dart';
 import '../widgets/app_header.dart';
+import '../widgets/rush_backdrop.dart';
 import '../widgets/auth_form_field.dart';
 import '../widgets/auth_form_shake.dart';
 import '../widgets/primary_button.dart';
@@ -91,7 +92,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthController>();
-    return Scaffold(
+    return RushScaffold(
       body: Stack(
         children: [
           const AuthDecorations(),

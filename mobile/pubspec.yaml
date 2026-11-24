@@ -69,6 +69,7 @@ flutter:
   assets:
     - assets/audio/music/
     - assets/audio/sfx/
+    - assets/images/
 
   fonts:
     - family: Inter

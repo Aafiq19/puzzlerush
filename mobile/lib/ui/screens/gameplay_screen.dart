@@ -15,6 +15,7 @@ import '../../state/game_controller.dart';
 import '../../state/profile_controller.dart';
 import '../../state/run_completion.dart';
 import '../widgets/answer_card.dart';
+import '../widgets/rush_backdrop.dart';
 import '../widgets/app_header.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/question_card.dart';
@@ -160,7 +161,8 @@ class _GameplayScreenState extends State<GameplayScreen> {
     final feedback = state.phase == GamePhase.showingFeedback;
     final offeringRescue = state.phase == GamePhase.offeringRescue;
 
-    return Scaffold(
+    return RushScaffold(
+      style: RushBackdropStyle.play,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

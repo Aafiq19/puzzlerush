@@ -8,6 +8,7 @@ import '../../domain/game_level.dart';
 import '../../domain/game_mode.dart';
 import '../../state/profile_controller.dart';
 import '../widgets/app_header.dart';
+import '../widgets/rush_backdrop.dart';
 import '../widgets/mode_card.dart';
 import '../widgets/primary_button.dart';
 
@@ -28,7 +29,7 @@ class _ModeSelectScreenState extends State<ModeSelectScreen> {
   Widget build(BuildContext context) {
     final profile = context.watch<ProfileController>();
     final level = profile.isLevelUnlocked(_level) ? _level : GameLevel.minLevel;
-    return Scaffold(
+    return RushScaffold(
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

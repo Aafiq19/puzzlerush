@@ -10,6 +10,7 @@ import '../../state/auth_controller.dart';
 import '../../state/hub_tab_controller.dart';
 import '../../state/profile_controller.dart';
 import '../widgets/app_header.dart';
+import '../widgets/rush_backdrop.dart';
 import '../widgets/danger_button.dart';
 import '../widgets/player_avatar.dart';
 import '../widgets/primary_button.dart';
@@ -123,7 +124,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final stats = context.watch<ProfileController>().stats;
     final auth = context.watch<AuthController>();
     final identity = stats.displayName;
-    return Scaffold(
+    return RushScaffold(
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

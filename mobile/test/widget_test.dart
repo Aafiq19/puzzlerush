@@ -7,6 +7,7 @@ import 'package:puzzlerush/core/routing/app_routes.dart';
 import 'package:puzzlerush/data/api/backend_api_client.dart';
 import 'package:puzzlerush/domain/game_mode.dart';
 import 'package:puzzlerush/ui/widgets/primary_button.dart';
+import 'package:puzzlerush/ui/widgets/rush_backdrop.dart';
 
 void main() {
   testWidgets('home shows guest dashboard and play', (tester) async {
@@ -18,6 +19,9 @@ void main() {
     expect(find.text('Best score'), findsNothing);
     expect(find.widgetWithText(PrimaryButton, 'Play'), findsOneWidget);
     expect(find.text('Progress is saved on this device.'), findsOneWidget);
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(find.byType(RushBackdrop), findsWidgets);
   });
 
   testWidgets('play opens mode selection then instructions for Survival', (

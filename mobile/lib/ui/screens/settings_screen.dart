@@ -9,6 +9,7 @@ import '../../data/api/sync_service.dart';
 import '../../state/auth_controller.dart';
 import '../../state/profile_controller.dart';
 import '../widgets/app_header.dart';
+import '../widgets/rush_backdrop.dart';
 import '../widgets/danger_button.dart';
 import '../widgets/rush_card.dart';
 
@@ -19,7 +20,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final profile = context.watch<ProfileController>();
     final auth = context.watch<AuthController>();
-    return Scaffold(
+    return RushScaffold(
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

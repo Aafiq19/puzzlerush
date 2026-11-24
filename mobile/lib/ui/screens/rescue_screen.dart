@@ -8,6 +8,7 @@ import '../../core/theme/rush_tokens.dart';
 import '../../domain/rescue_outcome.dart';
 import '../../state/rescue_controller.dart';
 import '../widgets/answer_card.dart';
+import '../widgets/rush_backdrop.dart';
 import '../widgets/app_header.dart';
 import '../widgets/primary_button.dart';
 
@@ -112,7 +113,8 @@ class _RescueScreenState extends State<RescueScreen> {
         }
         _popNow(RescueOutcome.declined);
       },
-      child: Scaffold(
+      child: RushScaffold(
+        style: RushBackdropStyle.play,
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

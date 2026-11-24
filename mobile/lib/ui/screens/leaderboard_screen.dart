@@ -10,6 +10,7 @@ import '../../domain/leaderboard_entry.dart';
 import '../../state/auth_controller.dart';
 import '../../state/leaderboard_controller.dart';
 import '../widgets/app_header.dart';
+import '../widgets/rush_backdrop.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/player_avatar.dart';
 import '../widgets/rush_card.dart';
@@ -21,7 +22,7 @@ class LeaderboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final board = context.watch<LeaderboardController>();
-    return Scaffold(
+    return RushScaffold(
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

@@ -10,6 +10,7 @@ import '../../domain/game_mode.dart';
 import '../../domain/game_state.dart';
 import '../../state/profile_controller.dart';
 import '../widgets/app_header.dart';
+import '../widgets/rush_backdrop.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/rush_card.dart';
 import '../widgets/secondary_button.dart';
@@ -32,7 +33,7 @@ class GameOverScreen extends StatelessWidget {
     final isPersonalBest =
         state != null && state.score > 0 && state.score >= highest;
 
-    return Scaffold(
+    return RushScaffold(
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

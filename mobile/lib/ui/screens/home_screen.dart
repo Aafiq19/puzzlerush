@@ -9,6 +9,7 @@ import '../../state/auth_controller.dart';
 import '../../state/hub_tab_controller.dart';
 import '../../state/profile_controller.dart';
 import '../widgets/player_avatar.dart';
+import '../widgets/rush_backdrop.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/rush_card.dart';
 import '../widgets/rush_nav_card.dart';
@@ -24,7 +25,7 @@ class HomeScreen extends StatelessWidget {
     final auth = context.watch<AuthController>();
     final tokens = RushTokens.of(context);
     final heading = stats.displayName;
-    return Scaffold(
+    return RushScaffold(
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.sm),
