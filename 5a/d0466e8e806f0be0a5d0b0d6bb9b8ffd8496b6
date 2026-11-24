@@ -1,0 +1,71 @@
+mobile/test/ui/home_profile_p33_test.dart
+  s_07c8aed1b0cdc2::t_24b13c471d9255 11
+  s_07c8aed1b0cdc2::t_fbf7ea2dc4a81c 141-142
+  s_07c8aed1b0cdc2::t_b93b72437e15d8 130,136-137
+mobile/test/data/schema_v4_test.dart
+  s_07c8aed1b0cdc2::t_3089be200719e9 18
+  s_07c8aed1b0cdc2::t_b731f91edf34c5 107
+  s_07c8aed1b0cdc2::t_3edc26f7c00209 204
+  s_07c8aed1b0cdc2::t_41b8acb77b6325 14
+  s_07c8aed1b0cdc2::t_f0b7a704c0d45e 212-260
+mobile/lib/data/db.dart
+  s_07c8aed1b0cdc2::t_bed8d5e7b86d68 73-94
+  s_07c8aed1b0cdc2::t_eae65cc74ccfc1 27-30
+  s_07c8aed1b0cdc2::t_14758b38c265d9 4
+mobile/lib/state/profile_controller.dart
+  s_07c8aed1b0cdc2::t_225d4cdffc7a70 124-129
+  s_07c8aed1b0cdc2::t_e9c060791dd828 35
+  s_07c8aed1b0cdc2::t_7e0f638dc0e010 63-78,80-87,94
+mobile/test/data/sqlite_stats_repository_test.dart
+  s_07c8aed1b0cdc2::t_b0cf142248030a 20-24,28-31
+mobile/lib/data/sqlite_stats_repository.dart
+  s_07c8aed1b0cdc2::t_158ec2072989c3 57-61
+  s_07c8aed1b0cdc2::t_e9befc0041506d 16,20,24-28,30,34,36-38,40
+  s_07c8aed1b0cdc2::t_0da62ed2292a2b 5,8
+  s_07c8aed1b0cdc2::t_e5f011b670ae6c 9
+mobile/test/ui/account_switch_test.dart
+  s_07c8aed1b0cdc2::t_8ce87a3a67746c 76-77
+  s_07c8aed1b0cdc2::t_64b9441d2556a8 88,93,96
+mobile/lib/ui/widgets/progress_charts.dart
+  s_07c8aed1b0cdc2::t_87777b37b0ed2b 186-187
+  s_07c8aed1b0cdc2::t_6ed6a1ed3fcb0d 34
+  s_07c8aed1b0cdc2::t_587d0a77e825f3 198
+  s_07c8aed1b0cdc2::t_297bc7476508d0 40
+  s_07c8aed1b0cdc2::t_816d8d39ba6dae 165
+  s_07c8aed1b0cdc2::t_632fae0bdc7cf6 240
+  s_07c8aed1b0cdc2::t_8a8a2dcfb01d88 126-164,166-185,188-197,199-239,241-321
+mobile/test/ui/progress_charts_test.dart
+  s_07c8aed1b0cdc2::t_286a9b3fcdb24e 9,12
+  s_07c8aed1b0cdc2::t_3b921ec62fe811 159-188,196-198,200,218
+  s_07c8aed1b0cdc2::t_f84471ab372f83 189-195,199,201-217
+mobile/lib/domain/owner_keys.dart
+  s_07c8aed1b0cdc2::t_c16c96cc9eed7e 17-27
+mobile/lib/ui/screens/register_screen.dart
+  s_07c8aed1b0cdc2::t_46e3b5ce8cb309 72-75
+mobile/lib/data/stats_repository.dart
+  s_07c8aed1b0cdc2::t_11de65026f8034 54-60,63,65-67
+  s_07c8aed1b0cdc2::t_bee81d8b25c1a2 113
+  s_07c8aed1b0cdc2::t_d749618e302d01 40-42,44
+  s_07c8aed1b0cdc2::t_3db65523e87e0d 4,7-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5ad0466e8e806f0be0a5d0b0d6bb9b8ffd8496b6",
+  "prompts": {},
+  "humans": {
+    "h_41aee29aa55585": {
+      "author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_07c8aed1b0cdc2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2a4a44b1-79a3-41e3-92fb-2ade4dc1a9b4",
+        "model": "grok-4.7"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
