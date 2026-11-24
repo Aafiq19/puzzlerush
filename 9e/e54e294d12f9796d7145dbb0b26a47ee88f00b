@@ -1,0 +1,41 @@
+backend/app/routers/results.py
+  s_07c8aed1b0cdc2::t_7cc2c52e7bf98d 33
+backend/app/routers/leaderboard.py
+  s_07c8aed1b0cdc2::t_7a8a7c9367298d 44
+  s_07c8aed1b0cdc2::t_d3e9a6d658bac5 17,23
+backend/migrations/002_game_level.sql
+  s_07c8aed1b0cdc2::t_e47070d93ef091 1-23
+backend/app/schemas.py
+  s_07c8aed1b0cdc2::t_30ff3a2d021d46 124
+  s_07c8aed1b0cdc2::t_48e90cd8feb8d1 154
+  s_07c8aed1b0cdc2::t_3f02ae28c67a1e 169
+backend/tests/test_leaderboard.py
+  s_07c8aed1b0cdc2::t_99b1185d219e8f 15-21,31-32
+  s_07c8aed1b0cdc2::t_1a21a1cb27f249 52-73
+backend/tests/test_results.py
+  s_07c8aed1b0cdc2::t_c68bb9e2ce902f 56-82
+backend/app/models.py
+  s_07c8aed1b0cdc2::t_324452715c09df 58
+  s_07c8aed1b0cdc2::t_33b917fa76a478 70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9ee54e294d12f9796d7145dbb0b26a47ee88f00b",
+  "prompts": {},
+  "humans": {
+    "h_41aee29aa55585": {
+      "author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_07c8aed1b0cdc2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2a4a44b1-79a3-41e3-92fb-2ade4dc1a9b4",
+        "model": "grok-4.7"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
