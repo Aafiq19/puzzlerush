@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../domain/game_level.dart';
 import '../../domain/game_mode.dart';
 import '../../domain/leaderboard_entry.dart';
 import '../../state/auth_controller.dart';
@@ -37,7 +38,7 @@ class LeaderboardScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.xxs),
               const Text(
-                'Best score per player. Practice is not listed.',
+                'Best score per player, for the selected level. Practice is not listed.',
                 style: TextStyle(color: AppColors.muted),
               ),
               const SizedBox(height: AppSpacing.sm),
@@ -56,6 +57,23 @@ class LeaderboardScreen extends StatelessWidget {
                 onSelectionChanged: (selected) {
                   context.read<LeaderboardController>().setMode(selected.first);
                 },
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Wrap(
+                spacing: AppSpacing.xs,
+                runSpacing: AppSpacing.xs,
+                children: [
+                  for (var itemLevel = 1;
+                      itemLevel <= GameLevel.maxLevel;
+                      itemLevel++)
+                    _LevelChip(
+                      level: itemLevel,
+                      selected: board.level == itemLevel,
+                      onTap: () => context.read<LeaderboardController>().setLevel(
+                        itemLevel,
+                      ),
+                    ),
+                ],
               ),
               const SizedBox(height: AppSpacing.sm),
               Expanded(child: _BoardBody(board: board)),
@@ -90,10 +108,10 @@ class _BoardBody extends StatelessWidget {
       );
     }
     if (board.entries.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         title: 'No scores yet',
         body:
-            'Finish a Survival or Puzzle Rush run while signed in to appear here.',
+            'Finish a signed-in Survival or Puzzle Rush run on ${GameLevel.label(board.level)} to appear here.',
       );
     }
     final me = context.watch<AuthController>().username;
@@ -383,6 +401,53 @@ class _RankCard extends StatelessWidget {
         );
       },
       child: card,
+    );
+  }
+}
+
+class _LevelChip extends StatelessWidget {
+  const _LevelChip({
+    required this.level,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final int level;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: GameLevel.label(level),
+      child: Material(
+        color: selected ? AppColors.primarySoft : AppColors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+          side: BorderSide(
+            color: selected ? AppColors.primary : AppColors.border,
+          ),
+        ),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.sm,
+              vertical: AppSpacing.xs,
+            ),
+            child: Text(
+              GameLevel.label(level),
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                color: selected ? AppColors.ink : AppColors.muted,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

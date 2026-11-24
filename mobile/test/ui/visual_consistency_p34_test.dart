@@ -273,7 +273,21 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('#1'), findsOneWidget);
+    final boardScroll = find.descendant(
+      of: find.byType(LeaderboardScreen),
+      matching: find.byType(Scrollable),
+    );
+    await tester.scrollUntilVisible(
+      find.text('10'),
+      200,
+      scrollable: boardScroll,
+    );
     expect(find.text('10'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('100'),
+      200,
+      scrollable: boardScroll,
+    );
     expect(find.text('100'), findsOneWidget);
     final rows = tester
         .widgetList<RushCard>(

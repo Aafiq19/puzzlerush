@@ -130,15 +130,24 @@ class BackendApiClient {
           'attempted': result.attempted,
           'best_combo': result.bestCombo,
           'rescue_used': result.rescueUsed,
+          'level': result.level < 1 ? 1 : result.level,
         }),
       ),
     );
     _throwIfFailed(response);
   }
 
-  Future<List<LeaderboardEntry>> leaderboard(GameModeId mode) async {
+  Future<List<LeaderboardEntry>> leaderboard(
+    GameModeId mode, {
+    int level = 1,
+  }) async {
     final response = await _send(
-      () => _http.get(_uri('/leaderboard', {'mode': modeToApi(mode)})),
+      () => _http.get(
+        _uri('/leaderboard', {
+          'mode': modeToApi(mode),
+          'level': '${level < 1 ? 1 : level}',
+        }),
+      ),
     );
     _throwIfFailed(response);
     final decoded = jsonDecode(response.body);
