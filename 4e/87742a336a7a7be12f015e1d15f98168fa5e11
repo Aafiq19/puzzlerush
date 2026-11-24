@@ -1,0 +1,41 @@
+mobile/test/ui/leaderboard_level_test.dart
+  s_07c8aed1b0cdc2::t_10fa0be4bc9998 1-39
+mobile/lib/ui/screens/leaderboard_screen.dart
+  s_07c8aed1b0cdc2::t_1d9702e4cbf165 41
+  s_07c8aed1b0cdc2::t_50fe73b82f5c8c 61-77
+  s_07c8aed1b0cdc2::t_23884fe674d5f6 114
+  s_07c8aed1b0cdc2::t_77f927f301819b 407-453
+  s_07c8aed1b0cdc2::t_e94a42c44e11b1 111
+  s_07c8aed1b0cdc2::t_db15b934ba71d8 7
+mobile/lib/data/api/backend_api_client.dart
+  s_07c8aed1b0cdc2::t_087b918c2d4c90 133
+  s_07c8aed1b0cdc2::t_ca95ba74262f60 140-143,145-150
+mobile/lib/state/leaderboard_controller.dart
+  s_07c8aed1b0cdc2::t_15e9f8ba9f2047 24
+  s_07c8aed1b0cdc2::t_f9a227b81888b2 14
+  s_07c8aed1b0cdc2::t_b3a3749c380ae5 41-49
+  s_07c8aed1b0cdc2::t_0f547c9fd60ec4 5
+mobile/test/ui/visual_consistency_p34_test.dart
+  s_07c8aed1b0cdc2::t_5b0fa40403d1cc 276-284,286-290
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4e87742a336a7a7be12f015e1d15f98168fa5e11",
+  "prompts": {},
+  "humans": {
+    "h_41aee29aa55585": {
+      "author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_07c8aed1b0cdc2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2a4a44b1-79a3-41e3-92fb-2ade4dc1a9b4",
+        "model": "grok-4.7"
+      },
+      "human_author": "Mohomed Aafiq <mohommadaafiq04@gmail.com>"
+    }
+  }
+}
