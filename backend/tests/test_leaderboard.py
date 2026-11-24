@@ -12,7 +12,13 @@ def _register(client: TestClient, username: str) -> dict[str, str]:
     return {"Authorization": f"Bearer {response.json()['access_token']}"}
 
 
-def _submit(client: TestClient, headers: dict[str, str], score: int, correct: int) -> None:
+def _submit(
+    client: TestClient,
+    headers: dict[str, str],
+    score: int,
+    correct: int,
+    level: int | None = None,
+) -> None:
     payload = {
         "client_run_id": str(uuid4()),
         "mode": "survival",
@@ -22,6 +28,8 @@ def _submit(client: TestClient, headers: dict[str, str], score: int, correct: in
         "best_combo": correct,
         "rescue_used": False,
     }
+    if level is not None:
+        payload["level"] = level
     assert client.post("/results", json=payload, headers=headers).status_code == 200
 
 
@@ -41,3 +49,25 @@ def test_leaderboard_is_public_and_excludes_practice(client: TestClient) -> None
 
     practice = client.get("/leaderboard", params={"mode": "practice"})
     assert practice.status_code == 422
+
+
+def test_leaderboard_keeps_levels_separate(client: TestClient) -> None:
+    alpha = _register(client, "alpha")
+    bravo = _register(client, "bravo")
+    _submit(client, alpha, score=225, correct=2, level=1)
+    _submit(client, bravo, score=375, correct=3, level=2)
+
+    level_one = client.get("/leaderboard", params={"mode": "survival", "level": 1})
+    level_two = client.get("/leaderboard", params={"mode": "survival", "level": 2})
+    assert level_one.status_code == 200
+    assert level_two.status_code == 200
+    assert level_one.json()["level"] == 1
+    assert [row["username"] for row in level_one.json()["entries"]] == ["alpha"]
+    assert [row["username"] for row in level_two.json()["entries"]] == ["bravo"]
+    assert level_two.json()["entries"][0]["score"] == 375
+
+    missing = client.get("/leaderboard", params={"mode": "survival"})
+    assert [row["username"] for row in missing.json()["entries"]] == ["alpha"]
+
+    invalid = client.get("/leaderboard", params={"mode": "survival", "level": 6})
+    assert invalid.status_code == 422

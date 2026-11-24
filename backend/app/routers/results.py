@@ -30,6 +30,7 @@ def submit_result(
         user_id=current.id,
         client_run_id=body.client_run_id,
         mode=body.mode.value,
+        level=body.level,
         score=body.score,
         correct=body.correct,
         attempted=body.attempted,

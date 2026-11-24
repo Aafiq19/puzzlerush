@@ -55,6 +55,7 @@ class GameResult(Base):
     __tablename__ = "game_results"
     __table_args__ = (
         UniqueConstraint("user_id", "client_run_id", name="uq_user_client_run"),
+        Index("ix_game_results_mode_level_score", "mode", "level", "score"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -66,6 +67,7 @@ class GameResult(Base):
     )
     client_run_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), nullable=False)
     mode: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    level: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
     score: Mapped[int] = mapped_column(Integer, nullable=False)
     correct: Mapped[int] = mapped_column(Integer, nullable=False)
     attempted: Mapped[int] = mapped_column(Integer, nullable=False)

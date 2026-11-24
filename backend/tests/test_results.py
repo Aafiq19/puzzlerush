@@ -53,6 +53,33 @@ def test_implausible_score_returns_422(
     assert response.status_code == 422
 
 
+def test_omitted_level_is_stored_as_level_one(
+    client: TestClient,
+    auth_header: dict[str, str],
+) -> None:
+    payload = {"client_run_id": str(uuid4()), **VALID}
+    response = client.post("/results", json=payload, headers=auth_header)
+    assert response.status_code == 200
+    assert response.json()["level"] == 1
+
+    db = dbmod.SessionLocal()
+    try:
+        row = db.scalar(select(GameResult))
+        assert row is not None
+        assert row.level == 1
+    finally:
+        db.close()
+
+
+def test_level_outside_one_to_five_returns_422(
+    client: TestClient,
+    auth_header: dict[str, str],
+) -> None:
+    payload = {"client_run_id": str(uuid4()), **VALID, "level": 0}
+    response = client.post("/results", json=payload, headers=auth_header)
+    assert response.status_code == 422
+
+
 def test_unauthenticated_submit_returns_401(client: TestClient) -> None:
     payload = {"client_run_id": str(uuid4()), **VALID}
     response = client.post("/results", json=payload)

@@ -121,6 +121,7 @@ class ResultCreate(BaseModel):
     attempted: int = Field(ge=0)
     best_combo: int = Field(ge=0)
     rescue_used: bool = False
+    level: int = Field(default=1, ge=1, le=5)
 
     @model_validator(mode="after")
     def plausible(self) -> "ResultCreate":
@@ -150,6 +151,7 @@ class ResultOut(BaseModel):
     attempted: int
     best_combo: int
     rescue_used: bool
+    level: int
 
     model_config = {"from_attributes": True}
 
@@ -164,6 +166,7 @@ class LeaderboardEntry(BaseModel):
 
 class LeaderboardOut(BaseModel):
     mode: GameMode
+    level: int
     entries: list[LeaderboardEntry]
 
 
