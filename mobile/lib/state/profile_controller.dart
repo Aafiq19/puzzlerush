@@ -32,6 +32,7 @@ class ProfileController extends ChangeNotifier {
   List<GameResult> _recent = const [];
   List<GameResult> _history = const [];
   var _loaded = false;
+  var _loadGeneration = 0;
   var _ownerKey = OwnerKeys.guest;
   var _completedLevels = <int>{};
 
@@ -59,24 +60,38 @@ class ProfileController extends ChangeNotifier {
   }
 
   Future<void> load() async {
-    final all = await _repository.allResults(ownerKey: _ownerKey);
+    final generation = ++_loadGeneration;
+    final owner = _ownerKey;
+    final all = await _repository.allResults(ownerKey: owner);
+    final displayName = await _repository.displayName(ownerKey: owner);
+    final bestScore = await _repository.bestScore(ownerKey: owner);
+    final gamesPlayed = await _repository.gamesPlayed(ownerKey: owner);
+    final bestCombo = await _repository.bestCombo(ownerKey: owner);
+    final hapticsEnabled = await _repository.hapticsEnabled();
+    final reduceMotion = await _repository.reduceMotion();
+    final musicEnabled = await _repository.musicEnabled();
+    final sfxEnabled = await _repository.sfxEnabled();
+    final progress = await _repository.levelProgress(ownerKey: owner);
+    final recent = await _repository.recentResults(ownerKey: owner);
+    if (generation != _loadGeneration || owner != _ownerKey) {
+      return;
+    }
     _stats = LocalStats(
-      displayName: await _repository.displayName(),
-      bestScore: await _repository.bestScore(ownerKey: _ownerKey),
-      gamesPlayed: await _repository.gamesPlayed(ownerKey: _ownerKey),
-      bestCombo: await _repository.bestCombo(ownerKey: _ownerKey),
-      hapticsEnabled: await _repository.hapticsEnabled(),
-      reduceMotion: await _repository.reduceMotion(),
-      musicEnabled: await _repository.musicEnabled(),
-      sfxEnabled: await _repository.sfxEnabled(),
+      displayName: displayName,
+      bestScore: bestScore,
+      gamesPlayed: gamesPlayed,
+      bestCombo: bestCombo,
+      hapticsEnabled: hapticsEnabled,
+      reduceMotion: reduceMotion,
+      musicEnabled: musicEnabled,
+      sfxEnabled: sfxEnabled,
     );
     _summary = PerformanceSummary.fromResults(all);
-    final progress = await _repository.levelProgress(ownerKey: _ownerKey);
     _completedLevels = {
       for (final row in progress)
         if (row.completed) row.level,
     };
-    _recent = await _repository.recentResults(ownerKey: _ownerKey);
+    _recent = recent;
     _history = all.length > 30 ? all.sublist(all.length - 30) : all;
     _loaded = true;
     notifyListeners();
@@ -106,9 +121,12 @@ class ProfileController extends ChangeNotifier {
     return result;
   }
 
-  Future<void> setDisplayName(String name) async {
-    await _repository.setDisplayName(name);
-    await load();
+  Future<void> setDisplayName(String name, {String? ownerKey}) async {
+    final owner = ownerKey ?? _ownerKey;
+    await _repository.setDisplayName(name, ownerKey: owner);
+    if (_ownerKey == owner) {
+      await load();
+    }
   }
 
   Future<void> setHapticsEnabled(bool value) async {

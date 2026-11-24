@@ -1,10 +1,11 @@
 import '../domain/game_level.dart';
 import '../domain/game_mode.dart';
 import '../domain/game_result.dart';
+import '../domain/owner_keys.dart';
 
 abstract class StatsRepository {
-  Future<String> displayName();
-  Future<void> setDisplayName(String name);
+  Future<String> displayName({required String ownerKey});
+  Future<void> setDisplayName(String name, {required String ownerKey});
   Future<void> insertResult(GameResult result);
   Future<int> bestScore({required String ownerKey});
   Future<int> gamesPlayed({required String ownerKey});
@@ -36,10 +37,11 @@ class MemoryStatsRepository implements StatsRepository {
   MemoryStatsRepository({
     String displayName = 'Guest',
     List<GameResult>? results,
-  }) : _displayName = displayName,
-       _results = List<GameResult>.from(results ?? const []);
+  }) : _results = List<GameResult>.from(results ?? const []) {
+    _displayNames[OwnerKeys.guest] = displayName;
+  }
 
-  String _displayName;
+  final Map<String, String> _displayNames = {};
   final List<GameResult> _results;
   final List<LevelProgress> _levelProgress = [];
   final List<String> _levelOwners = [];
@@ -49,12 +51,20 @@ class MemoryStatsRepository implements StatsRepository {
   var _sfx = true;
 
   @override
-  Future<String> displayName() async => _displayName;
+  Future<String> displayName({required String ownerKey}) async {
+    final saved = _displayNames[ownerKey];
+    if (saved == null || saved.trim().isEmpty) {
+      return OwnerKeys.fallbackDisplayName(ownerKey);
+    }
+    return saved;
+  }
 
   @override
-  Future<void> setDisplayName(String name) async {
+  Future<void> setDisplayName(String name, {required String ownerKey}) async {
     final trimmed = name.trim();
-    _displayName = trimmed.isEmpty ? 'Guest' : trimmed;
+    _displayNames[ownerKey] = trimmed.isEmpty
+        ? OwnerKeys.fallbackDisplayName(ownerKey)
+        : trimmed;
   }
 
   @override
@@ -100,6 +110,7 @@ class MemoryStatsRepository implements StatsRepository {
         _levelProgress.removeAt(i);
       }
     }
+    _displayNames.remove(ownerKey);
   }
 
   @override

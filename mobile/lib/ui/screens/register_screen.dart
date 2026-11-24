@@ -69,7 +69,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
     final display = _name.text.trim();
     if (display.isNotEmpty) {
-      await context.read<ProfileController>().setDisplayName(display);
+      await context.read<ProfileController>().setDisplayName(
+        display,
+        ownerKey: auth.ownerKey,
+      );
     }
     if (!mounted) {
       return;

@@ -14,4 +14,15 @@ abstract final class OwnerKeys {
     }
     return account(name);
   }
+
+  /// Name shown before that owner has saved one.
+  ///
+  /// Guest stays `Guest`. An account starts as its username.
+  static String fallbackDisplayName(String ownerKey) {
+    const prefix = 'user:';
+    if (ownerKey.startsWith(prefix) && ownerKey.length > prefix.length) {
+      return ownerKey.substring(prefix.length);
+    }
+    return 'Guest';
+  }
 }

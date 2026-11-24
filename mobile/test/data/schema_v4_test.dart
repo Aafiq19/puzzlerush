@@ -11,11 +11,11 @@ void main() {
     databaseFactory = databaseFactoryFfi;
   });
 
-  test('fresh database creates v5 tables with owner_key and level', () async {
+  test('fresh database creates v6 tables with owner_key and level', () async {
     final db = await openAppDatabase(path: inMemoryDatabasePath);
     addTearDown(db.close);
 
-    expect(await db.getVersion(), 5);
+    expect(await db.getVersion(), 6);
     final resultInfo = await db.rawQuery('PRAGMA table_info(game_results)');
     final pendingInfo = await db.rawQuery('PRAGMA table_info(pending_sync)');
     final progressInfo = await db.rawQuery('PRAGMA table_info(level_progress)');
@@ -104,7 +104,7 @@ void main() {
 
       final v4 = await openAppDatabase(path: path);
       addTearDown(v4.close);
-      expect(await v4.getVersion(), 5);
+      expect(await v4.getVersion(), 6);
 
       final results = await v4.query('game_results');
       expect(results, hasLength(1));
@@ -201,12 +201,61 @@ void main() {
 
     final v5 = await openAppDatabase(path: path);
     addTearDown(v5.close);
-    expect(await v5.getVersion(), 5);
+    expect(await v5.getVersion(), 6);
     final results = await v5.query('game_results');
     expect(results.single['id'], 'kept-run');
     expect(results.single['owner_key'], 'user:alice');
     expect(results.single['level'], 1);
     final progress = await v5.query('level_progress');
     expect(progress, isEmpty);
+  });
+
+  test('v5 databases copy the shared nickname onto the guest only', () async {
+    final path = p.join(
+      Directory.systemTemp.path,
+      'puzzlerush_v5_${DateTime.now().microsecondsSinceEpoch}.db',
+    );
+    addTearDown(() async {
+      final file = File(path);
+      if (await file.exists()) {
+        await file.delete();
+      }
+    });
+
+    final v5 = await databaseFactory.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 5,
+        onCreate: (db, version) async {
+          await createAppSchema(db, version);
+          await db.delete(
+            'local_profile',
+            where: 'key = ?',
+            whereArgs: ['display_name:guest'],
+          );
+          await db.insert('local_profile', {
+            'key': 'display_name',
+            'value': 'Aafiq',
+          });
+        },
+      ),
+    );
+    await v5.close();
+
+    final v6 = await openAppDatabase(path: path);
+    addTearDown(v6.close);
+    expect(await v6.getVersion(), 6);
+    final names = await v6.query(
+      'local_profile',
+      where: 'key = ?',
+      whereArgs: ['display_name:guest'],
+    );
+    expect(names.single['value'], 'Aafiq');
+    final accounts = await v6.query(
+      'local_profile',
+      where: 'key = ?',
+      whereArgs: ['display_name:user:alice'],
+    );
+    expect(accounts, isEmpty);
   });
 }

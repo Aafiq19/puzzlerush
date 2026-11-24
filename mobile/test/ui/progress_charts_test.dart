@@ -6,8 +6,10 @@ import 'package:puzzlerush/core/theme/app_motion.dart';
 import 'package:puzzlerush/domain/game_mode.dart';
 import 'package:puzzlerush/domain/game_result.dart';
 import 'package:puzzlerush/domain/owner_keys.dart';
+import 'package:puzzlerush/domain/performance_summary.dart';
 import 'package:puzzlerush/state/profile_controller.dart';
 import 'package:puzzlerush/ui/widgets/primary_button.dart';
+import 'package:puzzlerush/ui/widgets/progress_charts.dart';
 
 GameResult _run({
   required String id,
@@ -153,5 +155,65 @@ void main() {
     expect(find.byType(LineChart), findsNothing);
     expect(find.byType(BarChart), findsNothing);
     expect(find.widgetWithText(PrimaryButton, 'Play'), findsWidgets);
+  });
+
+  testWidgets('run scores stay hidden until a chart point is tapped', (
+    tester,
+  ) async {
+    final history = [
+      for (var i = 0; i < 12; i++)
+        GameResult(
+          id: 'run-$i',
+          mode: GameModeId.survival,
+          score: 137 + i,
+          correct: 1,
+          attempted: 1,
+          bestCombo: 1,
+          endedAt: DateTime.utc(2026, 3, i + 1),
+        ),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ProgressCharts(
+            history: history,
+            summary: PerformanceSummary.fromResults(history),
+            duration: Duration.zero,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('137'), findsNothing);
+    expect(find.textContaining('148'), findsNothing);
+    expect(
+      tester
+          .widget<LineChart>(find.byType(LineChart))
+          .data
+          .showingTooltipIndicators,
+      isEmpty,
+    );
+
+    final chart = tester.getRect(find.byType(LineChart));
+    await tester.tapAt(chart.center);
+    await tester.pump();
+
+    final line = tester.widget<LineChart>(find.byType(LineChart));
+    final indicators = line.data.showingTooltipIndicators;
+    expect(indicators, hasLength(1));
+    expect(indicators.single.showingSpots, hasLength(1));
+    final index = indicators.single.showingSpots.single.spotIndex;
+    final tooltip = line.data.lineTouchData.touchTooltipData.getTooltipItems(
+      indicators.single.showingSpots,
+    );
+    expect(tooltip, hasLength(1));
+    expect(tooltip.single!.text, contains('${history[index].score}'));
+    expect(tooltip.single!.text, contains('Mar 2026'));
+    for (var i = 0; i < history.length; i++) {
+      if (i == index) {
+        continue;
+      }
+      expect(tooltip.single!.text, isNot(contains('${history[i].score}')));
+    }
   });
 }

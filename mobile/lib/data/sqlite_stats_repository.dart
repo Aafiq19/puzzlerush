@@ -2,7 +2,10 @@ import 'package:sqflite/sqflite.dart';
 
 import '../domain/game_level.dart';
 import '../domain/game_result.dart';
+import '../domain/owner_keys.dart';
 import 'stats_repository.dart';
+
+String _displayNameKey(String ownerKey) => 'display_name:$ownerKey';
 
 class SqliteStatsRepository implements StatsRepository {
   SqliteStatsRepository(this._db);
@@ -10,25 +13,31 @@ class SqliteStatsRepository implements StatsRepository {
   final Database _db;
 
   @override
-  Future<String> displayName() async {
+  Future<String> displayName({required String ownerKey}) async {
     final rows = await _db.query(
       'local_profile',
       where: 'key = ?',
-      whereArgs: ['display_name'],
+      whereArgs: [_displayNameKey(ownerKey)],
       limit: 1,
     );
     if (rows.isEmpty) {
-      return 'Guest';
+      return OwnerKeys.fallbackDisplayName(ownerKey);
     }
-    return rows.first['value'] as String? ?? 'Guest';
+    final value = (rows.first['value'] as String? ?? '').trim();
+    if (value.isEmpty) {
+      return OwnerKeys.fallbackDisplayName(ownerKey);
+    }
+    return value;
   }
 
   @override
-  Future<void> setDisplayName(String name) async {
+  Future<void> setDisplayName(String name, {required String ownerKey}) async {
     final trimmed = name.trim();
-    final value = trimmed.isEmpty ? 'Guest' : trimmed;
+    final value = trimmed.isEmpty
+        ? OwnerKeys.fallbackDisplayName(ownerKey)
+        : trimmed;
     await _db.insert('local_profile', {
-      'key': 'display_name',
+      'key': _displayNameKey(ownerKey),
       'value': value,
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
@@ -44,6 +53,11 @@ class SqliteStatsRepository implements StatsRepository {
       'level_progress',
       where: 'owner_key = ?',
       whereArgs: [ownerKey],
+    );
+    await _db.delete(
+      'local_profile',
+      where: 'key = ?',
+      whereArgs: [_displayNameKey(ownerKey)],
     );
   }
 

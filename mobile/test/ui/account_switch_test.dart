@@ -73,7 +73,8 @@ void main() {
 
     await _signIn(tester, 'alice');
     expect(auth.username, 'alice');
-    expect(find.text('Nickname'), findsWidgets);
+    expect(find.text('alice'), findsWidgets);
+    expect(find.text('Nickname'), findsNothing);
     expect(find.text('Signed in as alice'), findsWidgets);
     expect(find.text('bob'), findsNothing);
 
@@ -84,14 +85,15 @@ void main() {
 
     expect(auth.isSignedIn, isFalse);
     expect(find.text('Playing as a guest'), findsWidgets);
+    expect(find.text('Nickname'), findsWidgets);
     expect(find.text('Signed in as alice'), findsNothing);
 
     await _signIn(tester, 'bob');
     expect(auth.username, 'bob');
-    expect(find.text('Nickname'), findsWidgets);
+    expect(find.text('Nickname'), findsNothing);
     expect(find.text('Signed in as bob'), findsWidgets);
     expect(find.text('Signed in as alice'), findsNothing);
-    expect(profile.stats.displayName, 'Nickname');
+    expect(profile.stats.displayName, 'bob');
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
     expect(find.text('bob'), findsWidgets);

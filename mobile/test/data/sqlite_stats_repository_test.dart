@@ -17,12 +17,18 @@ void main() {
     addTearDown(db.close);
     final repo = SqliteStatsRepository(db);
 
-    expect(await repo.displayName(), 'Guest');
+    expect(await repo.displayName(ownerKey: OwnerKeys.guest), 'Guest');
+    expect(
+      await repo.displayName(ownerKey: OwnerKeys.account('alice')),
+      'alice',
+    );
     expect(await repo.bestScore(ownerKey: OwnerKeys.guest), 0);
     expect(await repo.gamesPlayed(ownerKey: OwnerKeys.guest), 0);
 
-    await repo.setDisplayName('Aafiq');
-    expect(await repo.displayName(), 'Aafiq');
+    await repo.setDisplayName('Aafiq', ownerKey: OwnerKeys.guest);
+    await repo.setDisplayName('Nova', ownerKey: OwnerKeys.account('alice'));
+    expect(await repo.displayName(ownerKey: OwnerKeys.guest), 'Aafiq');
+    expect(await repo.displayName(ownerKey: OwnerKeys.account('alice')), 'Nova');
 
     await repo.insertResult(
       GameResult(

@@ -1,7 +1,7 @@
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
-const appSchemaVersion = 5;
+const appSchemaVersion = 6;
 
 Future<void> createAppSchema(Database db, int version) async {
   await db.execute('''
@@ -24,7 +24,10 @@ Future<void> createAppSchema(Database db, int version) async {
       value TEXT NOT NULL
     )
   ''');
-  await db.insert('local_profile', {'key': 'display_name', 'value': 'Guest'});
+  await db.insert('local_profile', {
+    'key': 'display_name:guest',
+    'value': 'Guest',
+  });
   await createRescueCacheTable(db);
   await createPendingSyncTable(db);
   await createLevelProgressTable(db);
@@ -67,6 +70,28 @@ Future<void> upgradeAppSchema(
     }
     await createLevelProgressTable(db);
   }
+  if (oldVersion < 6) {
+    await _copyLegacyDisplayName(db);
+  }
+}
+
+/// The old nickname was one row for the whole device. Copy it onto the guest
+/// key only. Account names start as the username until that account edits them.
+Future<void> _copyLegacyDisplayName(Database db) async {
+  final rows = await db.query(
+    'local_profile',
+    where: 'key = ?',
+    whereArgs: ['display_name'],
+    limit: 1,
+  );
+  if (rows.isEmpty) {
+    return;
+  }
+  final value = rows.first['value'] as String? ?? 'Guest';
+  await db.insert('local_profile', {
+    'key': 'display_name:guest',
+    'value': value,
+  }, conflictAlgorithm: ConflictAlgorithm.ignore);
 }
 
 Future<void> createPendingSyncTable(Database db) async {

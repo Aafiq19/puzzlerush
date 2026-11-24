@@ -8,6 +8,7 @@ import 'package:puzzlerush/app.dart';
 import 'package:puzzlerush/data/api/auth_repository.dart';
 import 'package:puzzlerush/data/api/backend_api_client.dart';
 import 'package:puzzlerush/data/api/token_store.dart';
+import 'package:puzzlerush/domain/owner_keys.dart';
 import 'package:puzzlerush/state/auth_controller.dart';
 import 'package:puzzlerush/state/profile_controller.dart';
 import 'package:puzzlerush/ui/widgets/danger_button.dart';
@@ -126,16 +127,19 @@ void main() {
     final store = MemoryTokenStore();
     final profile = ProfileController.memory(displayName: 'Nickname');
     await profile.load();
+    await profile.setDisplayName('Nova', ownerKey: OwnerKeys.account('alice'));
     addTearDown(profile.dispose);
     await tester.pumpWidget(
       PuzzleRushApp(authController: _auth(store), profileController: profile),
     );
     await _signIn(tester);
-    expect(find.text('Nickname'), findsWidgets);
+    expect(find.text('Nova'), findsWidgets);
+    expect(find.text('Nickname'), findsNothing);
     expect(find.text('Signed in as alice'), findsWidgets);
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
-    expect(find.text('Nickname'), findsWidgets);
+    expect(find.text('Nova'), findsWidgets);
+    expect(find.text('Nickname'), findsNothing);
     expect(find.text('Signed in as alice'), findsOneWidget);
     expect(find.widgetWithText(DangerButton, 'Sign out'), findsOneWidget);
   });
